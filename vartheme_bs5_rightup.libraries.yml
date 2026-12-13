@@ -267,3 +267,7 @@ newsletter-subscribe:
   css:
     theme:
       css/theme/newsletter-subscribe.theme.css: {}
+
+better-exposed-filters-auto-submit:
+  dependencies:
+    - core/jquery
