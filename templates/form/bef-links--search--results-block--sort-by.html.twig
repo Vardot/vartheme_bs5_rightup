@@ -4,8 +4,9 @@
  * Vartheme BS5 Rightup's theme override for the search page sort links.
  *
  * Shows the Better Exposed Filters sort links as a Bootstrap dropdown that
- * looks like a select. They stay links, so a new sort keeps the rest of the
- * query, and the current one is marked with aria-current.
+ * looks like a select. Each option carries its own URL, so a new sort keeps the
+ * rest of the query, and the current one is marked with aria-current. Better
+ * Exposed Filters 8 prints the options as buttons, 7 printed links.
  *
  * Available variables:
  * - element: The sort element; its children are the option links.
@@ -26,7 +27,8 @@
 
 {# Logic: the current option names the button. #}
 {% set selected = children|filter(child => 'bef-link--selected' in attribute(element, child)['#attributes'].class)|first %}
-{% set selected_label = attribute(element, selected ?: children|first)['#title'] %}
+{% set selected_link = attribute(element, selected ?: children|first) %}
+{% set selected_label = selected_link['#title'] ?? selected_link['#value'] %}
 
 {# Logic: Bootstrap's dropdown, with a static menu below the button. #}
 {% set attributes = attributes.removeClass('form-select').addClass(['bef-links', 'dropdown']) %}
