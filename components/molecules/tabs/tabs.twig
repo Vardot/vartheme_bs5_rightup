@@ -89,16 +89,20 @@
 {% endif %}
 {% set content_attributes = content_attributes.addClass(['tab-content']) %}
 
+{# Logic: sample tabs, only for the preview in the Drupal Canvas editor. #}
+{% set show_samples = not has_slot_content and canvas_is_preview|default(false) %}
+
 {# Print the HTML. #}
-<ul{{ attributes }}>
-  {% if has_slot_content %}
-    {{ items }}
-  {% else %}
-    <li class="nav-item"><a class="nav-link active" href="#">All</a></li>
-    <li class="nav-item"><a class="nav-link" href="#">Architecture</a></li>
-    <li class="nav-item"><a class="nav-link" href="#">Fashion</a></li>
-  {% endif %}
-</ul>
+{% if has_slot_content or show_samples %}
+  <ul{{ attributes }}>
+    {% if has_slot_content %}
+      {{ items }}
+    {% else %}
+      {{ include('vartheme_bs5_rightup:tab-item', {title: 'First tab'|t, is_active: true}, with_context: false) }}
+      {{ include('vartheme_bs5_rightup:tab-item', {title: 'Second tab'|t}, with_context: false) }}
+    {% endif %}
+  </ul>
+{% endif %}
 
 {% if has_panes_content %}
   <div{{ content_attributes }}>
