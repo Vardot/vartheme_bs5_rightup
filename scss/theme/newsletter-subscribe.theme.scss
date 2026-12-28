@@ -10,14 +10,15 @@
 // against its own background — invisible.
 //
 // So the design's treatment is scoped to the mint hero and nowhere else. The
-// subscribe block on article and podcast pages (VBN 13142:10904) also sits on
+// subscribe block on article and section pages (VBN 13142:10904) also sits on
 // mint, and its design draws the button BLACK — so mint alone is not the cue.
-// The hero places the webform block straight into its column; the subscribe
-// block wraps it in a Group row first. That direct-child position is the hook.
-// Every other placement keeps the theme's default black button, which measures
-// 3.30:1 on indigo and passes the 3:1 threshold for a user interface component.
+// In the hero the form follows the title and the intro in one column; in the
+// subscribe block it is alone in its column. That is the hook.
+//
+// On the indigo call-to-action band the design draws the button mint (VBN
+// 13115:8501), with black text.
 
-.bg-accent-subtle .row > [class*="col-"] > .block-webform {
+.bg-accent-subtle .row > [class*="col-"] > .block-webform:not(:only-child) {
   .webform-submission-newsletter-subscribe-form {
     .form-submit,
     .webform-button--submit {
@@ -43,5 +44,20 @@
       border: 0;
       background-color: transparent;
     }
+  }
+}
+
+.bg-tertiary .webform-submission-newsletter-subscribe-form {
+  .form-submit,
+  .webform-button--submit {
+    --bs-btn-bg: #{$accent};
+    --bs-btn-border-color: #{$accent};
+    --bs-btn-hover-bg: #{darken($accent, 7.5%)};
+    --bs-btn-hover-border-color: #{darken($accent, 10%)};
+    --bs-btn-active-bg: #{darken($accent, 10%)};
+    --bs-btn-active-border-color: #{darken($accent, 12.5%)};
+    --bs-btn-color: #{$black};
+    --bs-btn-hover-color: #{$black};
+    --bs-btn-active-color: #{$black};
   }
 }

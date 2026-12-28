@@ -2,7 +2,7 @@
 
 # Vartheme BS5 Rightup
 [![pipeline status](https://git.drupalcode.org/project/vartheme_bs5_rightup/badges/1.0.x/pipeline.svg)](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/pipelines)
-[![Vartheme BS5 Rightup](https://img.shields.io/badge/Vartheme%20BS5%20Rightup-1.0.4-0d6efc?labelColor=001d38&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/pipelines?ref=1.0.4)
+[![Vartheme BS5 Rightup](https://img.shields.io/gitlab/v/tag/project%2Fvartheme_bs5_rightup?gitlab_url=https%3A%2F%2Fgit.drupalcode.org&filter=1.0.*&sort=semver&label=Vartheme%20BS5%20Rightup&labelColor=001d38&color=0d6efc&style=flat-square)](https://git.drupalcode.org/project/vartheme_bs5_rightup/-/tags)
 [![Automated Functional Testing](https://git.drupalcode.org/project/varbase_project/badges/11.0.x/pipeline.svg)](https://git.drupalcode.org/project/varbase_project/-/pipelines)
 
 The Bootstrap 5 front-end theme for the Rightup media, news and magazine site template, with its own design system.
@@ -37,7 +37,7 @@ You can read a guide on how to install node here:
 https://docs.npmjs.com/getting-started/installing-node
 
 If you prefer to use [Yarn](https://yarnpkg.com) instead of npm, install Yarn by
-following the guide [here](https://yarnpkg.com/docs/install).
+following the guide [here](https://yarnpkg.com/getting-started/install).
 
 #### Step 2
 
