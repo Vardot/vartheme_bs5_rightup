@@ -40,7 +40,7 @@ Use this component when you need a podcast/show teaser card that can:
 ### Content
 
 - `content_padding`: add padding inside the content area below the image; defaults to `true`
-- `meta_text`: small fixed label at the bottom-left (e.g. "38 Episodes"); leave empty to omit it; defaults to `38 Episodes`
+- `meta_text`: small fixed label at the bottom-left (e.g. "38 Episodes"); leave empty to omit it
 
 ### Button
 

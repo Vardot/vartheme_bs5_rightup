@@ -927,6 +927,19 @@ $rightup-dark-section-backgrounds: ".bg-primary", ".bg-success", ".bg-danger", "
   font-family: $font-family-serif;
 }
 
+// A quote written in the editor looks like the Blockquote component.
+blockquote:not([class]) {
+  padding-inline-start: $spacer * 1.5;
+  border-inline-start: 1px solid var(--bs-tertiary);
+  font-size: 1.375rem;
+  font-weight: 500;
+  font-style: italic;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
 // Mobile type scale.
 // -----------------------------------------------------------------------------
 // Desktop sizes come from the Bootstrap variables and already match the design;
@@ -1364,4 +1377,66 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   .view-header {
     margin-block-end: #{$spacer};
   }
+}
+
+// On small screens, the widest side spacing of a group or a section leaves too
+// little room for its text.
+:is([data-component-id$=':group'], [data-component-id$=':section']) {
+  @include media-breakpoint-down(lg) {
+    &.ps-5 {
+      padding-inline-start: $spacer * 1.5 !important;
+    }
+
+    &.pe-5 {
+      padding-inline-end: $spacer * 1.5 !important;
+    }
+
+    &.ms-5 {
+      margin-inline-start: $spacer * 1.5 !important;
+    }
+
+    &.me-5 {
+      margin-inline-end: $spacer * 1.5 !important;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &.ps-5 {
+      padding-inline-start: $spacer !important;
+    }
+
+    &.pe-5 {
+      padding-inline-end: $spacer !important;
+    }
+
+    &.ms-5 {
+      margin-inline-start: 0 !important;
+    }
+
+    &.me-5 {
+      margin-inline-end: 0 !important;
+    }
+  }
+}
+
+// The text of a checkbox or radio button stands beside its box, also when it
+// takes more than one line.
+.webform-type-checkbox,
+.webform-type-radio {
+  display: flex;
+  flex-wrap: wrap;
+
+  > label {
+    flex: 1;
+  }
+
+  > .description,
+  > .invalid-feedback {
+    flex: 0 0 100%;
+  }
+}
+
+// The cards on a tag page do not touch each other.
+.view-taxonomy-term .views-row + .views-row {
+  margin-block-start: $spacer * 1.5;
 }

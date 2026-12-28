@@ -53,7 +53,7 @@
 
 {# Print the HTML. #}
 {% if has_url %}
-  {% set attributes = attributes.addClass(base_classes|merge(['text-decoration-none'])).setAttribute('href', url|e) %}
+  {% set attributes = attributes.addClass(base_classes|merge(['text-decoration-none'])).setAttribute('href', url) %}
   <a{{ attributes }}>
     {% if displayed_time is not empty %}<span class="{{ time_classes|join(' ') }}">{{ displayed_time }}</span>{% endif %}
     <span class="{{ title_classes|join(' ') }}">{{ title }}</span>

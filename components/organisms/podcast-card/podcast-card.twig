@@ -12,8 +12,7 @@
  * - content_padding: (true|false) Add padding inside the content area below
  *                    the image. Defaults to `true`.
  * - meta_text: Small fixed label shown at the bottom-left of the card (e.g.
- *              episode count). Leave empty to omit it. Defaults to
- *              `38 Episodes`.
+ *              episode count). Leave empty to omit it.
  * - image_ratio: Keeps a consistent cover image shape.
  *                (ratio-auto | ratio-16x9 | ratio-4x3 | ratio-1x1
  *                 | ratio-21x9) Defaults to `ratio-1x1`.
@@ -51,7 +50,7 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set meta_text = meta_text|default('38 Episodes') %}
+{% set meta_text = meta_text|default('') %}
 {% set image_ratio = image_ratio|default('ratio-1x1') %}
 {% set image_fit = image_fit|default('object-fit-cover') %}
 {% set button_text = button_text|default('View Show'|t ~ '') %}
@@ -138,10 +137,11 @@
 
 {% if use_stretched_link %}
   {% set content_label = content_content|striptags|split('\n')|map(v => v|trim)|filter(v => v is not empty)|join(' ') %}
-  {% set stretched_label = (content_label ~ ' ' ~ button_text)|trim %}
+  {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
+  {% set stretched_label = { '#markup': (content_label ~ ' ' ~ button_text)|trim }|render %}
   {% set stretched_attributes = create_attribute()
     .addClass(['stretched-link'])
-    .setAttribute('href', button_url|e)
+    .setAttribute('href', button_url)
     .setAttribute('target', target_attr)
     .setAttribute('aria-label', stretched_label)
   %}
@@ -161,7 +161,7 @@
   <div{{ body_attributes }}>
     {% if has_content %}
       {{ content_content }}
-    {% else %}
+    {% elseif canvas_is_preview|default(false) %}
       <div{{ content_placeholder_attributes }}>{{ 'Drop content here'|t }}</div>
     {% endif %}
 
