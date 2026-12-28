@@ -27,6 +27,7 @@
     font-weight: var(--weight-primary-medium, 500);
     line-height: 1.35;
     text-transform: capitalize;
+    overflow-wrap: anywhere;
     border: 0;
     border-radius: 0;
     // Cancels Bootstrap's own `.nav-tabs .nav-link { margin-bottom: -1px; }`
@@ -75,6 +76,15 @@ $tabs-active-colors: primary, secondary, tertiary, accent, success, danger, warn
 .tab-content:not(:has(> .tab-pane.active)) > .tab-pane:first-child {
   display: block;
   opacity: 1;
+}
+
+// Without JavaScript the tabs open nothing, so every pane is shown.
+@media (scripting: none) {
+  .tabs + .tab-content > .tab-pane {
+    display: block;
+    padding-block-end: #{$spacer};
+    opacity: 1;
+  }
 }
 
 // Drupal Canvas: always show every pane, regardless of which Tab Item is
