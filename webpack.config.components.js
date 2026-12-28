@@ -45,6 +45,7 @@ module.exports = {
     'pages/page-better-login/page-better-login': ['./components/pages/page-better-login/page-better-login.scss'],
     'organisms/social-auth/social-auth': ['./components/organisms/social-auth/social-auth.scss'],
     'organisms/card-impressed/card-impressed': ['./components/organisms/card-impressed/card-impressed.scss'],
+    'organisms/card-overlay/card-overlay': ['./components/organisms/card-overlay/card-overlay.scss'],
     'organisms/card-slider/card-slider': ['./components/organisms/card-slider/card-slider.scss'],
     'organisms/podcast-card/podcast-card': ['./components/organisms/podcast-card/podcast-card.scss'],
     'molecules/dynamic-responsive-image/dynamic-responsive-image': ['./components/molecules/dynamic-responsive-image/dynamic-responsive-image.scss'],
@@ -63,6 +64,8 @@ module.exports = {
     'organisms/live-feed/live-feed': ['./components/organisms/live-feed/live-feed.scss'],
     'atoms/divider-vertical/divider-vertical': ['./components/atoms/divider-vertical/divider-vertical.scss'],
     'organisms/horizontal-text-icon-card/horizontal-text-icon-card': ['./components/organisms/horizontal-text-icon-card/horizontal-text-icon-card.scss'],
+    'organisms/nav-menu/nav-menu': ['./components/organisms/nav-menu/nav-menu.scss'],
+    'organisms/user/user': ['./components/organisms/user/user.scss'],
   },
   output: {
     path: path.resolve(__dirname, 'components'),
