@@ -165,8 +165,8 @@
   inset-inline: 0;
 }
 
-[dir="rtl"] .offcanvas-menu__menu .nav-link::after,
-[dir="rtl"] .offcanvas-menu__utility .nav-link::after {
+:where([dir="rtl"]) .offcanvas-menu__menu .nav-link::after,
+:where([dir="rtl"]) .offcanvas-menu__utility .nav-link::after {
   transform-origin: left;
 }
 
@@ -196,12 +196,12 @@
   transform-origin: left;
 }
 
-[dir="rtl"] .offcanvas-menu__menu .nav-link:hover::after,
-[dir="rtl"] .offcanvas-menu__menu .nav-link:focus::after,
-[dir="rtl"] .offcanvas-menu__menu .nav-link.is-active::after,
-[dir="rtl"] .offcanvas-menu__utility .nav-link:hover::after,
-[dir="rtl"] .offcanvas-menu__utility .nav-link:focus::after,
-[dir="rtl"] .offcanvas-menu__utility .nav-link.is-active::after {
+:where([dir="rtl"]) .offcanvas-menu__menu .nav-link:hover::after,
+:where([dir="rtl"]) .offcanvas-menu__menu .nav-link:focus::after,
+:where([dir="rtl"]) .offcanvas-menu__menu .nav-link.is-active::after,
+:where([dir="rtl"]) .offcanvas-menu__utility .nav-link:hover::after,
+:where([dir="rtl"]) .offcanvas-menu__utility .nav-link:focus::after,
+:where([dir="rtl"]) .offcanvas-menu__utility .nav-link.is-active::after {
   transform-origin: right;
 }
 
@@ -218,7 +218,7 @@
 }
 
 .offcanvas-menu__utility .nav-link {
-  font-family: "EB Garamond", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
   font-weight: 400;
 }
 
@@ -260,6 +260,7 @@
   background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat left 1rem center/1.5rem;
   font-family:
     Rubik,
+    "Droid Arabic Kufi",
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -274,7 +275,7 @@
   padding-inline: 3rem 1rem;
 }
 
-[dir="rtl"] .offcanvas-menu__search .views-exposed-form .form-control {
+:where([dir="rtl"]) .offcanvas-menu__search .views-exposed-form .form-control {
   background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat right 1rem center/1.5rem;
 }
 
@@ -284,6 +285,7 @@
   border-radius: 0;
   font-family:
     Rubik,
+    "Droid Arabic Kufi",
     system-ui,
     -apple-system,
     "Segoe UI",

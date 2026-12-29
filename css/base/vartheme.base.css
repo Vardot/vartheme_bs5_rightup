@@ -217,7 +217,7 @@ h6 a:focus,
   inset-inline: 0;
 }
 
-[dir="rtl"] .page > header[role="banner"] .sdc-section__footer .nav-link::after {
+:where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link::after {
   transform-origin: left;
 }
 
@@ -240,9 +240,9 @@ h6 a:focus,
   transform-origin: left;
 }
 
-[dir="rtl"] .page > header[role="banner"] .sdc-section__footer .nav-link:hover::after,
-[dir="rtl"] .page > header[role="banner"] .sdc-section__footer .nav-link:focus::after,
-[dir="rtl"] .page > header[role="banner"] .sdc-section__footer .nav-link.is-active::after {
+:where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link:hover::after,
+:where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link:focus::after,
+:where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link.is-active::after {
   transform-origin: right;
 }
 
@@ -288,7 +288,7 @@ h6 a:focus,
     box-shadow: none;
   }
 
-  [dir="rtl"] .page > header[role="banner"] .dropdown-menu {
+  :where([dir="rtl"]) .page > header[role="banner"] .dropdown-menu {
     margin: 0 1rem 0 0;
   }
 
@@ -448,8 +448,8 @@ footer.footer .block-system-menu-blockfooter .nav-link::before {
   inset-inline: 0;
 }
 
-[dir="rtl"] footer.footer .block-system-menu-blockmain .nav-link::before,
-[dir="rtl"] footer.footer .block-system-menu-blockfooter .nav-link::before {
+:where([dir="rtl"]) footer.footer .block-system-menu-blockmain .nav-link::before,
+:where([dir="rtl"]) footer.footer .block-system-menu-blockfooter .nav-link::before {
   transform-origin: left;
 }
 
@@ -478,10 +478,10 @@ footer.footer .block-system-menu-blockfooter .nav-link:focus::before {
   transform-origin: left;
 }
 
-[dir="rtl"] footer.footer .block-system-menu-blockmain .nav-link:hover::before,
-[dir="rtl"] footer.footer .block-system-menu-blockmain .nav-link:focus::before,
-[dir="rtl"] footer.footer .block-system-menu-blockfooter .nav-link:hover::before,
-[dir="rtl"] footer.footer .block-system-menu-blockfooter .nav-link:focus::before {
+:where([dir="rtl"]) footer.footer .block-system-menu-blockmain .nav-link:hover::before,
+:where([dir="rtl"]) footer.footer .block-system-menu-blockmain .nav-link:focus::before,
+:where([dir="rtl"]) footer.footer .block-system-menu-blockfooter .nav-link:hover::before,
+:where([dir="rtl"]) footer.footer .block-system-menu-blockfooter .nav-link:focus::before {
   transform-origin: right;
 }
 
@@ -499,6 +499,7 @@ footer.footer .block-system-menu-blockmain {
 footer.footer .block-system-menu-blockmain .nav-link {
   font-family:
     Rubik,
+    "Droid Arabic Kufi",
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -517,7 +518,7 @@ footer.footer .block-system-menu-blockfooter {
 }
 
 footer.footer .block-system-menu-blockfooter .nav-link {
-  font-family: "EB Garamond", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
   font-size: 1.125rem;
 }
 
@@ -610,7 +611,7 @@ footer.footer .block-system-menu-blocksecondary a.dropdown-item::after {
   inset-inline: 0;
 }
 
-[dir="rtl"] footer.footer .block-system-menu-blocksecondary a.dropdown-item::after {
+:where([dir="rtl"]) footer.footer .block-system-menu-blocksecondary a.dropdown-item::after {
   transform-origin: left;
 }
 
@@ -644,8 +645,8 @@ footer.footer .block-system-menu-blocksecondary a.dropdown-item:focus::after {
   transform-origin: left;
 }
 
-[dir="rtl"] footer.footer .block-system-menu-blocksecondary a.dropdown-item:hover::after,
-[dir="rtl"] footer.footer .block-system-menu-blocksecondary a.dropdown-item:focus::after {
+:where([dir="rtl"]) footer.footer .block-system-menu-blocksecondary a.dropdown-item:hover::after,
+:where([dir="rtl"]) footer.footer .block-system-menu-blocksecondary a.dropdown-item:focus::after {
   transform-origin: right;
 }
 
@@ -784,17 +785,16 @@ footer.footer hr {
 
 .vb-filter-bar .views-exposed-form .form-item-search input[type="text"],
 #views-exposed-form-blog-all .form-item-search input[type="text"] {
-  padding-left: 2.25rem;
+  padding-inline-start: 2.25rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%23001D38%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: 1rem center;
+  background-position: left 1rem center;
   background-size: 0.875rem;
 }
 
-[dir="rtl"] .vb-filter-bar .views-exposed-form .form-item-search input[type="text"],
-[dir="rtl"] #views-exposed-form-blog-all .form-item-search input[type="text"] {
-  padding-right: 2.25rem;
-  padding-left: 0;
+:where([dir="rtl"]) .vb-filter-bar .views-exposed-form .form-item-search input[type="text"],
+:where([dir="rtl"]) #views-exposed-form-blog-all .form-item-search input[type="text"] {
+  background-position: right 1rem center;
 }
 
 .vb-filter-bar .views-exposed-form .form-item-industry,
@@ -924,16 +924,6 @@ footer.footer hr {
   background: transparent;
 }
 
-[dir="rtl"] #views-exposed-form-blog-all .form-item-search input[type="text"] {
-  padding-right: 2.25rem;
-  padding-left: 0;
-}
-
-[dir="rtl"] [dir="rtl"] #views-exposed-form-blog-all .form-item-search input[type="text"] {
-  padding-right: 0;
-  padding-left: 2.25rem;
-}
-
 .brand-logo-on-dark {
   display: none !important;
 }
@@ -982,7 +972,7 @@ footer.footer hr {
 .field--type-text-long,
 .field--type-text-with-summary,
 .lead {
-  font-family: "EB Garamond", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
 }
 
 blockquote:not([class]) {
@@ -1097,6 +1087,7 @@ blockquote:not([class]) > :last-child {
   background: #fff url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23080910%27%3e%3cpath d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3e%3c/svg%3e") no-repeat left 0.75rem center/1rem;
   font-family:
     Rubik,
+    "Droid Arabic Kufi",
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -1112,7 +1103,7 @@ blockquote:not([class]) > :last-child {
   padding-inline: 2.25rem 1rem;
 }
 
-[dir="rtl"] .views-exposed-form--search--results-block .form-control {
+:where([dir="rtl"]) .views-exposed-form--search--results-block .form-control {
   background: #fff url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23080910%27%3e%3cpath d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3e%3c/svg%3e") no-repeat right 0.75rem center/1rem;
 }
 
@@ -1126,6 +1117,7 @@ blockquote:not([class]) > :last-child {
   border-radius: 0;
   font-family:
     Rubik,
+    "Droid Arabic Kufi",
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -1152,7 +1144,7 @@ blockquote:not([class]) > :last-child {
   margin: 0;
   white-space: nowrap;
   color: #000;
-  font-family: "EB Garamond", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -1178,7 +1170,7 @@ blockquote:not([class]) > :last-child {
   padding-inline: 0.75rem 2.5rem;
 }
 
-[dir="rtl"] .views-exposed-form--search--results-block .bef-links__toggle {
+:where([dir="rtl"]) .views-exposed-form--search--results-block .bef-links__toggle {
   background-position: left 1rem center;
 }
 
@@ -1227,7 +1219,7 @@ blockquote:not([class]) > :last-child {
     background-position: right 0.5rem center;
   }
 
-  [dir="rtl"] .views-exposed-form--search--results-block .bef-links__toggle {
+  :where([dir="rtl"]) .views-exposed-form--search--results-block .bef-links__toggle {
     background-position: left 0.5rem center;
   }
 }

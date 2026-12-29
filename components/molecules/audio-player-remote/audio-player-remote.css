@@ -86,7 +86,18 @@
 .audio-player-remote__title {
   margin-block-end: 0;
   color: inherit;
-  font-family: var(--font-heading, Rubik);
+  font-family:
+    Rubik,
+    "Droid Arabic Kufi",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    "Noto Sans",
+    "Liberation Sans",
+    Arial,
+    sans-serif;
   font-size: 0.875rem;
   font-weight: var(--weight-primary-medium, 500);
 }
@@ -138,6 +149,11 @@
   font-size: 1.375rem;
 }
 
+[dir="rtl"] .audio-player-remote__button--skip-back .bi::before,
+[dir="rtl"] .audio-player-remote__button--skip-forward .bi::before {
+  transform: scaleX(-1);
+}
+
 .audio-player-remote__button--toggle {
   flex-shrink: 0;
   width: 3rem;
@@ -153,11 +169,26 @@
   color: var(--audio-player-remote-accent-fg);
 }
 
+[dir="rtl"] .audio-player-remote__icon--play::before {
+  transform: scaleX(-1);
+}
+
 .audio-player-remote__time-current,
 .audio-player-remote__time-duration {
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: var(--font-heading, Rubik);
+  font-family:
+    Rubik,
+    "Droid Arabic Kufi",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    "Noto Sans",
+    "Liberation Sans",
+    Arial,
+    sans-serif;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
@@ -193,7 +224,7 @@
   background: linear-gradient(to right, var(--audio-player-remote-accent) 0%, var(--audio-player-remote-accent) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) 100%);
 }
 
-[dir="rtl"] .audio-player-remote__seek::-webkit-slider-runnable-track {
+:where([dir="rtl"]) .audio-player-remote__seek::-webkit-slider-runnable-track {
   background: linear-gradient(to left, var(--audio-player-remote-accent) 0%, var(--audio-player-remote-accent) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) 100%);
 }
 
@@ -204,7 +235,7 @@
   background: linear-gradient(to right, var(--audio-player-remote-accent) 0%, var(--audio-player-remote-accent) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) 100%);
 }
 
-[dir="rtl"] .audio-player-remote__seek::-moz-range-track {
+:where([dir="rtl"]) .audio-player-remote__seek::-moz-range-track {
   background: linear-gradient(to left, var(--audio-player-remote-accent) 0%, var(--audio-player-remote-accent) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) var(--audio-player-remote-progress, 0%), var(--audio-player-remote-track) 100%);
 }
 

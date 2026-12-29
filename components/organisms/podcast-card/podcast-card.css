@@ -30,19 +30,14 @@
   transform: translateX(0.125rem);
 }
 
-[dir="rtl"] .podcast-card:hover .podcast-card__button > i,
-[dir="rtl"] .podcast-card:focus-within .podcast-card__button > i {
+:where([dir="rtl"]) .podcast-card:hover .podcast-card__button > i,
+:where([dir="rtl"]) .podcast-card:focus-within .podcast-card__button > i {
   transform: translateX(-0.125rem);
 }
 
 [dir="rtl"] .podcast-card:hover .podcast-card__button > i,
 [dir="rtl"] .podcast-card:focus-within .podcast-card__button > i {
   transform: translateX(-0.125rem);
-}
-
-[dir="rtl"] [dir="rtl"] .podcast-card:hover .podcast-card__button > i,
-[dir="rtl"] [dir="rtl"] .podcast-card:focus-within .podcast-card__button > i {
-  transform: translateX(0.125rem);
 }
 
 .podcast-card:hover .podcast-card__body :is(h1, h2, h3, h4, h5, h6) a,

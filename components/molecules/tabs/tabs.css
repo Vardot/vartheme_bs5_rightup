@@ -13,7 +13,7 @@
   border:0;
   border-radius:0;
   background:var(--bs-white, #FFF);
-  font-family:var(--font-heading, Rubik);
+  font-family:"Rubik", "Droid Arabic Kufi", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
   font-size:1rem;
   font-weight:var(--weight-primary-medium, 500);
   line-height:1.35;

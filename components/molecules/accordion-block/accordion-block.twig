@@ -138,7 +138,7 @@
         {% if has_slot_content %}
           {{ accordion_content }}
         {% else %}
-          {{ include('vartheme_bs5_rightup:text', {text: '<p class="mb-0">Accordion body content…</p>', element: 'div'}, with_context: false) }}
+          {{ include('vartheme_bs5_rightup:text', {text: '<p class="mb-0">' ~ 'Accordion body content…'|t ~ '</p>', element: 'div'}, with_context: false) }}
         {% endif %}
       </div>
     </div>

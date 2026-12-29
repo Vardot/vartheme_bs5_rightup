@@ -33,7 +33,7 @@
  #}
 
 {# Variables: scalar props with schema defaults. #}
-{% set prefix = prefix|default('By:') %}
+{% set prefix = prefix|default('By:'|t ~ '') %}
 {% set author = author|default('') %}
 {% set size = size|default('fs-6') %}
 {% set text_color = text_color|default('text-muted') %}

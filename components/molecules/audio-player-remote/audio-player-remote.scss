@@ -57,7 +57,7 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 .audio-player-remote__title {
   margin-block-end: 0;
   color: inherit;
-  font-family: var(--font-heading, Rubik);
+  font-family: $headings-font-family;
   font-size: 0.875rem;
   font-weight: var(--weight-primary-medium, 500);
 }
@@ -111,6 +111,14 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
   font-size: 1.375rem;
 }
 
+// The timeline runs from right to left there, so the arrows turn with it.
+.audio-player-remote__button--skip-back,
+.audio-player-remote__button--skip-forward {
+  [dir="rtl"] & .bi::before {
+    transform: scaleX(-1);
+  }
+}
+
 .audio-player-remote__button--toggle {
   flex-shrink: 0;
   width: 3rem;
@@ -126,10 +134,16 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
   }
 }
 
+.audio-player-remote__icon--play {
+  [dir="rtl"] &::before {
+    transform: scaleX(-1);
+  }
+}
+
 .audio-player-remote__time-current,
 .audio-player-remote__time-duration {
   flex-shrink: 0;
-  font-family: var(--font-heading, Rubik);
+  font-family: $headings-font-family;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
