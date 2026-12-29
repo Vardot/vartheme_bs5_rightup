@@ -45,30 +45,30 @@ Use this component when you need to:
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_rightup:card-slider' with {
+{% set cards %}
+  {{ include('vartheme_bs5_rightup:article-teaser', {
+    media_image: { src: '/path/to/photo-1.jpg', alt: 'Photo' },
+    category_label: 'Culture',
+    heading_text: 'A Photographer’s 10-Year Study of Ceremony and Color in West Africa',
+    author: 'Sana Kovač',
+    date: '2026-07-07',
+    show_divider: false
+  }) }}
+  {{ include('vartheme_bs5_rightup:article-teaser', {
+    media_image: { src: '/path/to/photo-2.jpg', alt: 'Photo' },
+    category_label: 'Process',
+    heading_text: 'What Fen & Marble Actually Use to Pitch New Clients',
+    author: 'Tom James',
+    date: '2026-07-07',
+    show_divider: false
+  }) }}
+{% endset %}
+{{ include('vartheme_bs5_rightup:card-slider', {
   label: 'On display',
   show_controls: true,
-  visible_items: '3'
-} only %}
-  {% block cards %}
-    {{ include('vartheme_bs5_rightup:article-teaser', {
-      media_image: { src: '/path/to/photo-1.jpg', alt: 'Photo' },
-      category_label: 'Culture',
-      heading_text: 'A Photographer’s 10-Year Study of Ceremony and Color in West Africa',
-      author: 'Sana Kovač',
-      date: '2026-07-07',
-      show_divider: false
-    }) }}
-    {{ include('vartheme_bs5_rightup:article-teaser', {
-      media_image: { src: '/path/to/photo-2.jpg', alt: 'Photo' },
-      category_label: 'Process',
-      heading_text: 'What Fen & Marble Actually Use to Pitch New Clients',
-      author: 'Tom James',
-      date: '2026-07-07',
-      show_divider: false
-    }) }}
-  {% endblock %}
-{% endembed %}
+  visible_items: '3',
+  cards: cards
+}, with_context: false) }}
 ```
 
 ## Notes

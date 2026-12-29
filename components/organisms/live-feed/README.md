@@ -46,21 +46,21 @@ Use this component when you need a "latest news" ticker that can:
 ## Example
 
 ```twig
-{% embed 'vartheme_bs5_rightup:live-feed' with {
+{% set items %}
+  {{ include('vartheme_bs5_rightup:live-feed-item', {
+    time: '5:10 PM',
+    title: 'Adobe Quietly Kills Its Font-Pairing Tool',
+    url: '/news/adobe-font-pairing-tool',
+  }, with_context: false) }}
+  {{ include('vartheme_bs5_rightup:live-feed-item', {
+    time: '6:00 PM',
+    title: 'Milan Design Week Adds a Fourth Venue for 2027',
+  }, with_context: false) }}
+{% endset %}
+{{ include('vartheme_bs5_rightup:live-feed', {
   label: 'Latest',
-} %}
-  {% block items %}
-    {{ include('vartheme_bs5_rightup:live-feed-item', {
-      time: '5:10 PM',
-      title: 'Adobe Quietly Kills Its Font-Pairing Tool',
-      url: '/news/adobe-font-pairing-tool',
-    }, with_context: false) }}
-    {{ include('vartheme_bs5_rightup:live-feed-item', {
-      time: '6:00 PM',
-      title: 'Milan Design Week Adds a Fourth Venue for 2027',
-    }, with_context: false) }}
-  {% endblock %}
-{% endembed %}
+  items: items
+}, with_context: false) }}
 ```
 
 ## Notes
