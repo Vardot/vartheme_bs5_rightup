@@ -86,7 +86,18 @@
 .audio-player-local__title {
   margin-block-end: 0;
   color: inherit;
-  font-family: var(--font-heading, Rubik);
+  font-family:
+    Rubik,
+    "Droid Arabic Kufi",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    "Noto Sans",
+    "Liberation Sans",
+    Arial,
+    sans-serif;
   font-size: 0.875rem;
   font-weight: var(--weight-primary-medium, 500);
 }
@@ -138,6 +149,11 @@
   font-size: 1.375rem;
 }
 
+[dir="rtl"] .audio-player-local__button--skip-back .bi::before,
+[dir="rtl"] .audio-player-local__button--skip-forward .bi::before {
+  transform: scaleX(-1);
+}
+
 .audio-player-local__button--toggle {
   flex-shrink: 0;
   width: 3rem;
@@ -184,7 +200,18 @@
 .audio-player-local__time-duration {
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: var(--font-heading, Rubik);
+  font-family:
+    Rubik,
+    "Droid Arabic Kufi",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    "Noto Sans",
+    "Liberation Sans",
+    Arial,
+    sans-serif;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
@@ -220,7 +247,7 @@
   background: linear-gradient(to right, var(--audio-player-local-accent) 0%, var(--audio-player-local-accent) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) 100%);
 }
 
-[dir="rtl"] .audio-player-local__seek::-webkit-slider-runnable-track {
+:where([dir="rtl"]) .audio-player-local__seek::-webkit-slider-runnable-track {
   background: linear-gradient(to left, var(--audio-player-local-accent) 0%, var(--audio-player-local-accent) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) 100%);
 }
 
@@ -231,7 +258,7 @@
   background: linear-gradient(to right, var(--audio-player-local-accent) 0%, var(--audio-player-local-accent) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) 100%);
 }
 
-[dir="rtl"] .audio-player-local__seek::-moz-range-track {
+:where([dir="rtl"]) .audio-player-local__seek::-moz-range-track {
   background: linear-gradient(to left, var(--audio-player-local-accent) 0%, var(--audio-player-local-accent) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) var(--audio-player-local-progress, 0%), var(--audio-player-local-track) 100%);
 }
 

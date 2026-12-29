@@ -22,7 +22,7 @@
     padding: var(--size-sm-size-2, 0.5rem) var(--size-sm-size-3, 0.75rem);
     color: var(--text-dark-text, #000);
     background: var(--bs-white, #FFF);
-    font-family: var(--font-heading, Rubik);
+    font-family: $headings-font-family;
     font-size: 1rem;
     font-weight: var(--weight-primary-medium, 500);
     line-height: 1.35;
