@@ -9,4 +9,4 @@ props:
     links:
       type: array
       title: Links
-      description: The language links prepared by template_preprocess_links(), keyed by langcode.
+      description: A list of the language links prepared by template_preprocess_links().

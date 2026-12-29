@@ -15,7 +15,7 @@ A new generation of theming based on **Bootstrap 5**, **Single Directory Compone
 # Installation
 Require the theme in a Drupal
 ```
-composer require 'drupal/vartheme_bs5_rightup:~4.0.0'
+composer require 'drupal/vartheme_bs5_rightup:~1.0.0'
 ```
 
 ## Content Security Policy

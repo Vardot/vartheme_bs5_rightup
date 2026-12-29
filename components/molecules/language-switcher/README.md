@@ -23,12 +23,15 @@ The language switcher block's links in one row, each named in its own language.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `links` | array | `[]` | The language links prepared by `template_preprocess_links()`, keyed by langcode. |
+| `links` | array | `[]` | A list of the language links prepared by `template_preprocess_links()`, without the langcodes as keys. |
 
 ## Example
 
 ```twig
-{% include 'vartheme_bs5_rightup:language-switcher' with { links: links, attributes: attributes } only %}
+{% include 'vartheme_bs5_rightup:language-switcher' with {
+  links: links|reduce((list, link) => list|merge([link]), []),
+  attributes: attributes
+} only %}
 ```
 
 ## Notes
