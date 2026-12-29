@@ -117,6 +117,35 @@ h6 a:focus,
   --bs-emphasis-color-rgb: 0, 0, 0;
 }
 
+.alert-secondary,
+.list-group-item-secondary {
+  --bs-secondary-text-emphasis: var(--bs-body-color);
+}
+
+:root {
+  --vartheme-heading-color: var(--bs-heading-color);
+}
+
+.text-white,
+.bg-primary,
+.bg-tertiary,
+.bg-success,
+.bg-danger,
+.bg-dark,
+.bg-black,
+.bg-body-tertiary,
+[class*="text-bg-"],
+[data-bs-theme="dark"] {
+  --bs-heading-color: currentColor;
+}
+
+.bg-white,
+.bg-light,
+.bg-body,
+[data-bs-theme="light"]:not(:root) {
+  --bs-heading-color: var(--vartheme-heading-color, currentColor);
+}
+
 .page > header[role="banner"] {
   transition: box-shadow 0.2s ease-in-out;
   background-color: var(--bs-body-bg);
