@@ -212,7 +212,7 @@
         },
       },
 } %}
-{{ include('vartheme_bs5_rightup:input') }}
+{{ include('vartheme_bs5_rightup:input', { attributes: create_attribute(attributes) }) }}
 {% endstory %}
 
 {% story InputNumber with {

@@ -133,6 +133,39 @@ h6,
   --bs-emphasis-color-rgb: #{to-rgb($black)};
 }
 
+// Secondary is a light color, so the text on its tint takes the body color.
+.alert-secondary,
+.list-group-item-secondary {
+  --bs-secondary-text-emphasis: var(--bs-body-color);
+}
+
+// The brand kit of a site can give headings a color of their own. On dark
+// surfaces they take the text color, on a light surface inside a dark one the
+// color of the site again.
+:root {
+  --vartheme-heading-color: var(--bs-heading-color);
+}
+
+.text-white,
+.bg-primary,
+.bg-tertiary,
+.bg-success,
+.bg-danger,
+.bg-dark,
+.bg-black,
+.bg-body-tertiary,
+[class*="text-bg-"],
+[data-bs-theme="dark"] {
+  --bs-heading-color: currentColor;
+}
+
+.bg-white,
+.bg-light,
+.bg-body,
+[data-bs-theme="light"]:not(:root) {
+  --bs-heading-color: var(--vartheme-heading-color, currentColor);
+}
+
 // Header chrome — background and shadow transition. The sticky positioning,
 // scroll shadow and Canvas-preview handling live in the `sticky-header` library
 // (scss/theme/sticky-header.theme.scss), attached only when the theme setting
