@@ -214,6 +214,8 @@ h6,
     --bs-btn-font-size: 1rem;
     --bs-btn-line-height: 1.35;
     --bs-btn-border-width: 0;
+
+    white-space: nowrap;
   }
 }
 
@@ -235,12 +237,16 @@ h6,
       width: auto;
     }
 
+    // The last column gives way, so a language switcher in it wraps instead of
+    // leaving the screen.
     .row > :last-child {
+      flex-shrink: 1;
       margin-inline-start: auto;
     }
 
     // No Newsletter or main links row on mobile; the utilities are !important.
-    .btn-accent {
+    .btn-accent,
+    :has(> .btn-accent:only-child) {
       display: none !important;
     }
 
