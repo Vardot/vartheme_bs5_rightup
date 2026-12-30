@@ -243,3 +243,13 @@ $gutters: (
   5: $spacer * 3,
   6: $spacer * 2,
 );
+
+// The border of a valid and of an invalid field is light, their icon is strong.
+$form-valid-border-color: var(--bs-success-border-subtle);
+$form-invalid-border-color: var(--bs-danger-border-subtle);
+
+// The tertiary background is dark, and so is the text on these.
+$input-group-addon-bg: var(--bs-light);
+$form-file-button-bg: var(--bs-light);
+$dropdown-link-hover-bg: var(--bs-light);
+$list-group-hover-bg: var(--bs-light);
