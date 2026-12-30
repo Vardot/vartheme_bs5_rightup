@@ -252,9 +252,12 @@
   display: flex;
   overflow-x: auto;
   overflow-y: hidden;
+  margin: -0.25rem;
+  padding: 0.25rem;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  scroll-padding-inline: 0.25rem;
 }
 
 .card-slider__track::-webkit-scrollbar {
