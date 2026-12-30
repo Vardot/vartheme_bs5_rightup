@@ -116,6 +116,7 @@
 {% set track_attributes = track_attributes
   .addClass(track_classes)
   .setAttribute('tabindex', '0')
+  .setAttribute('role', 'group')
   .setAttribute('aria-label', has_label ? label : 'Card slider'|t)
   .setAttribute('data-card-slider-track', true)
 %}

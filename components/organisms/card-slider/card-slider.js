@@ -11,6 +11,22 @@
     return window.getComputedStyle(track).direction === 'rtl';
   }
 
+  // Snapping pulls the row back when the browser scrolls only as far as the
+  // focused link needs, so move its whole card. A click must not move the row.
+  function showFocusedCard(track, event) {
+    const card = Array.from(track.children).find((item) =>
+      item.contains(event.target),
+    );
+    if (!card || !event.target.matches(':focus-visible')) {
+      return;
+    }
+    const frame = track.getBoundingClientRect();
+    const box = card.getBoundingClientRect();
+    if (box.left < frame.left - 1 || box.right > frame.right + 1) {
+      card.scrollIntoView({ block: 'nearest', inline: 'start' });
+    }
+  }
+
   function updateControls(track, prevButton, nextButton) {
     const maxScroll = track.scrollWidth - track.clientWidth;
     const position = Math.abs(track.scrollLeft);
@@ -56,6 +72,9 @@
         );
         window.addEventListener('resize', () =>
           updateControls(track, prevButton, nextButton),
+        );
+        track.addEventListener('focusin', (event) =>
+          showFocusedCard(track, event),
         );
 
         if (prevButton) {

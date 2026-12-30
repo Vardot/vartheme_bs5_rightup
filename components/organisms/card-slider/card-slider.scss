@@ -84,6 +84,11 @@ $card-slider-theme-colors: (
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
 
+    // Room for the focus ring, which the scroll box would cut off.
+    margin: $spacer * -0.25;
+    padding: $spacer * 0.25;
+    scroll-padding-inline: $spacer * 0.25;
+
     &::-webkit-scrollbar {
       display: none;
     }
