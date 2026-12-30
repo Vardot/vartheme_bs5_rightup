@@ -51,6 +51,7 @@ module.exports = {
     'organisms/podcast-card/podcast-card': ['./components/organisms/podcast-card/podcast-card.scss'],
     'molecules/dynamic-responsive-image/dynamic-responsive-image': ['./components/molecules/dynamic-responsive-image/dynamic-responsive-image.scss'],
     'organisms/card-text/card-text': ['./components/organisms/card-text/card-text.scss'],
+    'organisms/cta/cta': ['./components/organisms/cta/cta.scss'],
     'organisms/media-banner/media-banner': ['./components/organisms/media-banner/media-banner.scss'],
     'organisms/heroslider/heroslider': ['./components/organisms/heroslider/heroslider.scss'],
     'organisms/media-hero-slide/media-hero-slide': ['./components/organisms/media-hero-slide/media-hero-slide.scss'],
