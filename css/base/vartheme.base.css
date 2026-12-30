@@ -188,6 +188,8 @@ h6 a:focus,
   --bs-btn-font-size: 1rem;
   --bs-btn-line-height: 1.35;
   --bs-btn-border-width: 0;
+
+  white-space: nowrap;
 }
 
 @media (min-width: 992px) {
@@ -206,10 +208,12 @@ h6 a:focus,
   }
 
   .page > header[role="banner"] .row > :last-child {
+    flex-shrink: 1;
     margin-inline-start: auto;
   }
 
-  .page > header[role="banner"] .btn-accent {
+  .page > header[role="banner"] .btn-accent,
+  .page > header[role="banner"] :has(> .btn-accent:only-child) {
     display: none !important;
   }
 
