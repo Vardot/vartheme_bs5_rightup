@@ -98,7 +98,6 @@
   'card',
   'd-flex',
   'flex-column',
-  'overflow-hidden',
   'position-relative',
   'border-0',
 ]) %}
@@ -135,15 +134,22 @@
 {% endif %}
 {% set footer_attributes = footer_attributes.addClass(footer_classes) %}
 
+{# Logic: the title, which is the first line of the slot, tells the buttons of
+ # several cards apart. As markup, so that it is not escaped twice.
+ #}
+{% set content_title = content_content|striptags|split('\n')|map(v => v|trim)|filter(v => v is not empty)|first|default('') %}
+{% set button_context = { '#markup': content_title }|render %}
+
+{# The button leads to the same page, so the link over the whole card is for
+ # the pointer only: no second tab stop, nothing to read twice.
+ #}
 {% if use_stretched_link %}
-  {% set content_label = content_content|striptags|split('\n')|map(v => v|trim)|filter(v => v is not empty)|join(' ') %}
-  {# As markup, so that the attribute decodes the text once: "won't", not "won&#039;t". #}
-  {% set stretched_label = { '#markup': (content_label ~ ' ' ~ button_text)|trim }|render %}
   {% set stretched_attributes = create_attribute()
     .addClass(['stretched-link'])
     .setAttribute('href', button_url)
     .setAttribute('target', target_attr)
-    .setAttribute('aria-label', stretched_label)
+    .setAttribute('tabindex', '-1')
+    .setAttribute('aria-hidden', 'true')
   %}
   {% if target_attr == '_blank' %}
     {% set stretched_attributes = stretched_attributes.setAttribute('rel', 'noopener noreferrer') %}
@@ -174,6 +180,7 @@
         {% if has_button %}
           {{ include('vartheme_bs5_rightup:button', {
             label: button_text,
+            label_context: button_context,
             variant: 'btn-secondary',
             size: 'btn-md',
             radius: 'rounded-2',
