@@ -778,7 +778,6 @@ footer.footer {
   --vb-filter-input-border: #{$black};
   --vb-filter-input-border-width: 0.5px;
   --vb-filter-input-radius: 0;
-  --vb-filter-input-focus: var(--bs-primary);
   --vb-filter-submit-bg: #{$black};
   --vb-filter-submit-color: #{$white};
   --vb-filter-submit-padding-x: #{$spacer * 1.5};
@@ -851,9 +850,7 @@ footer.footer {
     }
 
     &:focus {
-      border-color: var(--vb-filter-input-focus);
-      outline: 0;
-      box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+      --vb-filter-input-border: var(--bs-primary);
     }
   }
 
@@ -887,6 +884,10 @@ footer.footer {
       opacity: 0.85;
       color: var(--vb-filter-submit-color);
       background: var(--vb-filter-submit-bg);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 
@@ -1223,11 +1224,11 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
     }
 
     // The scroll box clips an outer focus ring, so it is drawn inside.
-    .nav-link {
+    .tabs .nav-link {
       white-space: nowrap;
 
       &:focus-visible {
-        box-shadow: inset $nav-link-focus-box-shadow;
+        @include focus-ring-inside;
       }
     }
   }

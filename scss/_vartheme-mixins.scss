@@ -40,3 +40,17 @@
     transform-origin: left;
   }
 }
+
+// The focus ring: two colors, so one of them stands out on any background.
+@mixin focus-ring {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
+}
+
+// The same ring where the box around it would cut it off.
+@mixin focus-ring-inside {
+  outline: 0.125rem solid var(--vartheme-focus-outer-color);
+  outline-offset: -0.125rem;
+  box-shadow: inset 0 0 0 0.25rem var(--vartheme-focus-inner-color);
+}

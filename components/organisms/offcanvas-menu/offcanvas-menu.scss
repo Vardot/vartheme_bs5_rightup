@@ -60,11 +60,6 @@
     &:focus {
       color: var(--offcanvas-menu-trigger-color-hover);
     }
-
-    &:focus-visible {
-      outline: #{$focus-ring-width} solid var(--bs-focus-ring-color);
-      outline-offset: #{$spacer * 0.125};
-    }
   }
 
   // The design's hamburger and close glyphs, as currentColor masks.

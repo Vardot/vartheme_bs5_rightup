@@ -43,11 +43,6 @@
     background: var(--webshare-button-bg-active);
   }
 
-  &:focus-visible {
-    outline: var(--webshare-focus-ring);
-    outline-offset: var(--webshare-focus-offset);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
@@ -80,12 +75,7 @@
   --webshare-heading-font-weight: #{$font-weight-normal};
   --webshare-heading-line-height: #{$line-height-base};
 
-  // ── Focus + interaction (Bootstrap focus ring + transition) ─────
-  // --bs-focus-ring-color is rgba($primary, .25); with this theme's black
-  // $primary it composites to ~#bfbfbf, ~1.9:1 on white — under the 3:1
-  // WCAG 2.4.11 wants for a focus indicator. Use the solid token.
-  --webshare-focus-ring: #{$focus-ring-width} solid #{$primary};
-  --webshare-focus-offset: #{$spacer * 0.125}; // 2 px
+  // ── Interaction ─────────────────────────────────────────────────
   --webshare-transition: #{$transition-base};
 
   // ── Rail-end placement ──────────────────────────────────────────

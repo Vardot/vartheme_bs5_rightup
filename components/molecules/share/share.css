@@ -14,8 +14,6 @@
   --webshare-heading-font-size: 1rem;
   --webshare-heading-font-weight: 400;
   --webshare-heading-line-height: 1.5;
-  --webshare-focus-ring: 0.25rem solid #000;
-  --webshare-focus-offset: 0.125rem;
   --webshare-transition: all 0.2s ease-in-out;
   --webshare-rail-top: 6rem;
   --webshare-rail-gap: var(--bs-gutter-x, 1.5rem);
@@ -146,13 +144,6 @@
   background: var(--webshare-button-bg-active);
 }
 
-.webshare__item > a:focus-visible,
-.webshare__item > button:focus-visible,
-.webshare__item > span:focus-visible {
-  outline: var(--webshare-focus-ring);
-  outline-offset: var(--webshare-focus-offset);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .webshare__item > a,
   .webshare__item > button,
@@ -240,11 +231,6 @@
 
 .webshare__native-button:active {
   background: var(--webshare-button-bg-active);
-}
-
-.webshare__native-button:focus-visible {
-  outline: var(--webshare-focus-ring);
-  outline-offset: var(--webshare-focus-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {

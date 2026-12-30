@@ -4,7 +4,6 @@
   --icon-toggle-button-bg: transparent;
   --icon-toggle-button-color-hover: var(--bs-accent);
   --icon-toggle-button-radius: 0;
-  --icon-toggle-focus-ring: 0.25rem solid var(--bs-focus-ring-color);
   --icon-toggle-transition: all 0.2s ease-in-out;
   --icon-toggle-icon-size: 2rem;
   --icon-toggle-glyph-search: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M19.3638 8.84124C22.0498 11.5272 22.25 15.7792 19.955 18.697L25.333 24.075L24.0747 25.3333L18.6967 19.9553C17.3533 21.0094 15.7255 21.5389 14.1027 21.5389C13.1512 21.5389 12.1989 21.3563 11.3008 20.996C10.4069 20.6316 9.56631 20.0888 8.84156 19.3641C5.94213 16.4598 5.94213 11.7415 8.84156 8.84124C11.741 5.94181 16.4601 5.94181 19.3644 8.84124H19.3638ZM10.0994 18.105C12.305 20.3107 15.8991 20.3107 18.1047 18.105C20.3103 15.8994 20.3103 12.3053 18.1047 10.0997C17.0015 8.99644 15.5522 8.44524 14.102 8.44524C12.6519 8.44524 11.2026 8.99644 10.0994 10.0997C7.89372 12.3053 7.89372 15.8994 10.0994 18.105Z%27/%3E%3C/svg%3E");
@@ -56,11 +55,6 @@
 
 .icon-toggle__button:hover {
   color: var(--icon-toggle-button-color-hover);
-}
-
-.icon-toggle__button:focus-visible {
-  outline: var(--icon-toggle-focus-ring);
-  outline-offset: 0.125rem;
 }
 
 .icon-toggle__icons {

@@ -212,11 +212,6 @@
   appearance: none;
 }
 
-.audio-player-remote__seek:focus-visible {
-  outline: 2px solid var(--audio-player-remote-accent);
-  outline-offset: 2px;
-}
-
 .audio-player-remote__seek::-webkit-slider-runnable-track {
   height: 0.3125rem;
   border: 0;
