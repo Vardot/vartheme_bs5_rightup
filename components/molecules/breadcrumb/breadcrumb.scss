@@ -13,6 +13,10 @@ $breadcrumb-padding-x: 0.0625rem;
 // The design's breadcrumb is Rubik Medium, unlinked-looking, and takes the
 // colour of whatever it sits on (white on the dark banner, black on white).
 .breadcrumb {
+  // The gutter of the first section reaches over it, so its links need to be
+  // on top to be clicked.
+  position: relative;
+  z-index: 3;
   font-weight: $font-weight-medium;
   line-height: 1.35;
 
