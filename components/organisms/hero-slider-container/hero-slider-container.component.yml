@@ -93,5 +93,6 @@ slots:
 libraryOverrides:
   dependencies:
     - core/drupal
+    - core/once
     - vartheme_bs5_rightup/framework
     # `framework` depends on `bootstrap-scripts` which already includes carousel.

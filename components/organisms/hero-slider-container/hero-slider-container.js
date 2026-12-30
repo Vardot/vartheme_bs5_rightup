@@ -1,21 +1,15 @@
 /**
  * Hero Slider enhancements (Canvas/SDC-safe)
  *
- * Does nothing inside the Canvas editor preview. The setup below re-parents
- * `.carousel-item` nodes so Bootstrap sees them as direct children, and Canvas
- * wraps every nested component in markup of its own. Moving those nodes breaks
- * the editor's map from the preview DOM back to the component tree, and the
- * Review -> Select All -> Publish flow then has nothing to reconcile. Same
- * `is-canvas-preview` detection as sticky-header.js / icon-toggle.js.
- *
  * Fixes / features:
  * - Ensure only one .carousel-item is active per carousel.
  * - Build indicators dynamically (Canvas slot content prevents counting in Twig).
  * - Track active slide layout (overlay/start/end/none) on the carousel element.
  *   This enables CSS to reposition nav on responsive for per-slide overrides.
  * - Optional play/pause toggle support.
+ * - Show every slide in the Drupal Canvas editor, where nothing moves.
  */
-(function (Drupal) {
+(function (Drupal, once) {
   function trim(str) {
     return String(str || '').trim();
   }
@@ -195,7 +189,36 @@
     }
   }
 
+  // The preview iframe's host element carries `data-canvas-preview`.
+  function inCanvasEditor() {
+    try {
+      return Boolean(
+        window.frameElement && 'canvasPreview' in window.frameElement.dataset,
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // In the editor nothing moves, and every slide shows, so all of them can be
+  // selected and edited.
+  function initEditor(carouselEl) {
+    carouselEl.classList.add('hero-slider--all-slides');
+    carouselEl.removeAttribute('data-bs-ride');
+    ensureSingleActive(carouselEl);
+    setActiveLayout(carouselEl);
+    buildIndicators(
+      carouselEl,
+      carouselEl.querySelector('[data-hero-indicators]'),
+    );
+  }
+
   function initCarousel(carouselEl) {
+    if (inCanvasEditor()) {
+      initEditor(carouselEl);
+      return;
+    }
+
     flattenCarouselItems(carouselEl);
     ensureSingleActive(carouselEl);
     setActiveLayout(carouselEl);
@@ -209,43 +232,32 @@
       syncIndicators(carouselEl, indicatorsEl);
     });
 
+    // Bootstrap only starts the sliders it finds when the page loads.
+    if (window.Carousel) window.Carousel.getOrCreateInstance(carouselEl);
+
     initPauseToggle(carouselEl);
   }
 
-  function boot() {
-    // Carousels are rendered as `.carousel` and also receive `hero-slider` modifier classes.
-    // Use a tolerant selector to cover both nested and direct cases.
-    const carousels = document.querySelectorAll(
-      '.hero-slider .carousel, .carousel.hero-slider',
-    );
-    for (let i = 0; i < carousels.length; i++) {
-      initCarousel(carousels[i]);
-    }
-  }
+  const SLIDERS = '.hero-slider .carousel, .carousel.hero-slider';
 
-  // The preview document runs inside an iframe whose host element carries
-  // `data-canvas-preview`; same-origin lets us read it from within the frame.
-  function inCanvasPreview() {
-    try {
-      return Boolean(
-        window.frameElement && 'canvasPreview' in window.frameElement.dataset,
-      );
-    } catch (e) {
-      return false;
-    }
-  }
+  Drupal.behaviors.varthemeBs5HeroSlider = {
+    attach(context) {
+      once('vartheme-bs5-hero-slider', SLIDERS, context).forEach(initCarousel);
 
-  function start() {
-    if (inCanvasPreview()) {
-      document.documentElement.classList.add('is-canvas-preview');
-      return;
-    }
-    boot();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
-})(Drupal);
+      // The editor renders a changed slide alone, inside its slider.
+      if (inCanvasEditor() && context.closest) {
+        const slider = context.closest(SLIDERS);
+        if (slider) initEditor(slider);
+      }
+    },
+    detach(context, settings, trigger) {
+      if (trigger !== 'unload') return;
+      once
+        .remove('vartheme-bs5-hero-slider', SLIDERS, context)
+        .forEach((carouselEl) => {
+          const instance = window.Carousel?.getInstance(carouselEl);
+          if (instance) instance.dispose();
+        });
+    },
+  };
+})(Drupal, once);
