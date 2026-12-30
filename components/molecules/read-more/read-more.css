@@ -20,8 +20,3 @@
 .read-more__toggle:hover {
   text-decoration: none;
 }
-
-.read-more__toggle:focus-visible {
-  outline: 2px solid var(--bs-tertiary);
-  outline-offset: 2px;
-}

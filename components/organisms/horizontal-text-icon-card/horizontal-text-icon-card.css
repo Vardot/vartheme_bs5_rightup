@@ -17,15 +17,6 @@
   text-decoration: underline;
 }
 
-.horizontal-text-icon-card:has(.stretched-link:focus-visible) {
-  outline: 2px solid var(--bs-tertiary);
-  outline-offset: 2px;
-}
-
-.horizontal-text-icon-card .stretched-link:focus-visible {
-  outline: none;
-}
-
 .horizontal-text-icon-card__icon {
   transition:
     background-color 0.15s ease-in-out,

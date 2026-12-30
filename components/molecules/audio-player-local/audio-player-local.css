@@ -235,11 +235,6 @@
   appearance: none;
 }
 
-.audio-player-local__seek:focus-visible {
-  outline: 2px solid var(--audio-player-local-accent);
-  outline-offset: 2px;
-}
-
 .audio-player-local__seek::-webkit-slider-runnable-track {
   height: 0.3125rem;
   border: 0;

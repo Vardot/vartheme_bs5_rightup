@@ -785,7 +785,6 @@ footer.footer hr {
   --vb-filter-input-border: #000;
   --vb-filter-input-border-width: 0.5px;
   --vb-filter-input-radius: 0;
-  --vb-filter-input-focus: var(--bs-primary);
   --vb-filter-submit-bg: #000;
   --vb-filter-submit-color: #fff;
   --vb-filter-submit-padding-x: 1.5rem;
@@ -892,9 +891,7 @@ footer.footer hr {
 #views-exposed-form-blog-all .form-select:focus,
 #views-exposed-form-blog-all input[type="text"]:focus,
 #views-exposed-form-blog-all select:focus {
-  border-color: var(--vb-filter-input-focus);
-  outline: 0;
-  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+  --vb-filter-input-border: var(--bs-primary);
 }
 
 .vb-filter-bar .views-exposed-form .form-actions,
@@ -929,6 +926,13 @@ footer.footer hr {
   opacity: 0.85;
   color: var(--vb-filter-submit-color);
   background: var(--vb-filter-submit-bg);
+}
+
+.vb-filter-bar .views-exposed-form .form-submit:focus-visible,
+#views-exposed-form-blog-all .form-submit:focus-visible {
+  outline: 0.125rem solid var(--vartheme-focus-inner-color);
+  outline-offset: 0;
+  box-shadow: 0 0 0 0.25rem var(--vartheme-focus-outer-color);
 }
 
 .vb-filter-bar .views-exposed-form [id*="edit-reset"],
@@ -1268,12 +1272,14 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
     scrollbar-width: none;
   }
 
-  .block-facet-blocksearch-tabs-category .nav-link {
+  .block-facet-blocksearch-tabs-category .tabs .nav-link {
     white-space: nowrap;
   }
 
-  .block-facet-blocksearch-tabs-category .nav-link:focus-visible {
-    box-shadow: inset 0 0 0 0.25rem rgba(0, 0, 0, 0.25);
+  .block-facet-blocksearch-tabs-category .tabs .nav-link:focus-visible {
+    outline: 0.125rem solid var(--vartheme-focus-outer-color);
+    outline-offset: -0.125rem;
+    box-shadow: inset 0 0 0 0.25rem var(--vartheme-focus-inner-color);
   }
 }
 

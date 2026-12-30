@@ -18,7 +18,6 @@
   --icon-toggle-button-bg: transparent;
   --icon-toggle-button-color-hover: var(--bs-accent);
   --icon-toggle-button-radius: 0;
-  --icon-toggle-focus-ring: #{$focus-ring-width} solid var(--bs-focus-ring-color);
   --icon-toggle-transition: #{$transition-base};
   // Design: the header search icon is 32px on mobile (13550:6143) and
   // 24px from md up (12728:12897).
@@ -79,11 +78,6 @@
     // keyboard focus ring below is what remains visible.
     &:hover {
       color: var(--icon-toggle-button-color-hover);
-    }
-
-    &:focus-visible {
-      outline: var(--icon-toggle-focus-ring);
-      outline-offset: #{$spacer * 0.125};
     }
   }
 

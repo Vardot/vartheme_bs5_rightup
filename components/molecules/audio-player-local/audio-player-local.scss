@@ -191,11 +191,6 @@ $audio-player-local-accent-colors: map-merge($theme-colors, (
   background: transparent;
   cursor: pointer;
 
-  &:focus-visible {
-    outline: 2px solid var(--audio-player-local-accent);
-    outline-offset: 2px;
-  }
-
   @mixin audio-player-local-track {
     height: 0.3125rem;
     border: 0;

@@ -26,16 +26,6 @@
     }
   }
 
-  // The stretched link has no box of its own, so the row carries its focus ring.
-  &:has(.stretched-link:focus-visible) {
-    outline: 2px solid var(--bs-tertiary);
-    outline-offset: 2px;
-  }
-
-  .stretched-link:focus-visible {
-    outline: none;
-  }
-
   // Figma: the play control lightens on hover and again while pressed.
   &__icon {
     transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;

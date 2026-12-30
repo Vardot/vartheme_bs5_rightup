@@ -55,11 +55,6 @@
   color: var(--offcanvas-menu-trigger-color-hover);
 }
 
-.offcanvas-menu__trigger:focus-visible {
-  outline: 0.25rem solid var(--bs-focus-ring-color);
-  outline-offset: 0.125rem;
-}
-
 .offcanvas-menu__icon::before {
   display: block;
   width: var(--offcanvas-menu-icon-size);
