@@ -13,7 +13,7 @@ A podcast/show card: uploaded cover image, a single drag & drop content slot, a 
 - `image_ratio`/`image_fit` control cropping the same way as `atoms/image`
 - `content_slot` accepts any component — drop `atoms/heading` + `atoms/text`, or a rich text field
 - the footer row only renders when `meta_text` or `button_url` is set; when only one is present, alignment adjusts (meta text alone sits left, button alone sits right)
-- `stretched_link` requires `button_url` — makes the entire card clickable, while the visible button stays independently focusable via `position-relative`/`z-2`
+- `stretched_link` requires `button_url` — makes the entire card clickable, for a pointer only, while the visible button stays focusable via `position-relative`/`z-2`
 
 > ### Bootstrap documentation
 > - [Card](https://getbootstrap.com/docs/5.3/components/card/)

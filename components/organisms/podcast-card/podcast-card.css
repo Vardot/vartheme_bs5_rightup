@@ -48,19 +48,3 @@
 .podcast-card__meta {
   font-size: 1.125rem;
 }
-
-.podcast-card__button.btn:focus-visible,
-.podcast-card__button:focus-visible {
-  outline: 2px solid var(--bs-tertiary) !important;
-  outline-offset: 2px;
-  box-shadow: none !important;
-}
-
-.podcast-card:has(.stretched-link:focus-visible) {
-  outline: 2px solid var(--bs-tertiary);
-  outline-offset: 2px;
-}
-
-.podcast-card .stretched-link:focus-visible {
-  outline: none;
-}
