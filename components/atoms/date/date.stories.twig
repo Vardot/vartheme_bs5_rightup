@@ -50,6 +50,16 @@
         "'Display (fs-1)'": 'fs-1',
       },
     },
+    format: {
+      name: 'Format',
+      description: 'Short or whole name of the month.',
+      control: 'select',
+      defaultValue: 'medium',
+      options: {
+        "'Jan 31, 2025 (default)'": 'medium',
+        "'January 31, 2025'": 'long',
+      },
+    },
   },
 } %}
 
@@ -59,6 +69,18 @@
     date: '2026-01-15',
     text_color: 'text-body',
     size: 'fs-5',
+  },
+} %}
+{{ include('vartheme_bs5_rightup:date') }}
+{% endstory %}
+
+{% story Long with {
+  name: 'Whole name of the month',
+  args: {
+    date: '2026-01-15',
+    text_color: 'text-body',
+    size: 'fs-5',
+    format: 'long',
   },
 } %}
 {{ include('vartheme_bs5_rightup:date') }}

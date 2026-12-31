@@ -7,7 +7,7 @@ A semantic date display that renders an ISO 8601 date inside a `<time>` element 
 Use this component when you need a machine-readable, accessible date that can:
 
 - render an ISO 8601 date (`YYYY-MM-DD`) inside a `<time datetime="...">` element
-- show the date as human-readable visible text (`M j, Y`, e.g. `Jan 31, 2025`)
+- show the date as human-readable visible text (e.g. `Jan 31, 2025` or `January 31, 2025`)
 - default to today's date when no date is provided
 - apply a Bootstrap text color utility
 - optionally apply a Bootstrap font-size utility
@@ -28,6 +28,8 @@ Use this component when you need a machine-readable, accessible date that can:
 
 - `text_color`: Bootstrap text-color utility — `text-primary`, `text-secondary`, `text-success`, `text-danger`, `text-warning`, `text-info`, `text-muted`, `text-white`, `text-dark`, `text-body`; defaults to `text-body`
 - `size`: Bootstrap font-size utility — `fs-6`, `fs-5`, `fs-4`, `fs-3`, `fs-2`, `fs-1`; defaults to none (inherits from context)
+
+- `format`: `medium` (`Jan 31, 2025`) or `long` (`January 31, 2025`); defaults to `medium`
 
 ## Font size values
 
