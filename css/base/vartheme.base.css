@@ -1315,6 +1315,16 @@ blockquote:not([class]) > :last-child {
   margin-bottom: 0;
 }
 
+@media (max-width: 767.98px) {
+  .flex-column.gap-3 > h1 {
+    margin-bottom: 0;
+  }
+}
+
+.flex-row > .block {
+  max-width: 100%;
+}
+
 :is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
   --vb-display-letter-spacing: normal;
 }
@@ -1521,7 +1531,8 @@ blockquote:not([class]) > :last-child {
 
 @media (max-width: 767.98px) {
   .views-exposed-form--search--results-block {
-    --search-sort-height: 2.5rem;
+    --search-field-height: 2.1875rem;
+    --search-sort-height: 2.3125rem;
 
     margin-block-start: 1.5rem;
   }

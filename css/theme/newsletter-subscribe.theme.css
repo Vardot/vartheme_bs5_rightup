@@ -33,3 +33,15 @@
   --bs-btn-hover-color: #000;
   --bs-btn-active-color: #000;
 }
+
+@media (max-width: 767.98px) {
+  .webform-submission-newsletter-subscribe-form .form-email {
+    min-height: 2.3125rem;
+    padding-block: 0;
+  }
+
+  .webform-submission-newsletter-subscribe-form .form-submit,
+  .webform-submission-newsletter-subscribe-form .webform-button--submit {
+    height: 100%;
+  }
+}

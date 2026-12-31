@@ -1,7 +1,7 @@
 // @file
 // Section: its container on a page, the space below a page title and above its
-// footer, and a vertical rule between columns. The rule is for tablets and
-// desktops only: on phones the columns are stacked.
+// footer, and a rule between columns: vertical on tablets and desktops,
+// horizontal on phones where the columns are stacked.
 
 @import "../../defaults";
 
@@ -28,6 +28,16 @@ main:has(.sdc-section--band:last-child) {
 }
 
 .sdc-section__row--divided {
+  @include media-breakpoint-down(md) {
+    > div:not(:first-child)::before {
+      display: block;
+      margin-block: calc(var(--bs-gutter-y) * -.5) calc(var(--bs-gutter-y) * .5);
+      border-block-start: var(--bs-border-width) solid;
+      border-color: inherit;
+      content: "";
+    }
+  }
+
   @include media-breakpoint-up(md) {
     // The rule is as high as the row.
     &.align-items-start {

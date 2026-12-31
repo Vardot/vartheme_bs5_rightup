@@ -61,3 +61,18 @@
     --bs-btn-active-color: #{$black};
   }
 }
+
+// On phones the field and the button are less high, both the same.
+@include media-breakpoint-down(md) {
+  .webform-submission-newsletter-subscribe-form {
+    .form-email {
+      min-height: $spacer * 2.3125;
+      padding-block: 0;
+    }
+
+    .form-submit,
+    .webform-button--submit {
+      height: 100%;
+    }
+  }
+}

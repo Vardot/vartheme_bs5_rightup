@@ -20,6 +20,16 @@ main:has(.sdc-section--band:last-child) {
   margin-block-start: 2rem;
 }
 
+@media (max-width: 767.98px) {
+  .sdc-section__row--divided > div:not(:first-child)::before {
+    display: block;
+    content: "";
+    border-color: inherit;
+    border-block-start: var(--bs-border-width) solid;
+    margin-block: calc(var(--bs-gutter-y) * -0.5) calc(var(--bs-gutter-y) * 0.5);
+  }
+}
+
 @media (min-width: 768px) {
   .sdc-section__row--divided.align-items-start {
     align-items: stretch !important;
