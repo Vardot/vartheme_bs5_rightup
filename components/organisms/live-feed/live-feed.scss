@@ -11,46 +11,34 @@
 .live-feed {
   --live-feed-duration: 30s;
 
-  // The bar the design draws (VBN Stylesheet, header-desktop 12725:11524): a
-  // 43px strip — 12px of padding above and below a 19px line — with the page
-  // margin down each side and 40px between the label and the ticker.
-  // The whole strip is set at the design's 14px, so the label, the items and
-  // the track's own `em`-based minimum all resolve against it rather than
-  // against the 18px body size.
-  font-size: #{$spacer * 0.875};
+  --live-feed-fade: #{$spacer * 2.5};
+
+  padding: ($spacer * 0.75) $spacer;
+  gap: $spacer * 0.75;
+  font-size: $spacer * 0.75;
   line-height: 1.35;
-  padding-block: #{$spacer * 0.75};
-  padding-inline: #{$spacer};
-  gap: #{$spacer * 2.5};
 
   @include media-breakpoint-up(md) {
-    padding-inline: #{$spacer * 4};
+    --live-feed-fade: #{$spacer * 6.25};
+
+    padding-inline: $spacer * 4;
+    gap: $spacer * 2.5;
+    font-size: $spacer * 0.875;
   }
 }
 
-// The label and the items are the design's 14px at 1.35, not the 18px body
-// size the anchor would otherwise inherit — that inherited size is what made
-// the strip 37px tall with a 27px row inside it.
-.live-feed__label,
-.live-feed-item {
-  padding-block: 0;
-  font-size: #{$spacer * 0.875};
-  line-height: 1.35;
-}
-
-.live-feed__label {
+// In a band of the same color, the feed is as wide as the texts of the page.
+.bg-accent .live-feed {
   padding-inline: 0;
 }
 
-// The design spaces items by a 32px gap rather than by padding on each item,
-// so the first one starts flush against the 40px label gap.
 .live-feed__track,
 .live-feed__group {
-  gap: #{$spacer * 2};
-}
+  gap: $spacer * 1.5;
 
-.live-feed-item {
-  padding-inline: 0;
+  @include media-breakpoint-up(md) {
+    gap: $spacer * 2;
+  }
 }
 
 // Keep a time and a title in another script from reordering each other,
@@ -62,8 +50,8 @@
 
 .live-feed__track-wrapper {
   // Fade the scrolling row's edges rather than cutting items off sharply.
-  mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--live-feed-fade), black calc(100% - var(--live-feed-fade)), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--live-feed-fade), black calc(100% - var(--live-feed-fade)), transparent);
 }
 
 // A feed driven by a view arrives wrapped: Views emits its own container, a
@@ -118,29 +106,6 @@
 @media (prefers-reduced-motion: reduce) {
   .live-feed__track.is-looping {
     animation: none;
-  }
-}
-
-// Each ticker link is its own pointer target, so it gets 24px of height.
-.live-feed-item {
-  min-block-size: 1.5rem;
-  align-items: center;
-}
-
-.live-feed-item + .live-feed-item {
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    inline-size: 0.25rem;
-    block-size: 0.25rem;
-    border-radius: 50%;
-    background-color: var(--bs-black);
-    opacity: 0.3;
   }
 }
 

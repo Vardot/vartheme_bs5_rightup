@@ -307,10 +307,13 @@ h6 a:focus,
   }
 }
 
+.page > header[role="banner"] .sdc-section__footer .nav-link::after {
+  background: #dbd0ff;
+}
+
 .page > header[role="banner"] .sdc-section__footer .nav-link:hover,
-.page > header[role="banner"] .sdc-section__footer .nav-link:focus,
-.page > header[role="banner"] .sdc-section__footer .nav-link:active {
-  color: var(--bs-white);
+.page > header[role="banner"] .sdc-section__footer .nav-link:focus {
+  color: #dbd0ff;
 }
 
 .page > header[role="banner"] .sdc-section__footer .nav-link:hover::after,
@@ -323,6 +326,15 @@ h6 a:focus,
 :where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link:hover::after,
 :where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link:focus::after,
 :where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-link.is-active::after {
+  transform-origin: right;
+}
+
+.page > header[role="banner"] .sdc-section__footer .nav-item.active > .nav-link::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+:where([dir="rtl"]) .page > header[role="banner"] .sdc-section__footer .nav-item.active > .nav-link::after {
   transform-origin: right;
 }
 

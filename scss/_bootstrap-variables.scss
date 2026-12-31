@@ -156,6 +156,9 @@ $tertiary-border-subtle: tint-color($tertiary, 60%);
 // Accent — mint. Same reasoning as tertiary above.
 $accent:               #00F5D4;
 
+// A menu link on black: its hover color, and the line of the current page.
+$menu-link-hover-color: #DBD0FF;
+
 $accent-text-emphasis: #212529;
 $accent-bg-subtle:     #E2FCF5;
 $accent-border-subtle: tint-color($accent, 60%);

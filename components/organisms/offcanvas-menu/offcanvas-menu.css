@@ -4,9 +4,9 @@
   --offcanvas-menu-icon-menu: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 25 25%27%3E%3Cpath d=%27M0 4.5h25v2H0zM0 11.5h25v2H0zM0 18.5h25v2H0z%27/%3E%3C/svg%3E");
   --offcanvas-menu-icon-close: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M18.75 3.0125L16.9875 1.25L10 8.2375L3.0125 1.25L1.25 3.0125L8.2375 10L1.25 16.9875L3.0125 18.75L10 11.7625L16.9875 18.75L18.75 16.9875L11.7625 10L18.75 3.0125Z%27/%3E%3C/svg%3E");
   --offcanvas-menu-trigger-color: var(--bs-white);
-  --offcanvas-menu-trigger-color-hover: var(--bs-tertiary);
   --offcanvas-menu-body-bg: var(--bs-tertiary-bg-subtle);
   --offcanvas-menu-text-color: var(--bs-black);
+  --offcanvas-menu-text-color-hover: var(--bs-tertiary);
   --offcanvas-menu-divider-color: var(--bs-tertiary);
   --offcanvas-menu-panel-width: min(34rem, 100%);
   --offcanvas-menu-padding-x: 4rem;
@@ -15,6 +15,7 @@
   --offcanvas-menu-search-gap: 5rem;
   --offcanvas-menu-search-width: 26rem;
   --offcanvas-menu-field-height: 2.875rem;
+  --offcanvas-menu-field-gutter: 1rem;
   --offcanvas-menu-submit-gutter: 1.5rem;
   --offcanvas-menu-submit-font-size: 1rem;
   --offcanvas-menu-field-icon: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3E%3Cpath d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3E%3C/svg%3E");
@@ -30,6 +31,7 @@
     --offcanvas-menu-search-gap: 2.5rem;
     --offcanvas-menu-search-width: 100%;
     --offcanvas-menu-field-height: 2.1875rem;
+    --offcanvas-menu-field-gutter: 0.5rem;
     --offcanvas-menu-submit-gutter: 1rem;
     --offcanvas-menu-submit-font-size: 0.875rem;
   }
@@ -48,11 +50,6 @@
   border: 0;
   background: transparent;
   appearance: none;
-}
-
-.offcanvas-menu__trigger:hover,
-.offcanvas-menu__trigger:focus {
-  color: var(--offcanvas-menu-trigger-color-hover);
 }
 
 .offcanvas-menu__icon::before {
@@ -178,7 +175,7 @@
 .offcanvas-menu__utility .nav-link:hover,
 .offcanvas-menu__utility .nav-link:focus,
 .offcanvas-menu__utility .nav-link:active {
-  color: var(--offcanvas-menu-text-color);
+  color: var(--offcanvas-menu-text-color-hover);
 }
 
 .offcanvas-menu__menu .nav-link:hover::after,
@@ -197,6 +194,17 @@
 :where([dir="rtl"]) .offcanvas-menu__utility .nav-link:hover::after,
 :where([dir="rtl"]) .offcanvas-menu__utility .nav-link:focus::after,
 :where([dir="rtl"]) .offcanvas-menu__utility .nav-link.is-active::after {
+  transform-origin: right;
+}
+
+.offcanvas-menu__menu .nav-item.active > .nav-link::after,
+.offcanvas-menu__utility .nav-item.active > .nav-link::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+:where([dir="rtl"]) .offcanvas-menu__menu .nav-item.active > .nav-link::after,
+:where([dir="rtl"]) .offcanvas-menu__utility .nav-item.active > .nav-link::after {
   transform-origin: right;
 }
 
@@ -252,7 +260,7 @@
   margin: 0;
   border: 1px solid var(--bs-black);
   border-radius: 0;
-  background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat left 1rem center/1.5rem;
+  background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat left calc(var(--offcanvas-menu-field-gutter) + 0.21875rem) center/1.0625rem;
   font-family:
     Rubik,
     "Droid Arabic Kufi",
@@ -267,11 +275,15 @@
     sans-serif;
   font-size: 0.875rem;
   line-height: 1.5;
-  padding-inline: 3rem 1rem;
+  padding-inline: calc(var(--offcanvas-menu-field-gutter) + 2rem) var(--offcanvas-menu-field-gutter);
 }
 
 :where([dir="rtl"]) .offcanvas-menu__search .views-exposed-form .form-control {
-  background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat right 1rem center/1.5rem;
+  background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat right calc(var(--offcanvas-menu-field-gutter) + 0.21875rem) center/1.0625rem;
+}
+
+.offcanvas-menu__search .views-exposed-form .form-control::placeholder {
+  color: var(--bs-black);
 }
 
 .offcanvas-menu__search .views-exposed-form .btn {
