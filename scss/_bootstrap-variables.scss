@@ -234,6 +234,16 @@ $carousel-control-next-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w
 
 $carousel-transition-duration: .6s !default;
 
+// The content is 82rem wide, and has 1rem at its sides on a phone.
+$container-max-widths: (
+  sm: 33.75rem,
+  md: 45rem,
+  lg: 60rem,
+  xl: 71.25rem,
+  xxl: 84rem
+);
+$container-padding-x: 2rem;
+
 // Figma's 32px grid gutter (size-6). Bootstrap's gutters stop at 24px, then 48px.
 $spacer: 1rem !default;
 $gutters: (

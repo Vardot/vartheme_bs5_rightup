@@ -394,10 +394,6 @@ footer.footer {
     padding-block: 2.5rem;
   }
 
-  footer.footer .container {
-    padding-inline: 1rem;
-  }
-
   footer.footer .flex-row:has(> .block-system-menu-blocksocial-media-menu) {
     flex-direction: column !important;
     align-items: flex-start !important;
