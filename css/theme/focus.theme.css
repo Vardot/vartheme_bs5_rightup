@@ -25,7 +25,7 @@ html {
   box-shadow: none;
 }
 
-:root :focus-visible:not(.form-control, [tabindex="-1"]),
+:root :focus-visible:not(.form-control:not(.form-select), [tabindex="-1"]),
 :root .btn-check:focus-visible + .btn {
   outline: 0.125rem solid var(--vartheme-focus-inner-color);
   outline-offset: 0;

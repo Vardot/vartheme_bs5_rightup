@@ -34,7 +34,7 @@ html {
 }
 
 // In a text field the caret shows the focus, and `tabindex="-1"` is for scripts only.
-:root :focus-visible:not(.form-control, [tabindex="-1"]),
+:root :focus-visible:not(.form-control:not(.form-select), [tabindex="-1"]),
 :root .btn-check:focus-visible + .btn {
   @include focus-ring;
 }
