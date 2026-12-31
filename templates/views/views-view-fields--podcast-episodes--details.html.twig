@@ -7,7 +7,7 @@
 {{ attach_library('core/components.vartheme_bs5_rightup--byline') }}
 {% set host = fields.field_host.content|striptags|trim %}
 <div class="font-serif">
-  <p class="d-flex align-items-center gap-2 mb-2 fs-5 opacity-75">
+  <p class="d-flex align-items-center gap-2 py-2 mb-1 fs-5 opacity-75">
     <time datetime="{{ fields.created_2.content|striptags|trim }}">{{ fields.created.content|striptags|trim }}</time>
     <span class="byline__divider" aria-hidden="true"></span>
     <span>{{ fields.created_1.content|striptags|trim }}</span>

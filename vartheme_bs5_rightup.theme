@@ -454,6 +454,10 @@ function vartheme_bs5_rightup_preprocess_user(&$variables) {
   if (!$user || !$user->id()) {
     return;
   }
+  // The banner of an author starts with the breadcrumb.
+  if (($variables['elements']['#view_mode'] ?? '') === 'author_banner') {
+    $variables['breadcrumb'] = \Drupal::service('breadcrumb')->build(\Drupal::routeMatch())->toRenderable();
+  }
   if (!$user->access('update')) {
     return;
   }

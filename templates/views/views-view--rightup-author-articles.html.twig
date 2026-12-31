@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * The articles of an author, below a title with the author's name.
+ *
+ * @see template_preprocess_views_view()
+ *
+ * @ingroup themeable
+ */
+#}
+{% set list %}
+  <div class="row gx-6">
+    <div class="col-lg-8">
+      {{ include('vartheme_bs5_rightup:divider', {
+        text: 'Latest by @name'|t({'@name': view.argument.uid.getTitle()}),
+        border_color: 'border-tertiary',
+        margin_top: 'mt-0',
+      }, with_context: false) }}
+      {{ rows }}
+    </div>
+  </div>
+{% endset %}
+{% include 'vartheme_bs5_rightup:views-view' with {rows: rows ? list : rows} %}
