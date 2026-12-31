@@ -65,6 +65,7 @@
 
 {# Logic: merge the tab container classes as arrays. #}
 {% set tabs_block_classes = ['tabs', 'nav', 'nav-' ~ shape]
+  |merge(shape == 'tabs' ? ['gap-3'] : (border_color != 'default' ? ['border-bottom'] : []))
   |merge(active_bg_classes)
   |merge(active_color_classes)
   |merge(border_color_classes)

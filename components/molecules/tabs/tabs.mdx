@@ -25,9 +25,9 @@ import templateSource from './tabs.twig?raw';
 |---|---|---|---|
 | `tabs_id` | string | Tabs container id — leave empty to auto-generate | auto-generated |
 | `shape` | string | `tabs` or `pills` | `tabs` |
-| `active_bg` | string | Bootstrap theme color for the active tab's background (`default`, `black`, `secondary`, `primary`, `tertiary`, `accent`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `white`) | `default` (brand tertiary) |
-| `active_color` | string | Bootstrap theme color for the active tab's text (same color list as `active_bg`) | `default` (white) |
-| `border_color` | string | Bootstrap `border-*` utility for the shared bottom border (`default`, `border-black`, `border-secondary`, `border-primary`, `border-tertiary`, `border-accent`, `border-success`, `border-danger`, `border-warning`, `border-info`, `border-light`, `border-dark`, `border-white`) | `default` (neutral) |
+| `active_bg` | string | Bootstrap theme color for the active tab's background (`default`, `black`, `secondary`, `primary`, `tertiary`, `accent`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `white`) | `default` (tertiary for `pills`, none for `tabs`) |
+| `active_color` | string | Bootstrap theme color for the active tab's text (same color list as `active_bg`) | `default` (white for `pills`, body color for `tabs`) |
+| `border_color` | string | Bootstrap `border-*` utility for the shared bottom border (`default`, `border-black`, `border-secondary`, `border-primary`, `border-tertiary`, `border-accent`, `border-success`, `border-danger`, `border-warning`, `border-info`, `border-light`, `border-dark`, `border-white`) | `default` |
 | `attributes` | object | HTML attributes for the nav (tabs list) element | `{}` |
 
 ## Slots
@@ -48,7 +48,8 @@ import templateSource from './tabs.twig?raw';
   {{ include('vartheme_bs5_rightup:tab-item', {title: 'Fashion', url: '/fashion'}, with_context: false) }}
 {% endset %}
 {{ include('vartheme_bs5_rightup:tabs', {
-  shape: 'tabs',
+  shape: 'pills',
+  border_color: 'border-tertiary',
   items: items
 }, with_context: false) }}
 ```

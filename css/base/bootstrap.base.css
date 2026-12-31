@@ -276,8 +276,8 @@ table {
 }
 
 caption {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.46875rem;
+  padding-bottom: 0.46875rem;
   text-align: start;
   color: var(--bs-secondary-color);
 }
@@ -285,6 +285,7 @@ caption {
 th {
   text-align: inherit;
   text-align: -webkit-match-parent;
+  font-weight: 500;
 }
 
 thead,
@@ -547,7 +548,7 @@ progress {
 
 .blockquote {
   margin-bottom: 1rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .blockquote > :last-child {
@@ -2029,14 +2030,14 @@ progress {
   --bs-table-bg-state: initial;
   --bs-table-color: var(--bs-emphasis-color);
   --bs-table-bg: var(--bs-body-bg);
-  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-border-color: var(--bs-secondary-bg-subtle);
   --bs-table-accent-bg: transparent;
   --bs-table-striped-color: var(--bs-emphasis-color);
   --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
   --bs-table-active-color: var(--bs-emphasis-color);
   --bs-table-active-bg: rgba(var(--bs-emphasis-color-rgb), 0.1);
   --bs-table-hover-color: var(--bs-emphasis-color);
-  --bs-table-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
+  --bs-table-hover-bg: transparent;
 
   width: 100%;
   margin-bottom: 1rem;
@@ -2045,7 +2046,7 @@ progress {
 }
 
 .table > :not(caption) > * > * {
-  padding: 0.5rem 0.5rem;
+  padding: 0.46875rem 0.5rem;
   color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
   border-bottom-width: var(--bs-border-width);
   background-color: var(--bs-table-bg);
@@ -2061,7 +2062,7 @@ progress {
 }
 
 .table-group-divider {
-  border-top: calc(var(--bs-border-width) * 2) solid currentColor;
+  border-top: calc(var(--bs-border-width) * 2) solid var(--bs-secondary-bg-subtle);
 }
 
 .caption-top {
@@ -5762,26 +5763,26 @@ fieldset:disabled .btn {
 
 .modal {
   --bs-modal-zindex: 1055;
-  --bs-modal-width: 500px;
-  --bs-modal-padding: 1rem;
+  --bs-modal-width: 28.625rem;
+  --bs-modal-padding: 2rem;
   --bs-modal-margin: 0.5rem;
   --bs-modal-color: var(--bs-body-color);
-  --bs-modal-bg: var(--bs-body-bg);
+  --bs-modal-bg: var(--bs-tertiary-bg-subtle);
   --bs-modal-border-color: var(--bs-border-color-translucent);
-  --bs-modal-border-width: var(--bs-border-width);
-  --bs-modal-border-radius: var(--bs-border-radius-lg);
+  --bs-modal-border-width: 0;
+  --bs-modal-border-radius: 0;
   --bs-modal-box-shadow: var(--bs-box-shadow-sm);
-  --bs-modal-inner-border-radius: calc(var(--bs-border-radius-lg) - (var(--bs-border-width)));
-  --bs-modal-header-padding-x: 1rem;
-  --bs-modal-header-padding-y: 1rem;
-  --bs-modal-header-padding: 1rem 1rem;
+  --bs-modal-inner-border-radius: 0;
+  --bs-modal-header-padding-x: 2rem;
+  --bs-modal-header-padding-y: 2rem;
+  --bs-modal-header-padding: 2rem 2rem 0;
   --bs-modal-header-border-color: var(--bs-border-color);
-  --bs-modal-header-border-width: var(--bs-border-width);
-  --bs-modal-title-line-height: 1.5;
-  --bs-modal-footer-gap: 0.5rem;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-title-line-height: 1.35;
+  --bs-modal-footer-gap: 1rem;
   --bs-modal-footer-bg:;
   --bs-modal-footer-border-color: var(--bs-border-color);
-  --bs-modal-footer-border-width: var(--bs-border-width);
+  --bs-modal-footer-border-width: 0;
 
   position: fixed;
   z-index: var(--bs-modal-zindex);
@@ -6720,15 +6721,15 @@ fieldset:disabled .btn {
   --bs-offcanvas-zindex: 1045;
   --bs-offcanvas-width: 400px;
   --bs-offcanvas-height: 30vh;
-  --bs-offcanvas-padding-x: 1rem;
-  --bs-offcanvas-padding-y: 1rem;
+  --bs-offcanvas-padding-x: 2rem;
+  --bs-offcanvas-padding-y: 2rem;
   --bs-offcanvas-color: var(--bs-body-color);
   --bs-offcanvas-bg: var(--bs-body-bg);
-  --bs-offcanvas-border-width: var(--bs-border-width);
+  --bs-offcanvas-border-width: 0;
   --bs-offcanvas-border-color: var(--bs-border-color-translucent);
   --bs-offcanvas-box-shadow: var(--bs-box-shadow-sm);
   --bs-offcanvas-transition: transform 0.3s ease-in-out;
-  --bs-offcanvas-title-line-height: 1.5;
+  --bs-offcanvas-title-line-height: 1.35;
 }
 
 @media (max-width: 575.98px) {

@@ -276,8 +276,8 @@ a > .ck-content code {
 }
 
 .ck-content caption {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  padding-top: 0.46875rem;
+  padding-bottom: 0.46875rem;
   text-align: start;
   color: var(--bs-secondary-color);
 }
@@ -285,6 +285,7 @@ a > .ck-content code {
 .ck-content th {
   text-align: inherit;
   text-align: -webkit-match-parent;
+  font-weight: 500;
 }
 
 .ck-content thead,
@@ -549,7 +550,7 @@ a > .ck-content code {
 
 .ck-content .blockquote {
   margin-bottom: 1rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .ck-content .blockquote > :last-child {
@@ -602,14 +603,14 @@ a > .ck-content code {
   --bs-table-bg-state: initial;
   --bs-table-color: var(--bs-emphasis-color);
   --bs-table-bg: var(--bs-body-bg);
-  --bs-table-border-color: var(--bs-border-color);
+  --bs-table-border-color: var(--bs-secondary-bg-subtle);
   --bs-table-accent-bg: transparent;
   --bs-table-striped-color: var(--bs-emphasis-color);
   --bs-table-striped-bg: rgba(var(--bs-emphasis-color-rgb), 0.05);
   --bs-table-active-color: var(--bs-emphasis-color);
   --bs-table-active-bg: rgba(var(--bs-emphasis-color-rgb), 0.1);
   --bs-table-hover-color: var(--bs-emphasis-color);
-  --bs-table-hover-bg: rgba(var(--bs-emphasis-color-rgb), 0.075);
+  --bs-table-hover-bg: transparent;
 
   width: 100%;
   margin-bottom: 1rem;
@@ -618,7 +619,7 @@ a > .ck-content code {
 }
 
 .ck-content .table > :not(caption) > * > * {
-  padding: 0.5rem 0.5rem;
+  padding: 0.46875rem 0.5rem;
   color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
   border-bottom-width: var(--bs-border-width);
   background-color: var(--bs-table-bg);
@@ -634,7 +635,7 @@ a > .ck-content code {
 }
 
 .ck-content .table-group-divider {
-  border-top: calc(var(--bs-border-width) * 2) solid currentColor;
+  border-top: calc(var(--bs-border-width) * 2) solid var(--bs-secondary-bg-subtle);
 }
 
 .ck-content .caption-top {

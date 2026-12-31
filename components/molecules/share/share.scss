@@ -100,6 +100,13 @@
   // The VBN design sets the label beside the icons on one row (13402:7718),
   // so the inline horizontal variant is a flex row and the label carries no
   // bottom margin. The vertical/rail variants keep the stacked label.
+  @include media-breakpoint-down(md) {
+    --webshare-button-size: #{$spacer * 1.875};
+    --webshare-icon-size: #{$spacer};
+    --webshare-heading-gap: #{$spacer * 0.5};
+    --webshare-heading-font-size: #{$font-size-sm};
+  }
+
   &--horizontal#{&}--inline {
     display: flex;
     align-items: center;

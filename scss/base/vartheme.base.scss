@@ -956,17 +956,132 @@ $rightup-dark-section-backgrounds: ".bg-primary", ".bg-success", ".bg-danger", "
   }
 }
 
-// A quote written in the editor looks like the Blockquote component.
+// A quote: a line at its start with a quotation mark in the middle of it. A
+// quote written in the editor looks like the Blockquote component.
+$quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.58 16'%3E%3Cpath d='M22.39 0c.37 0 .66.04.87.12.25.09.35.25.31.5-.04.2-.21.39-.5.55-.29.16-.66.35-1.11.55-1.2.45-2.26 1.05-3.17 1.79-.87.7-1.55 1.46-2.05 2.28-.49.78-.74 1.6-.74 2.46 0 .61.21 1.09.62 1.41.46.33.91.6 1.37.8.45.25.87.54 1.24.87.37.32.56.79.56 1.41 0 .9-.42 1.68-1.24 2.34-.79.61-1.68.92-2.67.92-1.24 0-2.3-.39-3.16-1.17-.87-.82-1.31-1.97-1.31-3.45 0-1.51.33-2.95 1-4.3a14 14 0 0 1 2.66-3.57A14.6 14.6 0 0 1 18.67.98 8.2 8.2 0 0 1 22.39 0ZM10.98 0c.37 0 .66.04.87.12.25.09.35.25.31.5-.05.2-.21.39-.5.55-.29.16-.66.35-1.12.55-1.2.45-2.25 1.05-3.16 1.79-.87.7-1.55 1.46-2.05 2.28-.45.78-.68 1.6-.68 2.46 0 .61.21 1.09.62 1.41.42.33.85.6 1.3.8.46.25.87.54 1.25.87.37.32.55.79.55 1.41 0 .9-.41 1.68-1.24 2.34-.78.61-1.67.92-2.66.92-1.25 0-2.3-.39-3.17-1.17C.43 14.01 0 12.86 0 11.38c0-1.51.33-2.95.99-4.3.71-1.36 1.6-2.55 2.67-3.57A14.6 14.6 0 0 1 7.26.98 8.2 8.2 0 0 1 10.98 0Z'/%3E%3C/svg%3E");
+
+.blockquote,
 blockquote:not([class]) {
-  padding-inline-start: $spacer * 1.5;
-  border-inline-start: $border-width solid var(--bs-tertiary);
-  font-size: 1.375rem;
-  font-weight: 500;
+  --blockquote-line-color: var(--bs-tertiary);
+
+  position: relative;
+  padding-inline-start: $spacer * 2.475;
+
+  @include media-breakpoint-up(md) {
+    font-size: 1.375rem;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: $spacer * 0.70625;
+    width: $border-width;
+    background: linear-gradient(var(--blockquote-line-color) calc(50% - #{$spacer * 0.875}), transparent 0 calc(50% + #{$spacer * 0.875}), var(--blockquote-line-color) 0);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - #{$spacer * 0.5});
+    inset-inline-start: 0;
+    width: $spacer * 1.475;
+    height: $spacer;
+    background-color: rgba($tertiary-text-emphasis, 0.1);
+    mask: $quote-mark center / contain no-repeat;
+  }
+
+  [dir="rtl"] &::after {
+    transform: scaleX(-1);
+  }
+
+  &.text-white {
+    --blockquote-line-color: var(--bs-secondary-bg-subtle);
+  }
+}
+
+blockquote:not([class]) {
+  margin-block-end: $spacer;
+  font-family: $font-family-serif;
+  font-weight: $font-weight-medium;
   font-style: italic;
+
+  @include media-breakpoint-down(md) {
+    font-size: $blockquote-font-size;
+  }
 
   > :last-child {
     margin-bottom: 0;
   }
+}
+
+// Tables: serif text in light lines, a background for the header, and a line
+// around the cell below the pointer.
+.table {
+  font-family: $font-family-serif;
+  font-size: 1rem;
+
+  > thead {
+    --bs-table-bg: var(--bs-secondary-bg-subtle);
+
+    font-family: $font-family-sans-serif;
+    line-height: $headings-line-height;
+  }
+}
+
+@each $variant, $value in $table-variants {
+  .table-#{$variant} > thead {
+    --bs-table-bg: inherit;
+  }
+}
+
+.table-hover > tbody > tr > :hover {
+  outline: $border-width solid var(--bs-body-color);
+  outline-offset: -$border-width;
+}
+
+// Modals.
+.modal-title {
+  font-size: 1.25rem;
+
+  @include media-breakpoint-up(md) {
+    font-size: 1.5rem;
+
+    html:not([dir="rtl"]) & {
+      letter-spacing: $rightup-display-letter-spacing;
+    }
+  }
+}
+
+.modal-content {
+  box-shadow: 0 ($spacer * 0.375) ($spacer * 1.875) rgba($black, 0.1);
+
+  @include media-breakpoint-down(md) {
+    --bs-modal-border-radius: #{$spacer * 0.5};
+    --bs-modal-padding: #{$spacer * 1.5};
+    --bs-modal-header-padding: #{$spacer * 2} #{$spacer * 1.5} 0;
+  }
+}
+
+.modal-header .btn-close {
+  --bs-btn-close-opacity: 1;
+
+  font-size: 1rem;
+}
+
+.modal-body {
+  padding-block: ($spacer * 0.5) 0;
+  font-family: $font-family-serif;
+  font-size: 0.875rem;
+
+  @include media-breakpoint-up(md) {
+    font-size: 1rem;
+  }
+}
+
+.modal-footer {
+  justify-content: flex-start;
+  padding-block: $spacer ($spacer * 1.5);
 }
 
 // Mobile type scale.
@@ -1222,12 +1337,8 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 // The category tabs sit flush. On a phone the row scrolls sideways instead of
 // wrapping onto a second line.
 .block-facet-blocksearch-tabs-category {
-  .tabs.nav-tabs {
-    gap: 0;
-  }
-
   @include media-breakpoint-down(md) {
-    .tabs.nav-tabs {
+    .tabs {
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;

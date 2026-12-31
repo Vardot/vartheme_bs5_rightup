@@ -10,8 +10,8 @@ A Bootstrap 5 blockquote with an optional citation footer and a dark or light co
 
 Use this component when you need a reusable blockquote that can:
 
-- render quote text inside a styled, italic, bold blockquote
-- switch between a dark or light color style (text and border utilities)
+- render quote text inside an italic blockquote, with a line and a quotation mark at its start
+- switch between a dark or light color style (text utilities)
 - optionally show a citation footer with the quotee name and position
 - expose per-region attribute objects for the blockquote, footer, and cite elements
 
@@ -39,8 +39,8 @@ Use this component when you need a reusable blockquote that can:
 
 | Value | Style |
 |---|---|
-| `dark` | Dark — `text-dark`, `border-secondary` |
-| `light` | Light — `text-white`, `border-light` |
+| `dark` | Dark — `text-body` |
+| `light` | Light — `text-white` |
 
 ## Available attributes
 
