@@ -19,7 +19,44 @@
 
 // Have a margin between field groups in forms.
 .form-group {
-  @include margin-bottom(1rem);
+  margin-bottom: $spacer * 1.5;
+}
+
+// The box of a choice stands in the middle of the first line of its label.
+.form-check-input {
+  margin-top: ($font-size-sm * $line-height-base - $form-check-input-width) * 0.5;
+}
+
+.form-check-label {
+  font-size: $font-size-sm;
+}
+
+// A note has the font of the texts. Drupal core gives text fields its class.
+.form-text:not(.form-control) {
+  font-family: $font-family-serif;
+}
+
+.form-control.form-text {
+  margin-top: 0;
+}
+
+textarea.form-control {
+  min-height: 8.6875rem;
+  padding-block: $input-padding-y-sm;
+
+  &.is-valid,
+  &.is-invalid {
+    background-position: top $input-padding-y-sm right $input-padding-y-sm;
+  }
+}
+
+// A select without a choice looks like an empty field.
+.form-select:has(> option:is([value=""], [value="All"], [value="_none"]):checked) {
+  color: $input-placeholder-color;
+
+  > option {
+    color: var(--bs-body-color);
+  }
 }
 
 // Required-field marker. Use a plain text asterisk coloured with the ready
@@ -33,7 +70,10 @@
     content: '*';
     margin-inline: 0.25em;
     color: var(--bs-danger);
-    line-height: 1;
+    font-size: 1.25em;
+    font-weight: 400;
+    line-height: 0;
+    vertical-align: 0.175em;
   }
 }
 
@@ -780,21 +820,8 @@ footer.footer {
 // unchanged without any config edit.
 .vb-filter-bar .views-exposed-form,
 #views-exposed-form-blog-all {
-  // Retuned to The Rightup's own design language. The layout below is inherited
-  // from Vartheme BS5, but its rounded grey field and ghost submit are that
-  // theme's brand. The Rightup design system draws a search field square, with
-  // a hairline black border and a solid black submit butted against it
-  // (VBN Stylesheet, `search-bar`, node 12725:11329).
   --vb-filter-gap: 1rem;
   --vb-filter-col-width: 16.4375rem;
-  --vb-filter-input-bg: #{$white};
-  --vb-filter-input-border: #{$black};
-  --vb-filter-input-border-width: 0.5px;
-  --vb-filter-input-radius: 0;
-  --vb-filter-submit-bg: #{$black};
-  --vb-filter-submit-color: #{$white};
-  --vb-filter-submit-padding-x: #{$spacer * 1.5};
-  --vb-filter-submit-padding-y: #{$spacer * 0.75};
 
   display: flex;
   flex-wrap: wrap;
@@ -813,11 +840,11 @@ footer.footer {
   }
 
   .form-item-search input[type="text"] {
-    padding-left: 2.25rem;
+    padding-inline-start: 2.25rem;
     /* stroke %23001D38 = $navy = --bs-dark; can't use CSS vars inside SVG data URIs */
     background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 14 14%27 fill=%27none%27%3E%3Cpath d=%27M6.125 11.375a5.25 5.25 0 1 0 0-10.5 5.25 5.25 0 0 0 0 10.5ZM13.125 13.125 9.84 9.84%27 stroke=%27%23001D38%27 stroke-width=%271.3%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: left 1rem center;
+    background-position: left 0.6875rem center;
     background-size: 0.875rem;
   }
 
@@ -834,91 +861,23 @@ footer.footer {
     }
   }
 
-  label {
-    margin-bottom: 0.5rem;
-    color: var(--bs-body-color);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.5;
-  }
-
-  .form-text,
-  .form-select,
-  input[type="text"],
-  select {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    transition:
-      border-color 0.15s ease-in-out,
-      box-shadow 0.15s ease-in-out;
-    color: var(--bs-body-color);
-    border: var(--vb-filter-input-border-width, var(--bs-border-width)) solid var(--vb-filter-input-border);
-    border-radius: var(--vb-filter-input-radius);
-    background-color: var(--vb-filter-input-bg);
-    font-size: 1rem;
-    line-height: 1.5;
-
-    &::placeholder {
-      color: var(--bs-secondary-color);
-    }
-
-    &:focus {
-      --vb-filter-input-border: var(--bs-primary);
-    }
-  }
-
   .form-actions {
     display: flex;
     align-items: center;
     margin: 0;
     gap: 1.5rem;
-    height: 3.125rem;
+    min-height: 2.8125rem;
   }
 
-  // The design's submit is a solid black button butted against the field, with
-  // a Medium 16px label — not the ghost link the base theme draws.
-  .form-submit {
-    padding: var(--vb-filter-submit-padding-y) var(--vb-filter-submit-padding-x);
-    transition:
-      opacity 0.15s ease-in-out,
-      color 0.15s ease-in-out;
-    color: var(--vb-filter-submit-color);
-    border: 0;
-    border-radius: 0;
-    background: var(--vb-filter-submit-bg);
-    box-shadow: none;
-    font-size: #{$spacer};
-    // Form chrome is Rubik: 500, not a synthesized 700.
-    font-weight: 500;
-    line-height: 1.35;
-
-    &:hover,
-    &:focus {
-      opacity: 0.85;
-      color: var(--vb-filter-submit-color);
-      background: var(--vb-filter-submit-bg);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
-  }
-
-  // Reset is secondary to Apply, so it stays a quiet text control rather than a
-  // second solid button. It must also undo the submit background it would
-  // otherwise inherit from the rule above: a muted foreground on the solid
-  // black submit background lands at roughly 1.3:1, which is unreadable.
+  // Reset is a button without a box.
   [id*="edit-reset"],
   input[name="reset"] {
-    padding-inline: 0;
-    color: var(--bs-secondary-color);
-    background: transparent;
-
-    &:hover,
-    &:focus {
-      color: var(--bs-body-color);
-      background: transparent;
-    }
+    --bs-btn-padding-x: 0;
+    --bs-btn-color: var(--bs-secondary-color);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
   }
 }
 
@@ -972,12 +931,12 @@ $rightup-dark-section-backgrounds: ".bg-primary", ".bg-success", ".bg-danger", "
 .rich-text,
 .field--type-text-long,
 .field--type-text-with-summary {
-  a:not([class]) {
+  a:not(.btn) {
     color: var(--bs-tertiary);
   }
 
-  &.text-white a:not([class]),
-  .text-white & a:not([class]) {
+  &.text-white a:not(.btn),
+  .text-white & a:not(.btn) {
     color: inherit;
   }
 }
@@ -1309,22 +1268,13 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
     display: none;
   }
 
-  // Views wraps a grouped filter in a fieldset that the base theme renders as a
-  // card. The rail prints the group label as its own heading, so the card
-  // chrome — header bar, border, body padding — is all redundant here.
+  // The rail prints the group label as its own heading.
   .form-composite {
     margin-block: 0;
-    border: 0;
-    background: none;
   }
 
-  .card-header,
   legend {
     display: none;
-  }
-
-  .card-body {
-    padding: 0;
   }
 
   // The Category and Content Type groups above are facets. This group is a
@@ -1488,11 +1438,11 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 .invalid-feedback,
 .form-item--error-message {
   position: relative;
-  padding: 0.625rem 0.9375rem;
-  padding-inline-start: 2.5625rem;
+  padding: 0.875rem 0.5625rem;
+  padding-inline-start: 2.1875rem;
   text-align: start;
   color: var(--bs-body-color);
-  border: 1px solid var(--bs-danger-border-subtle);
+  border: $border-width solid var(--bs-danger-border-subtle);
   border-radius: 0.125rem;
   background-color: var(--bs-danger-bg-subtle);
 
@@ -1502,7 +1452,7 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
     height: 1.5em;
     content: '';
     background-color: currentColor;
-    inset-inline-start: 0.9375rem;
+    inset-inline-start: 0.5625rem;
     mask: #{escape-svg($btn-close-bg)} center / 0.5625rem no-repeat;
   }
 
@@ -1514,7 +1464,7 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 .form-item--error-message {
   display: block;
   margin-top: 0.25rem;
-  font-size: 0.875em;
+  font-size: $font-size-sm;
   font-weight: $font-weight-normal;
 }
 
@@ -1569,6 +1519,55 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   > .description,
   > .invalid-feedback {
     flex: 0 0 100%;
+  }
+}
+
+// Fields of a webform beside each other.
+@include media-breakpoint-up(md) {
+  .webform-flexbox {
+    margin: 0 ($spacer * -0.5) ($spacer * 1.5);
+  }
+
+  .webform-flex--container {
+    margin-inline: $spacer * 0.5;
+  }
+}
+
+// The counter of a webform field is a note at the end.
+.text-count-wrapper {
+  margin-top: $form-text-margin-top;
+  color: $form-text-color;
+  font-family: $font-family-serif;
+  font-size: $form-text-font-size;
+  text-align: end;
+}
+
+// The phone field: flag, chevron, number.
+.iti--separate-dial-code .iti__selected-flag {
+  background-color: transparent;
+}
+
+.iti__selected-dial-code {
+  order: 1;
+  font-size: $input-font-size;
+}
+
+.iti__arrow {
+  width: auto;
+  height: auto;
+  margin-inline-start: $spacer * 0.5;
+  border: 0;
+  color: $form-select-indicator-color;
+
+  &::before {
+    @include chevron;
+
+    display: block;
+    content: '\F282';
+  }
+
+  &--up::before {
+    content: '\F286';
   }
 }
 

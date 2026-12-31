@@ -19,8 +19,22 @@ html {
   --vartheme-focus-outer-color: var(--bs-white);
 }
 
-// Fields have their own rule below, and `tabindex="-1"` is for scripts only.
-:root :focus-visible:not(.form-control, .form-select, [tabindex="-1"]),
+// The border of a focused field has the strong color of its state, and no ring.
+.form-control,
+.form-select {
+  &.is-valid:focus {
+    border-color: var(--bs-success);
+    box-shadow: none;
+  }
+
+  &.is-invalid:focus {
+    border-color: var(--bs-danger);
+    box-shadow: none;
+  }
+}
+
+// In a text field the caret shows the focus, and `tabindex="-1"` is for scripts only.
+:root :focus-visible:not(.form-control, [tabindex="-1"]),
 :root .btn-check:focus-visible + .btn {
   @include focus-ring;
 }
@@ -61,26 +75,6 @@ html {
 // The ticker cuts off what stands out of it, so the ring is inside.
 :root .live-feed-item.live-feed-item:focus-visible {
   @include focus-ring-inside;
-}
-
-// A focused field has a solid line and a soft ring in the color of its state.
-@mixin focus-field($name) {
-  border-color: var(--bs-#{$name});
-  outline: 0;
-  box-shadow: 0 0 0 1px var(--bs-#{$name}), 0 0 0 ($spacer * 0.25) rgba(var(--bs-#{$name}-rgb), 0.25);
-}
-
-:root .form-control:focus,
-:root .form-select:focus {
-  @include focus-field("primary");
-
-  &.is-valid {
-    @include focus-field("success");
-  }
-
-  &.is-invalid {
-    @include focus-field("danger");
-  }
 }
 
 // Contrast themes of the system drop shadows and colors.

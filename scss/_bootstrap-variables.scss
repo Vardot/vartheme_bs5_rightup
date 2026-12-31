@@ -156,15 +156,6 @@ $tertiary-border-subtle: tint-color($tertiary, 60%);
 // Accent — mint. Same reasoning as tertiary above.
 $accent:               #00F5D4;
 
-// Form field focus. The design's interaction guideline (VBN Stylesheet, Design
-// Interaction Guideline, "Form Field" and "Search Field") says the border turns
-// into the primary color on focus, over the animation it links to: a 0.35s
-// ease-in-out transition. Bootstrap's own default is tint-color($primary, 50%),
-// which on this theme's black primary resolves to #808080 and reads as grey
-// rather than as the brand.
-$input-focus-border-color: $primary;
-$input-transition: border-color .35s ease-in-out, box-shadow .35s ease-in-out;
-
 $accent-text-emphasis: #212529;
 $accent-bg-subtle:     #E2FCF5;
 $accent-border-subtle: tint-color($accent, 60%);
@@ -254,6 +245,57 @@ $gutters: (
   5: $spacer * 3,
   6: $spacer * 2,
 );
+
+// Override the default form variables. A focused field has only its border.
+$input-padding-y: 0.6875rem;
+$input-padding-x: 0.6875rem;
+$input-font-size: $font-size-sm;
+$input-border-color: var(--bs-black);
+$input-border-radius: 0;
+$input-focus-border-color: var(--bs-primary);
+$input-focus-box-shadow: none;
+$input-placeholder-color: $body-secondary-color;
+$input-disabled-bg: var(--bs-secondary-bg-subtle);
+$input-transition: border-color .35s ease-in-out;
+$input-padding-y-sm: 0.4375rem;
+$input-padding-x-sm: 0.6875rem;
+$input-font-size-sm: $font-size-sm;
+$input-border-radius-sm: 0;
+$input-border-radius-lg: 0;
+
+$form-label-font-size: 1rem;
+$form-label-font-weight: 500;
+$form-text-margin-top: 0.5rem;
+$form-text-font-size: 0.75rem;
+$form-text-color: rgba(#001D38, .7);
+$form-feedback-font-size: $font-size-sm;
+$legend-margin-bottom: 0.5rem;
+$legend-font-size: 1rem;
+$legend-font-weight: 500;
+
+$form-check-input-width: 1rem;
+$form-check-min-height: 1.3125rem;
+$form-check-padding-start: 1.5rem;
+$form-check-margin-bottom: 0.25rem;
+$form-check-input-border: var(--bs-border-width) solid var(--bs-black);
+$form-check-input-border-radius: 0;
+$form-check-input-focus-border: var(--bs-primary);
+$form-check-input-focus-box-shadow: none;
+$form-switch-width: 2rem;
+$form-switch-padding-start: 2.5rem;
+$form-switch-color: #001D38;
+$form-switch-focus-color: #001D38;
+
+$form-select-indicator-color: #080910;
+$form-select-bg-size: 1rem 0.75rem;
+$form-select-bg-position: right 0.9375rem center;
+$form-select-indicator-padding: 2.4375rem;
+
+// The icon of the state of a field: a circle, 1rem from the end.
+$input-height-inner-half: 1rem;
+$input-height-inner-quarter: 0.9375rem;
+$form-feedback-icon-valid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#198754'><path d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'/><path d='m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05'/></svg>");
+$form-feedback-icon-invalid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#DC3545'><path d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'/><path d='M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z'/></svg>");
 
 // The border of a valid and of an invalid field is light, their icon is strong.
 $form-valid-border-color: var(--bs-success-border-subtle);
