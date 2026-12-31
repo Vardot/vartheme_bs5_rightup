@@ -29,6 +29,9 @@ $accordion-button-active-icon: $accordion-button-icon;
 @import "../../../node_modules/bootstrap/scss/accordion";
 
 .accordion {
+  // Code keeps enough contrast on the background of an item.
+  --bs-code-color: currentcolor;
+
   @include media-breakpoint-down(md) {
     --bs-accordion-btn-padding-x: 1.5rem;
     --bs-accordion-body-padding-x: 1.5rem;
