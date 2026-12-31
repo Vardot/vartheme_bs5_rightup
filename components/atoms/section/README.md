@@ -90,12 +90,16 @@ When `aos_animation` is not `none`, the attributes `data-aos`, `data-aos-duratio
 | Value | Output |
 |---|---|
 | `100` | 1 column |
+| `83` | 1 column, 10 of 12, centered |
 | `50-50` | 2 equal columns |
 | `33-33-33` | 3 equal columns |
 | `75-25` | 2 columns, wide left |
 | `25-75` | 2 columns, wide right |
 | `67-33` | 2 columns, 8/4 split |
 | `33-67` | 2 columns, 4/8 split |
+| `42-50` | 2 columns, 5/6 split, space between |
+| `58-33` | 2 columns, 7/4 split, space between |
+| `67-25` | 2 columns, 8/3 split, space between |
 | `80-20` | 2 columns, 10/2 split |
 | `20-80` | 2 columns, 2/10 split |
 | `50-25-25` | 3 columns |

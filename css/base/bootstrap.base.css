@@ -7648,6 +7648,10 @@ fieldset:disabled .btn {
   --bs-aspect-ratio: 100%;
 }
 
+.ratio-1x2 {
+  --bs-aspect-ratio: 200%;
+}
+
 .ratio-2x1 {
   --bs-aspect-ratio: 50%;
 }
@@ -14218,6 +14222,10 @@ body .border-right-accent {
     --bs-aspect-ratio: 100%;
   }
 
+  .ratio-1x2-sm {
+    --bs-aspect-ratio: 200%;
+  }
+
   .ratio-2x1-sm {
     --bs-aspect-ratio: 50%;
   }
@@ -14246,6 +14254,10 @@ body .border-right-accent {
 @media (min-width: 768px) {
   .ratio-1x1-md {
     --bs-aspect-ratio: 100%;
+  }
+
+  .ratio-1x2-md {
+    --bs-aspect-ratio: 200%;
   }
 
   .ratio-2x1-md {
@@ -14278,6 +14290,10 @@ body .border-right-accent {
     --bs-aspect-ratio: 100%;
   }
 
+  .ratio-1x2-lg {
+    --bs-aspect-ratio: 200%;
+  }
+
   .ratio-2x1-lg {
     --bs-aspect-ratio: 50%;
   }
@@ -14306,6 +14322,10 @@ body .border-right-accent {
 @media (min-width: 1200px) {
   .ratio-1x1-xl {
     --bs-aspect-ratio: 100%;
+  }
+
+  .ratio-1x2-xl {
+    --bs-aspect-ratio: 200%;
   }
 
   .ratio-2x1-xl {
@@ -14338,6 +14358,10 @@ body .border-right-accent {
     --bs-aspect-ratio: 100%;
   }
 
+  .ratio-1x2-xxl {
+    --bs-aspect-ratio: 200%;
+  }
+
   .ratio-2x1-xxl {
     --bs-aspect-ratio: 50%;
   }
@@ -14361,6 +14385,10 @@ body .border-right-accent {
   .ratio-21x9-xxl {
     --bs-aspect-ratio: 42.8571428571%;
   }
+}
+
+.ratio-1x2-flip-xs {
+  --bs-aspect-ratio: calc(1 / 2 * 100%);
 }
 
 .ratio-2x1-flip-xs {
@@ -14388,6 +14416,10 @@ body .border-right-accent {
 }
 
 @media (min-width: 576px) {
+  .ratio-1x2-flip-sm {
+    --bs-aspect-ratio: calc(1 / 2 * 100%);
+  }
+
   .ratio-2x1-flip-sm {
     --bs-aspect-ratio: calc(2 / 1 * 100%);
   }
@@ -14414,6 +14446,10 @@ body .border-right-accent {
 }
 
 @media (min-width: 768px) {
+  .ratio-1x2-flip-md {
+    --bs-aspect-ratio: calc(1 / 2 * 100%);
+  }
+
   .ratio-2x1-flip-md {
     --bs-aspect-ratio: calc(2 / 1 * 100%);
   }
@@ -14440,6 +14476,10 @@ body .border-right-accent {
 }
 
 @media (min-width: 992px) {
+  .ratio-1x2-flip-lg {
+    --bs-aspect-ratio: calc(1 / 2 * 100%);
+  }
+
   .ratio-2x1-flip-lg {
     --bs-aspect-ratio: calc(2 / 1 * 100%);
   }
@@ -14466,6 +14506,10 @@ body .border-right-accent {
 }
 
 @media (min-width: 1200px) {
+  .ratio-1x2-flip-xl {
+    --bs-aspect-ratio: calc(1 / 2 * 100%);
+  }
+
   .ratio-2x1-flip-xl {
     --bs-aspect-ratio: calc(2 / 1 * 100%);
   }
@@ -14492,6 +14536,10 @@ body .border-right-accent {
 }
 
 @media (min-width: 1400px) {
+  .ratio-1x2-flip-xxl {
+    --bs-aspect-ratio: calc(1 / 2 * 100%);
+  }
+
   .ratio-2x1-flip-xxl {
     --bs-aspect-ratio: calc(2 / 1 * 100%);
   }

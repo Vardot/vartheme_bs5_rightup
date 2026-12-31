@@ -1297,6 +1297,12 @@ blockquote:not([class]) > :last-child {
   }
 }
 
+@media (max-width: 767.98px) {
+  .ratio-1x2 {
+    --bs-aspect-ratio: 100%;
+  }
+}
+
 :is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
   --vb-display-letter-spacing: normal;
 }
