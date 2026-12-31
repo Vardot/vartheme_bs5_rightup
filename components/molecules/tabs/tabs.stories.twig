@@ -8,10 +8,10 @@
 {% stories Tabs with {
   title: 'Molecules/Tabs',
   parameters: {
-    componentSubtitle: 'A horizontal tab / filter bar with a filled active-tab state (no border radius) and a shared bottom border.',
+    componentSubtitle: 'A horizontal tab / filter bar: boxes on a light line, or filled square boxes.',
     docs: {
       description: {
-        component: 'Bootstrap nav-tabs / nav-pills based filter bar. Place one or more Tab Item components inside the items slot; the active one renders as a filled square box (no border radius) on a shared bottom border line. Pair Tab Items with Tab Panes in the panes slot for real Bootstrap JS tab content.',
+        component: 'Bootstrap nav-tabs / nav-pills based filter bar. Place one or more Tab Item components inside the items slot; the shape decides how the active one looks. Pair Tab Items with Tab Panes in the panes slot for real Bootstrap JS tab content.',
       },
       story: {
         inline: true,
@@ -99,7 +99,8 @@
   name: 'Filter Tabs',
   args: {
     tabs_id: 'filter-tabs',
-    shape: 'tabs',
+    shape: 'pills',
+    border_color: 'border-tertiary',
   },
 } %}
   {% set items %}
@@ -109,7 +110,7 @@
     {{ include('vartheme_bs5_rightup:tab-item', {title: 'Arts', url: '/arts'}, with_context: false) }}
     {{ include('vartheme_bs5_rightup:tab-item', {title: 'Culture', url: '/culture'}, with_context: false) }}
   {% endset %}
-  {{ include('vartheme_bs5_rightup:tabs', {tabs_id: tabs_id, shape: shape, items: items}, with_context: false) }}
+  {{ include('vartheme_bs5_rightup:tabs', {tabs_id: tabs_id, shape: shape, border_color: border_color, items: items}, with_context: false) }}
 {% endstory %}
 
 {% story PillsShape with {
@@ -131,7 +132,7 @@
   name: 'Color Options',
   args: {
     tabs_id: 'color-options-tabs',
-    shape: 'tabs',
+    shape: 'pills',
     active_bg: 'accent',
     active_color: 'black',
     border_color: 'border-tertiary',

@@ -57,10 +57,30 @@ $lead-font-size: 1.25rem;
 $font-size-lg: 1.125rem;
 
 // Override the default quote font size.
-$blockquote-font-size: 1rem;
+$blockquote-font-size: 1.25rem;
 
 // On phones a heading keeps three quarters of its size.
 $rfs-factor: 3;
+
+// Override the default table variables.
+$table-cell-padding-y: 0.46875rem;
+$table-th-font-weight: 500;
+$table-border-color: var(--bs-secondary-bg-subtle);
+$table-group-separator-color: var(--bs-secondary-bg-subtle);
+$table-hover-bg: transparent;
+
+// Override the default modal variables.
+$modal-inner-padding: 2rem;
+$modal-footer-margin-between: 1rem;
+$modal-title-line-height: 1.35;
+$modal-content-bg: var(--bs-tertiary-bg-subtle);
+$modal-content-border-width: 0;
+$modal-content-border-radius: 0;
+$modal-content-inner-border-radius: 0;
+$modal-header-border-width: 0;
+$modal-header-padding: 2rem 2rem 0;
+$modal-footer-border-width: 0;
+$modal-md: 28.625rem;
 
 // Override the default headings font sizes.
 $h1-font-size: 3.25rem;

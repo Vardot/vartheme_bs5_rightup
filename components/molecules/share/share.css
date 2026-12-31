@@ -30,6 +30,15 @@
   box-sizing: border-box;
 }
 
+@media (max-width: 767.98px) {
+  .webshare {
+    --webshare-button-size: 1.875rem;
+    --webshare-icon-size: 1rem;
+    --webshare-heading-gap: 0.5rem;
+    --webshare-heading-font-size: 0.875rem;
+  }
+}
+
 .webshare--horizontal.webshare--inline {
   display: flex;
   align-items: center;

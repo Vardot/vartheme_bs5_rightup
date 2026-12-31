@@ -1,29 +1,50 @@
-.tabs.nav-tabs{
-  border-bottom:1px solid var(--bs-border-color);
-  gap:0.25rem;
+.tabs{
+  --bs-nav-link-padding-y:0.5rem;
+  --bs-nav-link-padding-x:0.75rem;
+  --bs-nav-link-font-size:1rem;
+  --bs-nav-link-font-weight:500;
+  --bs-nav-link-color:var(--bs-body-color);
+  --bs-nav-link-hover-color:var(--bs-body-color);
+  --bs-nav-link-disabled-color:var(--bs-body-color);
 }
 
-.tabs.nav-tabs .nav-link{
-  display:flex;
-  align-items:center;
-  margin-bottom:0;
-  padding:var(--size-sm-size-2, 0.5rem) var(--size-sm-size-3, 0.75rem);
-  text-transform:capitalize;
-  color:var(--text-dark-text, #000);
-  border:0;
-  border-radius:0;
-  background:var(--bs-white, #FFF);
+.tabs .nav-link{
   font-family:"Rubik", "Droid Arabic Kufi", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
-  font-size:1rem;
-  font-weight:var(--weight-primary-medium, 500);
   line-height:1.35;
-  gap:var(--size-sm-size-2, 0.5rem);
   overflow-wrap:anywhere;
 }
 
-.tabs.nav-tabs .nav-link.active{
-  color:var(--text-white-text, #FFF);
-  background:var(--brand-tertiary, #4F46E1);
+.tabs .nav-link.disabled{
+  opacity:0.5;
+}
+
+.tabs.nav-tabs{
+  --bs-nav-link-padding-y:0.75rem;
+  --bs-nav-link-padding-x:1.5rem;
+  --bs-nav-tabs-border-color:var(--bs-secondary-bg-subtle);
+  --bs-nav-tabs-border-radius:0.25rem;
+  --bs-nav-tabs-link-hover-border-color:var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-link-color);
+  --bs-nav-tabs-link-active-color:var(--bs-body-color);
+  --bs-nav-tabs-link-active-bg:var(--bs-body-bg);
+  --bs-nav-tabs-link-active-border-color:var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-body-bg);
+}
+
+.tabs.nav-tabs .nav-link:not(.active){
+  border-color:var(--bs-nav-tabs-link-hover-border-color);
+}
+
+.tabs.nav-tabs .nav-link:not(.active).disabled{
+  border-color:var(--bs-nav-tabs-border-color);
+}
+
+.tabs.nav-pills{
+  --bs-nav-pills-border-radius:0;
+  --bs-nav-pills-link-active-color:var(--bs-white);
+  --bs-nav-pills-link-active-bg:var(--bs-tertiary);
+}
+
+.tabs.nav-pills .nav-link:not(.active):hover{
+  background-color:var(--bs-tertiary-bg-subtle);
 }
 
 .tabs.tabs--active-bg-primary .nav-link.active{

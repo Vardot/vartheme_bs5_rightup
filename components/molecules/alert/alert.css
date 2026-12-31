@@ -1,7 +1,7 @@
 .alert {
   --bs-alert-bg: transparent;
-  --bs-alert-padding-x: 0.9375rem;
-  --bs-alert-padding-y: 0.9375rem;
+  --bs-alert-padding-x: 1rem;
+  --bs-alert-padding-y: 1rem;
   --bs-alert-margin-bottom: 1rem;
   --bs-alert-color: inherit;
   --bs-alert-border-color: transparent;
@@ -35,7 +35,7 @@
   position: absolute;
   z-index: 2;
   top: 0;
-  padding: 1.171875rem 0.9375rem;
+  padding: 1.25rem 1rem;
   inset-inline-end: 0;
 }
 
@@ -112,19 +112,19 @@
 .alert-dismissible .btn-close {
   --bs-btn-close-opacity: 1;
 
-  width: 0.75rem !important;
-  height: 0.75rem !important;
-  margin: 1.22rem !important;
-  padding: 0.225rem !important;
+  width: 1rem !important;
+  height: 1rem !important;
+  margin: 1.25rem 1rem !important;
+  padding: 0.25rem !important;
   background: none !important;
 }
 
 .alert-dismissible .btn-close::before {
   position: absolute;
   content: "";
-  background-color: var(--bs-alert-color);
+  background-color: var(--bs-primary-text-emphasis);
   inset: 0;
-  mask: var(--bs-btn-close-bg) center/0.75rem no-repeat;
+  mask: var(--bs-btn-close-bg) center/0.5833rem no-repeat;
 }
 
 .alert-primary {
@@ -177,10 +177,19 @@
   --bs-alert-link-color: var(--bs-body-color);
 }
 
+.alert {
+  font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-size: 1rem;
+}
+
 .alert a:not(.btn) {
   color: var(--bs-alert-link-color);
 }
 
 .alert > p:last-of-type {
   margin-bottom: 0;
+}
+
+.alert-secondary {
+  --bs-alert-bg: var(--bs-white);
 }

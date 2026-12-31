@@ -1,6 +1,6 @@
 # Tabs
 
-A horizontal tab / filter bar built on Bootstrap 5.3 navs, with an active tab rendered as a filled square box (no border radius) sitting on a shared bottom border.
+A horizontal tab / filter bar built on Bootstrap 5.3 navs, in two shapes: boxes on a light line (`tabs`), or filled square boxes (`pills`).
 
 ## Bootstrap reference
 
@@ -8,7 +8,7 @@ A horizontal tab / filter bar built on Bootstrap 5.3 navs, with an active tab re
 
 ## What it does
 
-Renders a `nav-tabs`/`nav-pills` list container. Place one or more [Tab Item](../tab-item/README.md) components inside the `items` slot. By default each Tab Item is a plain link (a filter/navigation row, not a tabbed content pane) — the active tab (`is_active: true`) renders as a filled square box with no border radius (`--brand-tertiary` background, white text); inactive tabs are plain text sitting on a shared 1px bottom border, on a white box background.
+Renders a `nav-tabs`/`nav-pills` list container. Place one or more [Tab Item](../tab-item/README.md) components inside the `items` slot. By default each Tab Item is a plain link (a filter/navigation row, not a tabbed content pane). With the shape `tabs` every tab is a box on a light line, and a closed tab has a dark line below it. With the shape `pills` the active tab (`is_active: true`) is a filled square box (tertiary background, white text); a `border_color` adds a line below the row, as in the category filter of the search page.
 
 Place one or more [Tab Pane](../tab-pane/README.md) components in this component's `panes` slot to turn the row into real Bootstrap JS tabs that toggle content panes below — the standard `nav` + `tab-content` Bootstrap pattern (see the [JavaScript behavior](https://getbootstrap.com/docs/5.3/components/navs-tabs/#javascript-behavior) docs). The Nth Tab Item pairs with the Nth Tab Pane automatically (see Notes) — no `pane_id`, and no matching `is_active` between the two, has to be typed anywhere; just keep Tab Items and Tab Panes in the same order in their respective slots.
 
@@ -26,10 +26,10 @@ Place one or more [Tab Pane](../tab-pane/README.md) components in this component
 | Property | Type | Description | Default |
 |---|---|---|---|
 | `tabs_id` | string | Tabs container id — leave empty to auto-generate | auto-generated |
-| `shape` | string | `tabs` (with the shared bottom border) or `pills` (no border, standalone) | `tabs` |
-| `active_bg` | string | Bootstrap theme color for the active tab's background (`black`, `secondary`, `primary`, `tertiary`, `accent`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `white`). Leave as Default for the design default | `default` (brand tertiary) |
-| `active_color` | string | Bootstrap theme color for the active tab's text (same color list as `active_bg`). Leave as Default for the design default | `default` (white) |
-| `border_color` | string | Bootstrap `border-*` utility for the shared bottom border (`border-black`, `border-secondary`, `border-primary`, `border-tertiary`, `border-accent`, `border-success`, `border-danger`, `border-warning`, `border-info`, `border-light`, `border-dark`, `border-white`). Leave as Default for the design default | `default` (neutral) |
+| `shape` | string | `tabs` (boxes on a light line) or `pills` (filled square boxes) | `tabs` |
+| `active_bg` | string | Bootstrap theme color for the active tab's background (`black`, `secondary`, `primary`, `tertiary`, `accent`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `white`). Leave as Default for the design default | `default` (tertiary for `pills`, none for `tabs`) |
+| `active_color` | string | Bootstrap theme color for the active tab's text (same color list as `active_bg`). Leave as Default for the design default | `default` (white for `pills`, body color for `tabs`) |
+| `border_color` | string | Bootstrap `border-*` utility for the shared bottom border (`border-black`, `border-secondary`, `border-primary`, `border-tertiary`, `border-accent`, `border-success`, `border-danger`, `border-warning`, `border-info`, `border-light`, `border-dark`, `border-white`). Leave as Default for the light line of `tabs`, and for `pills` without a line | `default` |
 | `attributes` | object | HTML attributes for the nav (tabs list) element | `{}` |
 
 ## Slots
@@ -50,7 +50,8 @@ Place one or more [Tab Pane](../tab-pane/README.md) components in this component
   {{ include('vartheme_bs5_rightup:tab-item', {title: 'Fashion', url: '/fashion'}, with_context: false) }}
 {% endset %}
 {{ include('vartheme_bs5_rightup:tabs', {
-  shape: 'tabs',
+  shape: 'pills',
+  border_color: 'border-tertiary',
   items: items
 }, with_context: false) }}
 ```
@@ -79,10 +80,10 @@ Place one or more [Tab Pane](../tab-pane/README.md) components in this component
 
 ## Notes
 
-- The active tab's default fill color (`--brand-tertiary`), text color (`--text-white-text`/`--text-dark-text`), and spacing (`--size-sm-size-2`/`--size-sm-size-3`) are exposed as CSS custom properties with Bootstrap-safe fallbacks, so they follow the active theme/design tokens automatically when the `active_bg`/`active_color` props are left as `default`.
+- The colors and the spacing of the tabs are Bootstrap's own `--bs-nav-*` variables, set in `tabs.scss`.
 - `active_bg`/`active_color` can't be passed down to the Tab Item components directly (Tab Item is a separate component, rendered independently of however the `items` slot was composed), so Tabs instead adds `tabs--active-bg-*`/`tabs--active-color-*` modifier classes to itself and targets any nested `.nav-link.active` with a plain CSS descendant selector (see `tabs.scss`) — this works regardless of how the items were authored.
 - `border_color` reuses a real Bootstrap `border-*` utility class directly, same as the [Divider](../../atoms/divider/README.md) component's `border_color` prop — Bootstrap's color utilities only ever set `border-color` (never width/style), so they safely recolor just the visible bottom border without needing any extra CSS here.
-- The `pills` shape does not include the shared bottom border (matches Bootstrap's own `nav-pills` semantics of a border-free, standalone group).
+- The `pills` shape has no line below it until a `border_color` is chosen.
 - Without panes the row is a plain list of links, so it carries no `tablist` role, as [Bootstrap advises](https://getbootstrap.com/docs/5.3/components/navs-tabs/#accessibility) for navigation styled as tabs. With panes it becomes a `tablist`.
 - Items (and panes) are composed via slots (not array props) specifically so each tab is authorable as its own component in Drupal Canvas — Canvas has no field type/widget that can populate an arbitrary array-of-objects prop, only slots and simple scalar props.
 - The Bootstrap JS Tab plugin (`bs-tab-script`) is declared as a dependency and already loaded theme-wide, so JS tabs work with no extra library wiring.

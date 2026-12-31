@@ -11,43 +11,57 @@
 // own theme-color custom properties.
 @import "../../defaults";
 
-.tabs.nav-tabs {
-  border-bottom: 1px solid var(--bs-border-color);
-  gap: 0.25rem;
+.tabs {
+  --bs-nav-link-padding-y: 0.5rem;
+  --bs-nav-link-padding-x: 0.75rem;
+  --bs-nav-link-font-size: 1rem;
+  --bs-nav-link-font-weight: #{$font-weight-medium};
+  --bs-nav-link-color: var(--bs-body-color);
+  --bs-nav-link-hover-color: var(--bs-body-color);
+  --bs-nav-link-disabled-color: var(--bs-body-color);
 
   .nav-link {
-    display: flex;
-    align-items: center;
-    gap: var(--size-sm-size-2, 0.5rem);
-    padding: var(--size-sm-size-2, 0.5rem) var(--size-sm-size-3, 0.75rem);
-    color: var(--text-dark-text, #000);
-    background: var(--bs-white, #FFF);
     font-family: $headings-font-family;
-    font-size: 1rem;
-    font-weight: var(--weight-primary-medium, 500);
-    line-height: 1.35;
-    text-transform: capitalize;
+    line-height: $headings-line-height;
     overflow-wrap: anywhere;
-    border: 0;
-    border-radius: 0;
-    // Cancels Bootstrap's own `.nav-tabs .nav-link { margin-bottom: -1px; }`
-    // (its default lets the active tab visually merge into the content
-    // below by overlapping the shared border). This design keeps every tab
-    // — active or not — sitting flush above the border, so it stays visible
-    // under the tabs too instead of only in the empty space after them.
-    margin-bottom: 0;
 
-    &.active {
-      background: var(--brand-tertiary, #4F46E1);
-      color: var(--text-white-text, #FFF);
+    &.disabled {
+      opacity: 0.5;
+    }
+  }
+
+  // Boxes on a light line. Every closed tab has a line below it.
+  &.nav-tabs {
+    --bs-nav-link-padding-y: 0.75rem;
+    --bs-nav-link-padding-x: 1.5rem;
+    --bs-nav-tabs-border-color: var(--bs-secondary-bg-subtle);
+    --bs-nav-tabs-border-radius: 0.25rem;
+    --bs-nav-tabs-link-hover-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-nav-link-color);
+    --bs-nav-tabs-link-active-color: var(--bs-body-color);
+    --bs-nav-tabs-link-active-bg: var(--bs-body-bg);
+    --bs-nav-tabs-link-active-border-color: var(--bs-nav-tabs-border-color) var(--bs-nav-tabs-border-color) var(--bs-body-bg);
+
+    .nav-link:not(.active) {
+      border-color: var(--bs-nav-tabs-link-hover-border-color);
+
+      &.disabled {
+        border-color: var(--bs-nav-tabs-border-color);
+      }
+    }
+  }
+
+  // Filled boxes, also on a line of a color.
+  &.nav-pills {
+    --bs-nav-pills-border-radius: 0;
+    --bs-nav-pills-link-active-color: var(--bs-white);
+    --bs-nav-pills-link-active-bg: var(--bs-tertiary);
+
+    .nav-link:not(.active):hover {
+      background-color: var(--bs-tertiary-bg-subtle);
     }
   }
 }
 
-// Active tab color overrides (active_bg / active_color props). Bootstrap's
-// theme colors (including the vartheme-registered tertiary/accent) plus
-// black/white all expose a plain `--bs-<color>` custom property, so one loop
-// covers every enum value with no hand-written per-color rule.
 $tabs-active-colors: primary, secondary, tertiary, accent, success, danger, warning, info, light, dark, black, white;
 
 @each $color in $tabs-active-colors {

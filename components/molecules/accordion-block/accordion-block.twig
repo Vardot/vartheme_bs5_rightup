@@ -77,7 +77,7 @@
 {% set has_slot_content  = accordion_content is defined and accordion_content|render|trim is not empty %}
 
 {# Logic: build class lists as arrays. #}
-{% set button_classes = ['accordion-button', 'fw-bold'] %}
+{% set button_classes = ['accordion-button', 'fw-medium'] %}
 {% if resolved_color %}
   {% set button_classes = button_classes|merge([resolved_color]) %}
 {% endif %}
@@ -90,7 +90,7 @@
   {% set collapse_classes = collapse_classes|merge(['show']) %}
 {% endif %}
 
-{% set body_classes = ['accordion-body']|merge(has_slot_content ? [] : ['accordion-body--empty']) %}
+{% set body_classes = ['accordion-body', 'font-serif']|merge(has_slot_content ? [] : ['accordion-body--empty']) %}
 
 {# Logic: build attributes. #}
 {% set attributes = attributes.addClass(['accordion-item']) %}
