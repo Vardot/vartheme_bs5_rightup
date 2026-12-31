@@ -377,14 +377,9 @@ a > .ck-content code {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0;
-  font-size: calc(1.3333333333rem + 0.2222222222vw);
+  font-size: 1rem;
+  font-weight: 500;
   line-height: inherit;
-}
-
-@media (min-width: 1200px) {
-  .ck-content legend {
-    font-size: 1.5rem;
-  }
 }
 
 .ck-content legend + * {
@@ -1787,6 +1782,6 @@ fieldset:disabled .ck-content .btn {
   font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
 }
 
-.ck-content a:not([class]) {
+.ck-content a:not(.btn) {
   color: #4f46e1;
 }

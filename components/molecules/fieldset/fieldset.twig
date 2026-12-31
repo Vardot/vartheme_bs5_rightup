@@ -40,8 +40,7 @@
     'form-item',
     'js-form-wrapper',
     'form-wrapper',
-    'card',
-    'mb-3',
+    'mb-4',
   ]
 %}
 {% set required_classes = is_required ? ['js-form-required', 'form-required'] : [] %}
@@ -64,16 +63,14 @@
 {# Print the HTML. #}
 <fieldset{{ attributes }}>
   {% if title_display != 'none' %}
-    <div class="card-header">
-      <legend{{ legend.attributes.addClass('m-0') }}>
-        <label{{ legend_span.attributes.addClass(legend_span_classes) }}>{{ legend.title }}</label>
-      </legend>
-    </div>
+    <legend{{ legend.attributes }}>
+      <label{{ legend_span.attributes.addClass(legend_span_classes) }}>{{ legend.title }}</label>
+    </legend>
   {% endif %}
 
-  <div class="card-body fieldset-wrapper">
+  <div class="fieldset-wrapper">
     {% if description_display == 'before' and description.content %}
-      <small{{ description.attributes.addClass(['description', 'form-text', 'text-muted']) }}>{{ description.content }}</small>
+      <small{{ description.attributes.addClass(['description', 'form-text', 'd-block']) }}>{{ description.content }}</small>
     {% endif %}
     {% if errors %}
       <div{{ error_attributes }}>
@@ -88,7 +85,7 @@
       <span class="field-suffix">{{ suffix }}</span>
     {% endif %}
     {% if description_display in ['after', 'invisible'] and description.content %}
-      <small{{ description.attributes.addClass(['description', 'form-text', 'text-muted']) }}>{{ description.content }}</small>
+      <small{{ description.attributes.addClass(['description', 'form-text', 'd-block']) }}>{{ description.content }}</small>
     {% endif %}
   </div>
 </fieldset>
