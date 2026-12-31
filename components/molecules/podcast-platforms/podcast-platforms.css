@@ -3,7 +3,7 @@
 }
 
 .podcast-platforms__link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 1.5rem;
   transition: opacity 0.15s ease-in-out;

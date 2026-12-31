@@ -4,7 +4,7 @@
   gap: $spacer * 0.6875 $spacer;
 
   &__link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: $spacer * 0.25;
     min-height: 1.5rem;

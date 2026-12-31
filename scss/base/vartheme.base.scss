@@ -1222,6 +1222,18 @@ blockquote:not([class]) {
   margin-bottom: 0;
 }
 
+// On phones a page title stands closer to its text.
+@include media-breakpoint-down(md) {
+  .flex-column.gap-3 > h1 {
+    margin-bottom: 0;
+  }
+}
+
+// A block in a row is never wider than the row.
+.flex-row > .block {
+  max-width: 100%;
+}
+
 // Cards: a label, a title, a text and a byline, a small space between them.
 :is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
   --vb-display-letter-spacing: normal;
@@ -1425,7 +1437,8 @@ $rightup-display-selectors: ();
   }
 
   @include media-breakpoint-down(md) {
-    --search-sort-height: #{$spacer * 2.5};
+    --search-field-height: #{$spacer * 2.1875};
+    --search-sort-height: #{$spacer * 2.3125};
 
     margin-block-start: #{$spacer * 1.5};
 
