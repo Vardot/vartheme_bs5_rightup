@@ -64,3 +64,16 @@ props:
         "fs-1": "Display (fs-1)"
       examples:
         - "fs-4"
+    format:
+      type: string
+      title: Format
+      description: "Short or whole name of the month."
+      default: "medium"
+      enum:
+        - "medium"
+        - "long"
+      'meta:enum':
+        "medium": "Jan 31, 2025 (default)"
+        "long": "January 31, 2025"
+      examples:
+        - "medium"

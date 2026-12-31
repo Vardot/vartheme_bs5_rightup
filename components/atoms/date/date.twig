@@ -9,6 +9,7 @@
  * Available properties:
  * - date: ISO 8601 date string for the datetime attribute (e.g. 2025-01-31). Defaults to today's date.
  * - size: Font size class. (fs-1|fs-2|fs-3|fs-4|fs-5|fs-6) Defaults to none (inherits from context).
+ * - format: Short or whole name of the month. (medium|long) Defaults to medium.
  * - text_color: Bootstrap text color utility class.
  *              (text-primary|text-secondary|text-success|text-danger|text-warning|
  *               text-info|text-muted|text-white|text-dark|text-body) Defaults to text-body.
@@ -37,6 +38,7 @@
 {# Variables: scalar props with schema defaults. #}
 {% set date = date|default('now'|date('Y-m-d')) %}
 {% set text_color = text_color|default('text-body') %}
+{% set format = format|default('medium') %}
 
 {# Logic: optional utility classes, only when set. #}
 {% set size_classes = size is defined and size is not empty ? [size] : [] %}
@@ -54,6 +56,7 @@
 
 {# Logic: the pattern is translatable so a language can reorder day and month. #}
 {% set date_format = 'M j, Y'|t({}, {'context': 'PHP date format'}) ~ '' %}
+{% set date_format = format == 'long' ? date_format|replace({M: 'F'}) : date_format %}
 
 {# Print the HTML: format_date names the month in the interface language. #}
 <time{{ attributes }}>{{ date|date('U')|format_date('custom', date_format) }}</time>
