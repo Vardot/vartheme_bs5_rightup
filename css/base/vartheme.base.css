@@ -1173,6 +1173,11 @@ blockquote:not([class]) > :last-child {
 }
 
 @media (max-width: 767.98px) {
+  :root {
+    --vb-spacer-5: 2rem;
+    --vb-spacer-6: 2rem;
+  }
+
   body {
     font-size: 1rem;
   }

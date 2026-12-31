@@ -35,9 +35,9 @@
  *             | 20-20-20-20-20 | 16-16-16-16-16-16) Defaults to `50-50`.
  * - gutter: Space between columns (Bootstrap gutters).
  *           (gx-0 gy-0 | gx-1 gy-1 | gx-2 gy-2 | gx-3 gy-3 | gx-4 gy-4
- *            | gx-5 gy-5) Defaults to `gx-3 gy-3`.
- * - padding_block_start: Padding top. (pt-0..pt-5) Defaults to `pt-0`.
- * - padding_block_end: Padding bottom. (pb-0..pb-5) Defaults to `pb-0`.
+ *            | gx-5 gy-5 | gx-6 gy-6) Defaults to `gx-3 gy-3`.
+ * - padding_block_start: Padding top. (pt-0..pt-6) Defaults to `pt-0`.
+ * - padding_block_end: Padding bottom. (pb-0..pb-6) Defaults to `pb-0`.
  * - padding_inline_start: Padding start. (ps-0..ps-5) Defaults to `ps-0`.
  * - padding_inline_end: Padding end. (pe-0..pe-5) Defaults to `pe-0`.
  * - margin_block_start: Margin top. (mt-0..mt-5) Defaults to `mt-0`.
@@ -211,14 +211,20 @@
   ]|merge(background_classes)|merge(text_classes)|merge(shadow_classes)|merge(radius_classes)|merge(border_classes)|merge(border_color_classes)|merge(border_width_classes)|merge(edge2edge_classes)|merge(media_position_classes)
 %}
 
-{# Logic: structural wrappers. #}
+{# Logic: structural wrappers. A section with no background and no border keeps
+ # its content on the line of the page.
+ #}
+{% set is_plain = background_color == 'none' and not has_background_image and border_classes is empty %}
 {% set container_classes = container_type != 'none' ? [container_type] : [] %}
+{% if container_classes is not empty and is_plain %}
+  {% set container_classes = container_classes|merge(['sdc-section__container--plain']) %}
+{% endif %}
 {% set inner_classes = ['sdc-section__inner'] %}
 {% set media_wrap_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'z-0'] %}
 {% set overlay_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'bg-dark', 'z-1']|merge(overlay_opacity_classes) %}
 {% set content_wrap_classes = ['position-relative', 'z-2'] %}
-{% set header_classes = ['sdc-section__header', 'mb-4'] %}
-{% set footer_classes = ['sdc-section__footer', 'mt-4'] %}
+{% set header_classes = ['sdc-section__header', 'mb-3'] %}
+{% set footer_classes = ['sdc-section__footer'] %}
 
 {# Logic: layout presets mapped to Bootstrap md column widths. #}
 {% set preset_map = {

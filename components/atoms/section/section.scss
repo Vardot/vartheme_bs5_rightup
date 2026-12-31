@@ -1,12 +1,26 @@
 // @file
-// Section column divider: a vertical rule between columns. Tablet/desktop
-// only — columns stack to full width on mobile, where a left border would
-// just sit at the container edge instead of between columns.
+// Section: its container on a page, the space above its footer, and a vertical
+// rule between columns. The rule is for tablets and desktops only: on phones
+// the columns are stacked.
 
 @import "../../defaults";
 
+// The page has a container of its own, which already gives the sides.
+.page-container .sdc-section__container--plain {
+  padding-inline: 0;
+}
+
+.sdc-section__footer {
+  margin-block-start: $spacer * 2;
+}
+
 .sdc-section__row--divided {
   @include media-breakpoint-up(md) {
+    // The rule is as high as the row.
+    &.align-items-start {
+      align-items: stretch !important;
+    }
+
     > div:not(:first-child) {
       border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
     }

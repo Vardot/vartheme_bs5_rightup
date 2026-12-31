@@ -58,6 +58,6 @@ $breadcrumb-active-color: inherit;
   padding-inline-start: var(--bs-breadcrumb-item-padding-x);
 }
 
-:is([data-bs-theme="dark"], .bg-dark, .bg-black, .text-white) .breadcrumb a:hover {
+:is([data-bs-theme="dark"], .bg-dark, .bg-black, .text-bg-dark, .text-white) .breadcrumb a:hover {
   color: var(--bs-accent);
 }

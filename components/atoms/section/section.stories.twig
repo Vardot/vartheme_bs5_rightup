@@ -118,6 +118,7 @@
         Large: 'gx-3 gy-3',
         "'Extra large'": 'gx-4 gy-4',
         "'XX-Large'": 'gx-5 gy-5',
+        "'Grid of the page'": 'gx-6 gy-6',
       },
     },
     vertical_alignment: {
@@ -151,6 +152,7 @@
         Large: 'pt-3',
         "'Extra large'": 'pt-4',
         "'XX-Large'": 'pt-5',
+        Banner: 'pt-6',
       },
     },
     padding_block_end: {
@@ -164,6 +166,7 @@
         Large: 'pb-3',
         "'Extra large'": 'pb-4',
         "'XX-Large'": 'pb-5',
+        Banner: 'pb-6',
       },
     },
     padding_inline_start: {
@@ -620,7 +623,7 @@
     text_color: 'auto',
     background_overlay: 'none',
     columns: '50-50',
-    gutter: 'gx-4 gy-4',
+    gutter: 'gx-6 gy-6',
     vertical_alignment: 'align-items-start',
     horizontal_alignment: 'text-start',
     padding_block_start: 'pt-4',
@@ -637,7 +640,7 @@
     border_color: 'none',
     border_width: 'none',
     column_divider: true,
-    column_divider_color: 'border-secondary-subtle',
+    column_divider_color: 'border-black',
     section_header: false,
     section_footer: false,
   },
@@ -645,14 +648,14 @@
 {% embed 'vartheme_bs5_rightup:section' with _context %}
   {% block col_1 %}
     <div class="p-4 h-100">
-      <p class="text-primary fw-bold text-uppercase small mb-2">Product</p>
+      <p class="taxonomy text-tertiary mb-2">Product</p>
       <h3 class="h4">A Danish Lighting Brand Just Reissued Its Most Controversial Chair</h3>
       <p class="mb-0 text-muted">By Sana Kovač</p>
     </div>
   {% endblock %}
   {% block col_2 %}
     <div class="p-4 h-100">
-      <p class="text-primary fw-bold text-uppercase small mb-2">Process</p>
+      <p class="taxonomy text-tertiary mb-2">Process</p>
       <h3 class="h4">What Fen &amp; Marble Actually Use to Pitch New Clients</h3>
       <p class="mb-0 text-muted">By Tom James</p>
     </div>
