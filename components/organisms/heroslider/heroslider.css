@@ -103,7 +103,7 @@
   .carousel.varbase-heroslider.hero-style-overlay .carousel-controls,
   .carousel.varbase-heroslider.hero-style-top .carousel-controls,
   .carousel.varbase-heroslider.hero-style-bottom .carousel-controls {
-    padding: 0 calc((100vw - 540px) / 2);
+    padding: 0 calc((100vw - 33.75rem) / 2);
   }
 }
 
@@ -111,7 +111,7 @@
   .carousel.varbase-heroslider.hero-style-overlay .carousel-controls,
   .carousel.varbase-heroslider.hero-style-top .carousel-controls,
   .carousel.varbase-heroslider.hero-style-bottom .carousel-controls {
-    padding: 0 calc((100vw - 720px) / 2 + 0.75rem);
+    padding: 0 calc((100vw - 45rem) / 2 + 0.75rem);
   }
 }
 
@@ -120,7 +120,7 @@
   .carousel.varbase-heroslider.hero-style-top .carousel-controls,
   .carousel.varbase-heroslider.hero-style-bottom .carousel-controls {
     margin-bottom: 6.25rem;
-    padding: 0 calc((100vw - 960px) / 2 + 0.75rem);
+    padding: 0 calc((100vw - 60rem) / 2 + 0.75rem);
   }
 }
 
@@ -128,7 +128,7 @@
   .carousel.varbase-heroslider.hero-style-overlay .carousel-controls,
   .carousel.varbase-heroslider.hero-style-top .carousel-controls,
   .carousel.varbase-heroslider.hero-style-bottom .carousel-controls {
-    padding: 0 calc((100vw - 1140px) / 2 + 0.75rem);
+    padding: 0 calc((100vw - 71.25rem) / 2 + 0.75rem);
   }
 }
 
@@ -136,7 +136,7 @@
   .carousel.varbase-heroslider.hero-style-overlay .carousel-controls,
   .carousel.varbase-heroslider.hero-style-top .carousel-controls,
   .carousel.varbase-heroslider.hero-style-bottom .carousel-controls {
-    padding: 0 calc((100vw - 1320px) / 2 + 0.75rem);
+    padding: 0 calc((100vw - 84rem) / 2 + 0.75rem);
   }
 }
 

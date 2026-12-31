@@ -413,13 +413,6 @@ footer.footer {
   @include media-breakpoint-down(md) {
     padding-block: #{$spacer * 2.5};
 
-    // The design's phone margin is 16px. The row's negative gutter and the
-    // column's gutter padding cancel out, so the container's own padding is the
-    // margin the content ends up at.
-    .container {
-      padding-inline: #{$spacer};
-    }
-
     // The brand row stacks on a phone: the logo, then the icons beneath it,
     // 16px apart, as the mobile footer draws it.
     .flex-row:has(> .block-system-menu-blocksocial-media-menu) {

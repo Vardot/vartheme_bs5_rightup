@@ -64,7 +64,7 @@
   margin: 0 0 0.5rem 0.5rem;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60rem) {
   #edit-moderation-state-wrapper .entity-moderation-form__item button,
   #edit-moderation-state-wrapper .entity-moderation-form__item input#edit-submit,
   #content-moderation-entity-moderation-form .entity-moderation-form__item button,
