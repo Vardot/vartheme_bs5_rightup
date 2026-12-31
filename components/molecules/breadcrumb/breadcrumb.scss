@@ -2,6 +2,7 @@
 
 // Override default bootstrap breadcrumb variables.
 $breadcrumb-font-size: 0.75rem;
+$breadcrumb-margin-bottom: map-get($spacers, 5);
 $breadcrumb-item-padding-x: 0.35rem;
 $breadcrumb-divider-color: inherit;
 $breadcrumb-active-color: inherit;
@@ -24,6 +25,11 @@ $breadcrumb-active-color: inherit;
     [dir="rtl"] & {
       letter-spacing: normal;
     }
+  }
+
+  // At the top of a group the title stands nearer.
+  .flex-column > .block & {
+    --bs-breadcrumb-margin-bottom: #{$spacer * 2};
   }
 
   a {

@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Byline
 group: Base
-description: Author and/or date byline (e.g. "By Jane Doe · Jan 1, 2026") used under article headlines and teasers.
+description: Author, date or duration byline (e.g. "By Jane Doe · Jan 1, 2026") used under headlines and teasers.
 props:
   type: object
   properties:
@@ -69,11 +69,31 @@ props:
 
     show_prefix:
       type: boolean
-      title: Show the "By" prefix
-      description: Print "By" before the author name. Turn off to print the name alone.
+      title: Show the words before the name
+      description: Print "By" or "Hosted by" before the name. Turn off to print the name alone.
       default: true
       examples:
         - true
+
+    prefix:
+      type: string
+      title: Words before the name
+      description: '"By" for an author, "Hosted by" for the host of an episode.'
+      enum:
+        - by
+        - hosted-by
+      meta:enum:
+        by: By
+        hosted-by: Hosted by
+      default: by
+      examples:
+        - by
+
+    duration:
+      type: string
+      title: Duration (optional)
+      description: Length of an episode, for example "56 Mins". Leave empty to omit it.
+      default: ''
 
     font_weight:
       type: string

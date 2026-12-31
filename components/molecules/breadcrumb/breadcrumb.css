@@ -1,7 +1,7 @@
 .breadcrumb {
   --bs-breadcrumb-padding-x: 0;
   --bs-breadcrumb-padding-y: 0;
-  --bs-breadcrumb-margin-bottom: 1rem;
+  --bs-breadcrumb-margin-bottom: var(--vb-spacer-5, 2.5rem);
   --bs-breadcrumb-font-size: 0.75rem;
   --bs-breadcrumb-bg:;
   --bs-breadcrumb-border-radius:;
@@ -55,6 +55,10 @@
   [dir="rtl"] .breadcrumb {
     letter-spacing: normal;
   }
+}
+
+.flex-column > .block .breadcrumb {
+  --bs-breadcrumb-margin-bottom: 2rem;
 }
 
 .breadcrumb a {
