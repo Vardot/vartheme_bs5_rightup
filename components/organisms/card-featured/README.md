@@ -51,7 +51,7 @@ Each prop accepts a `NN_NN` value where the two halves are the start/content col
 
 ### Layout
 
-- `gutters_between`: Bootstrap gutter utilities for the inner row — `g-0`, `g-2 g-lg-3`, `g-4`, `g-4 g-lg-5`; defaults to `g-2 g-lg-3`
+- `gutters_between`: Bootstrap gutter utilities for the inner row — `g-0`, `g-2 g-lg-3`, `g-4`, `g-4 g-lg-6`, `g-4 g-lg-5`; defaults to `g-2 g-lg-3`
 - `content_vertical_alignment`: vertical alignment of the content — `align-items-start`, `align-items-center`, `align-items-end`; defaults to `align-items-center`
 - `equal_height`: add `h-100` to both columns for grid alignment — `true` / `false`; defaults to `false`
 - `padded`: add `p-4` to the content area — `true` / `false`; defaults to `false`

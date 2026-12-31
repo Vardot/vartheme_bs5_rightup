@@ -78,13 +78,11 @@
   'badge',
   variant,
   radius,
-  size,
   size_modifier,
   'text-decoration-none',
   'd-inline-flex',
   'align-items-center',
   'text-nowrap',
-  'lh-1',
   'me-3',
   'align-middle',
 ] %}
@@ -132,13 +130,13 @@
 <{{ root_tag }}{{ attributes }}>
   {% if has_icon and icon_first %}
     <span{{ icon_wrapper_attributes }}>
-      {{ include('vartheme_bs5_rightup:icon', {icon: icon_value}, with_context: false) }}
+      <i class="bi bi-{{ icon_value }}" aria-hidden="true"></i>
     </span>
     <span{{ label_after_icon_attributes }}>{{ label }}</span>
   {% elseif has_icon and not icon_first %}
     <span>{{ label }}</span>
     <span{{ icon_after_wrapper_attributes }}>
-      {{ include('vartheme_bs5_rightup:icon', {icon: icon_value}, with_context: false) }}
+      <i class="bi bi-{{ icon_value }}" aria-hidden="true"></i>
     </span>
   {% else %}
     <span>{{ label }}</span>

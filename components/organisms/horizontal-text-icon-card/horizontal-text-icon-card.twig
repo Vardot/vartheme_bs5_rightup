@@ -72,7 +72,7 @@
 {# Logic: icon foreground pairing. Tertiary (indigo) reads best with a white
  # triangle; accent (mint) reads best with a dark triangle — matching
  # Bootstrap's own contrast pairing for each theme color. #}
-{% set icon_text_color = icon_color == 'bg-accent' ? 'text-dark' : 'text-white' %}
+{% set icon_text_color = icon_color == 'bg-accent' ? 'text-black' : 'text-white' %}
 
 {# Logic: card background/text pairing. Only the theme colors that read as
  # visually dark switch to white text; everything else keeps the inherited
@@ -94,12 +94,11 @@
     'd-flex',
     content_vertical_alignment,
     'justify-content-between',
-    'gap-4',
     'position-relative',
     corner_style,
   ]|merge(background_classes)|merge(text_classes)|merge(padding_classes)
 %}
-{% set content_classes = ['horizontal-text-icon-card__content', 'flex-grow-1'] %}
+{% set content_classes = ['horizontal-text-icon-card__content', 'flex-grow-1', 'd-flex', 'flex-column', 'gap-2'] %}
 {% set icon_classes = ['horizontal-text-icon-card__icon', 'flex-shrink-0', 'rounded-circle', 'd-inline-flex', 'align-items-center', 'justify-content-center', icon_color, icon_text_color] %}
 
 {% set attributes = attributes.addClass(classes) %}
@@ -135,15 +134,12 @@
     {{ content_slot }}
   </div>
   {% if use_stretched_link %}
-  <a{{ icon_attributes.addClass(['position-relative', 'z-2']).setAttribute('href', link_url).setAttribute('tabindex', '-1') }} aria-hidden="true">
+  <a{{ icon_attributes.addClass(['z-2']).setAttribute('href', link_url).setAttribute('tabindex', '-1') }} aria-hidden="true">
   {% else %}
   <div{{ icon_attributes }} aria-hidden="true">
   {% endif %}
-    {# preserveAspectRatio="none": the viewBox is square but the CSS size
-     # (horizontal-text-icon-card.scss) is not, so the default "meet"
-     # behavior would letterbox instead of filling the box. #}
-    <svg class="horizontal-text-icon-card__icon-svg" viewBox="0 0 48 48" preserveAspectRatio="none" fill="currentColor" xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <path fill-rule="evenodd" clip-rule="evenodd" d="M34.8 24.5L18 13.7V35.3L34.8 24.5Z"/>
+    <svg class="horizontal-text-icon-card__icon-svg" viewBox="0 0 16.8 21.6" fill="currentColor" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <path d="M16.8 10.8L0 0v21.6z"/>
     </svg>
   {% if use_stretched_link %}</a>{% else %}</div>{% endif %}
   {% if use_stretched_link %}

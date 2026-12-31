@@ -43,7 +43,7 @@
 
 {# Logic: number badge foreground pairing, matching the same brand-color
  # contrast used by organisms/horizontal-text-icon-card. #}
-{% set number_text_color = number_color == 'bg-accent' ? 'text-dark' : 'text-white' %}
+{% set number_text_color = number_color == 'bg-accent' ? 'text-black' : 'text-white' %}
 
 {# Logic: card background/text pairing. Only the theme colors that read as
  # visually dark switch to white text; everything else keeps the inherited
@@ -54,7 +54,7 @@
 
 {# Logic: merge all classes as arrays. #}
 {% set classes = ['text-number-card']|merge(background_classes)|merge(text_classes) %}
-{% set number_classes = ['text-number-card__number', 'd-inline-block', 'fw-bold', 'px-3', 'py-2', 'mb-3', number_color, number_text_color] %}
+{% set number_classes = ['text-number-card__number', 'd-flex', 'align-items-center', 'justify-content-center', 'fw-medium', number_color, number_text_color] %}
 {% set content_classes = ['text-number-card__content'] %}
 
 {% set attributes = attributes.addClass(classes) %}

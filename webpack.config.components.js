@@ -66,6 +66,7 @@ module.exports = {
     'atoms/taxonomy/taxonomy': ['./components/atoms/taxonomy/taxonomy.scss'],
     'organisms/live-feed/live-feed': ['./components/organisms/live-feed/live-feed.scss'],
     'atoms/divider-vertical/divider-vertical': ['./components/atoms/divider-vertical/divider-vertical.scss'],
+    'organisms/text-number-card/text-number-card': ['./components/organisms/text-number-card/text-number-card.scss'],
     'organisms/horizontal-text-icon-card/horizontal-text-icon-card': ['./components/organisms/horizontal-text-icon-card/horizontal-text-icon-card.scss'],
     'organisms/nav-menu/nav-menu': ['./components/organisms/nav-menu/nav-menu.scss'],
     'organisms/user/user': ['./components/organisms/user/user.scss'],

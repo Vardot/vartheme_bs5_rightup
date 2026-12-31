@@ -19,7 +19,8 @@
  *                  Defaults to `''`.
  * - category_color: Bootstrap text color utility for the category label.
  *                    (text-primary | text-secondary | text-success | text-danger
- *                     | text-warning | text-info | text-dark) Defaults to `text-primary`.
+ *                     | text-warning | text-info | text-dark | text-tertiary
+ *                     | text-accent) Defaults to `text-tertiary`.
  * - heading_text: The headline. Defaults to `'Enter the title'`.
  * - heading_level: HTML heading tag (1-6). Defaults to `3`.
  * - heading_size: Optional Bootstrap typography utility overriding the
@@ -55,7 +56,7 @@
 {% set image_ratio = image_ratio|default('ratio-4x3') %}
 {% set category_label = category_label|default('') %}
 {% set category_url = category_url|default('')|trim %}
-{% set category_color = category_color|default('text-primary') %}
+{% set category_color = category_color|default('text-tertiary') %}
 {% set heading_text = heading_text|default('Enter the title'|t ~ '') %}
 {% set heading_level = heading_level|default(3) %}
 {% set heading_size = heading_size|default('default') %}
@@ -75,9 +76,7 @@
 {# Logic: image presence, mirroring atoms/image's own check. #}
 {% set has_image = media_image is defined and media_image and media_image.src is defined and media_image.src is not empty %}
 
-{# Logic: category presence and classes. #}
 {% set has_category = category_label|trim is not empty %}
-{% set category_classes = ['fs-6', 'fw-semibold', 'text-uppercase', 'd-block', 'mb-1', category_color] %}
 
 {# Logic: heading props, only set a visual size when overriding the level. #}
 {% set heading_props = {
@@ -107,10 +106,9 @@
 {% endif %}
 {% set media_attributes = media_attributes.addClass(['mb-3']) %}
 
-{% set category_attributes = create_attribute().addClass(category_classes) %}
-{% if category_url is not empty %}
-  {% set category_attributes = category_attributes.setAttribute('href', category_url) %}
-{% endif %}
+{% set body_attributes = create_attribute().addClass(['d-flex', 'flex-column', 'gap-2']) %}
+
+{% set attributes = attributes.addClass(['article-teaser']) %}
 
 {# Print the HTML. #}
 <article{{ attributes }}>
@@ -120,23 +118,26 @@
     </div>
   {% endif %}
 
-  {% if has_category %}
-    {% if category_url is not empty %}
-      <a{{ category_attributes }}>{{ category_label }}</a>
-    {% else %}
-      <span{{ category_attributes }}>{{ category_label }}</span>
+  <div{{ body_attributes }}>
+    {% if has_category %}
+      {{ include('vartheme_bs5_rightup:taxonomy', {
+        label: category_label,
+        url: category_url,
+        color: category_color,
+        no_padding: true,
+        justify_content: 'justify-content-start',
+      }, with_context: false) }}
     {% endif %}
-  {% endif %}
 
-  {{ include('vartheme_bs5_rightup:heading', heading_props, with_context: false) }}
+    {{ include('vartheme_bs5_rightup:heading', heading_props, with_context: false) }}
 
-  {{ include('vartheme_bs5_rightup:byline', byline_props, with_context: false) }}
+    {{ include('vartheme_bs5_rightup:byline', byline_props, with_context: false) }}
+  </div>
 
   {% if show_divider %}
     {{ include('vartheme_bs5_rightup:divider', {
       border_width: 'border-1',
-      border_color: 'border-secondary',
-      opacity: 'opacity-50',
+      border_color: 'border-black',
       margin_top: 'mt-3',
       margin_bottom: 'mb-0',
     }, with_context: false) }}

@@ -27,8 +27,8 @@
       {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Episode @n'|t({'@n': number}) ~ '', size: 'taxonomy-lg', color: 'text-tertiary', no_padding: true, justify_content: 'justify-content-start' }, false) }}
     {% endif %}
     {{ include('vartheme_bs5_rightup:heading', { heading_text: title, level: 2, text_size: 'h3', url: fields.view_node.content|striptags|trim }, false) }}
-    {% if fields.field_description is defined %}<p class="font-serif text-body-secondary mb-2">{{ fields.field_description.content }}</p>{% endif %}
-    {% if hosted or duration %}<p class="font-serif text-body-secondary small mb-0">{{ hosted }}{% if hosted and duration %}<span class="horizontal-text-icon-card__separator" aria-hidden="true"></span>{% endif %}{{ duration }}</p>{% endif %}
+    {% if fields.field_description is defined %}<p class="font-serif text-body-secondary mb-0">{{ fields.field_description.content }}</p>{% endif %}
+    {% if hosted or duration %}<p class="horizontal-text-icon-card__details font-serif fs-5 text-body-secondary">{{ hosted }}{% if hosted and duration %}<span class="horizontal-text-icon-card__separator" aria-hidden="true"></span>{% endif %}{{ duration }}</p>{% endif %}
   {% endblock %}
 {% endembed %}
 {{ include('vartheme_bs5_rightup:divider', { border_color: 'border-black', margin_top: 'mt-3', margin_bottom: 'mb-3' }, false) }}

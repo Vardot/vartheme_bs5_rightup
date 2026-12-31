@@ -158,12 +158,14 @@ props:
         - g-0
         - g-2 g-lg-3
         - g-4
+        - g-4 g-lg-6
         - g-4 g-lg-5
       meta:enum:
         g-0: None (g-0)
         g-2 g-lg-3: Small (g-2 g-lg-3)
         g-4: Medium (g-4)
-        g-4 g-lg-5: Large (g-4 g-lg-5)
+        g-4 g-lg-6: Large (g-4 g-lg-6)
+        g-4 g-lg-5: Extra large (g-4 g-lg-5)
     columns_xs_size:
       type: string
       title: All Breakpoints

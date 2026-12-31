@@ -1,58 +1,91 @@
 @import "../../defaults"; // Global component defaults.
 
 .horizontal-text-icon-card {
-  --horizontal-text-icon-card-icon-size: #{$spacer * 3}; // 48 px default
+  --horizontal-text-icon-card-icon-size: #{$spacer * 2};
+  --horizontal-text-icon-card-padding: 0rem;
 
-  // Icon: fixed circular size regardless of content length.
-  &__icon {
-    width: var(--horizontal-text-icon-card-icon-size);
-    height: var(--horizontal-text-icon-card-icon-size);
+  column-gap: $spacer * 2.5;
+
+  @include media-breakpoint-up(md) {
+    --horizontal-text-icon-card-icon-size: #{$spacer * 3};
   }
 
-  // Icon glyph: fixed play triangle size, independent of the circle it sits in.
-  &__icon-svg {
-    width: 1.05rem;
-    height: 1.35rem;
+  &.p-4 {
+    --horizontal-text-icon-card-padding: #{$spacer * 1.5};
   }
 
-  // Hover: the slot content is arbitrary, so target any heading level it
-  // contains rather than a fixed class name.
-  // The underline goes on the LINK inside the heading, never on the heading
-  // itself, or it stacks with the one the base stylesheet draws on `a:hover`.
-  &:hover,
-  &:focus-within {
-    .horizontal-text-icon-card__content :is(h1, h2, h3, h4, h5, h6) a {
-      text-decoration: underline;
+  &__content {
+    max-width: $spacer * 61;
+  }
+
+  // Out of the row: the icon is its last part.
+  > .stretched-link {
+    position: absolute;
+    inset: 0;
+  }
+
+  // The author and the length, with the icon at the end of the line on phones.
+  &__details {
+    display: flex;
+    align-items: center;
+    min-height: var(--horizontal-text-icon-card-icon-size);
+    margin-block: $spacer 0;
+    padding-inline-end: $spacer * 3;
+
+    @include media-breakpoint-up(md) {
+      min-height: 0;
+      margin-top: $spacer * .5;
+      padding-inline-end: 0;
     }
   }
 
-  // Figma: the play control lightens on hover and again while pressed.
   &__icon {
+    width: var(--horizontal-text-icon-card-icon-size);
+    height: var(--horizontal-text-icon-card-icon-size);
     transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
   }
 
-  a#{&}__icon:hover {
-    background-color: color-mix(in srgb, var(--bs-tertiary) 90%, #fff) !important;
-    color: #e2e2e2 !important;
+  @include media-breakpoint-down(md) {
+    &__content > .rich-text:last-child {
+      padding-inline-end: $spacer * 3;
+    }
+
+    &__icon {
+      position: absolute;
+      inset-block-end: var(--horizontal-text-icon-card-padding);
+      inset-inline-end: var(--horizontal-text-icon-card-padding);
+    }
   }
 
-  a#{&}__icon:active {
-    background-color: color-mix(in srgb, var(--bs-tertiary) 80%, #fff) !important;
-    color: #cdcdcd !important;
+  // The triangle, a little to the right of the middle.
+  &__icon-svg {
+    width: 35%;
+    height: 45%;
+    margin-left: 5%;
+  }
+
+  a#{&}__icon:hover {
+    color: var(--bs-black) !important;
+    background-color: var(--bs-tertiary-bg-subtle) !important;
+
+    &.bg-accent {
+      background-color: var(--bs-accent-bg-subtle) !important;
+    }
   }
 
   &__separator {
-    display: inline-block;
-    width: 3px;
-    height: 3px;
-    margin-inline: 0.75rem;
-    vertical-align: middle;
-    background-color: currentcolor;
-    transition: background-color 0.15s ease-in-out;
+    flex-shrink: 0;
+    width: $spacer * .1875;
+    height: $spacer * .1875;
+    margin-inline: $spacer * .75;
+    background-color: var(--bs-emphasis-color);
   }
 
-  &:hover &__separator,
-  &:focus-within &__separator {
+  &:hover &__separator {
     background-color: var(--bs-tertiary);
+
+    :is(.bg-primary, .bg-black, .bg-dark, [data-bs-theme="dark"]) & {
+      background-color: var(--bs-accent);
+    }
   }
 }
