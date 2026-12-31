@@ -51,16 +51,22 @@
   ]|merge(nav_menu_utility_classes)
 %}
 
+{# Logic: the paths, to find the link of the page above the current one. #}
+{% set current_path = path('<current>') %}
+{% set front_path = path('<front>') %}
+
 {# Print the HTML. #}
 {% if items %}
   {% set attributes = attributes.addClass(nav_menu_classes) %}
   <ul{{ attributes }}>
     {% for item in items %}
+      {% set item_path = item.url ? item.url.toString : '' %}
+      {% set is_above = item_path is not empty and item_path != front_path and current_path starts with item_path ~ '/' %}
       {% set nav_item_classes = [
         'nav-item',
         item.is_expanded and item.below ? 'dropdown' : '',
         item.is_expanded and item.below ? 'menu-item--expanded' : '',
-        item.in_active_trail ? 'active',
+        item.in_active_trail or is_above ? 'active',
       ] %}
       {% set nav_link_classes = ['nav-link'] %}
       {% if item.url.options.attributes.class is iterable %}

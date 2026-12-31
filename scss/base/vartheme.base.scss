@@ -303,7 +303,8 @@ h6,
   }
 }
 
-// The main links row; the current page and a hovered link carry the underline.
+// The main links row; the current page, the page above it, and a hovered link
+// carry the underline.
 .page > header[role="banner"] .sdc-section__footer {
   .navbar-nav {
     gap: $spacer * 2;
@@ -317,10 +318,13 @@ h6,
     line-height: 1.5;
     @include vartheme-underline-sweep;
 
+    &::after {
+      background: $menu-link-hover-color;
+    }
+
     &:hover,
-    &:focus,
-    &:active {
-      color: var(--bs-white);
+    &:focus {
+      color: $menu-link-hover-color;
     }
 
     &:hover,
@@ -328,6 +332,10 @@ h6,
     &.is-active {
       @include vartheme-underline-sweep-in;
     }
+  }
+
+  .nav-item.active > .nav-link {
+    @include vartheme-underline-sweep-in;
   }
 }
 

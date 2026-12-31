@@ -6,6 +6,7 @@
   --icon-toggle-button-radius: 0;
   --icon-toggle-transition: all 0.2s ease-in-out;
   --icon-toggle-icon-size: 2rem;
+  --icon-toggle-glyph-size: 100%;
   --icon-toggle-glyph-search: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M19.3638 8.84124C22.0498 11.5272 22.25 15.7792 19.955 18.697L25.333 24.075L24.0747 25.3333L18.6967 19.9553C17.3533 21.0094 15.7255 21.5389 14.1027 21.5389C13.1512 21.5389 12.1989 21.3563 11.3008 20.996C10.4069 20.6316 9.56631 20.0888 8.84156 19.3641C5.94213 16.4598 5.94213 11.7415 8.84156 8.84124C11.741 5.94181 16.4601 5.94181 19.3644 8.84124H19.3638ZM10.0994 18.105C12.305 20.3107 15.8991 20.3107 18.1047 18.105C20.3103 15.8994 20.3103 12.3053 18.1047 10.0997C17.0015 8.99644 15.5522 8.44524 14.102 8.44524C12.6519 8.44524 11.2026 8.99644 10.0994 10.0997C7.89372 12.3053 7.89372 15.8994 10.0994 18.105Z%27/%3E%3C/svg%3E");
   --icon-toggle-glyph-close: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M25.3333 8.54667L23.4533 6.66667L16 14.12L8.54667 6.66667L6.66667 8.54667L14.12 16L6.66667 23.4533L8.54667 25.3333L16 17.88L23.4533 25.3333L25.3333 23.4533L17.88 16L25.3333 8.54667Z%27/%3E%3C/svg%3E");
   --icon-toggle-icon-transition: opacity 0.25s ease, transform 0.43s cubic-bezier(0.694, 0.048, 0.335, 1);
@@ -14,11 +15,11 @@
   --icon-toggle-scrim-bg: rgba(0, 0, 0, 0.4);
   --icon-toggle-field-bg: #fff;
   --icon-toggle-field-border: #000;
-  --icon-toggle-field-gutter: 1rem;
-  --icon-toggle-field-icon-size: 1.5rem;
+  --icon-toggle-field-gutter: 0.5rem;
+  --icon-toggle-field-icon-size: 1.0625rem;
   --icon-toggle-field-font-size: 0.875rem;
-  --icon-toggle-submit-gutter: 1.5rem;
-  --icon-toggle-submit-font-size: 1rem;
+  --icon-toggle-submit-gutter: 1rem;
+  --icon-toggle-submit-font-size: 0.875rem;
   --icon-toggle-ui-font: "Rubik", "Droid Arabic Kufi", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", arial, sans-serif;
   --icon-toggle-submit-width: 6.4375rem;
   --icon-toggle-field-icon: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%23000%27%3E%3Cpath d=%27M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0%27/%3E%3C/svg%3E");
@@ -121,7 +122,7 @@
   height: var(--icon-toggle-icon-size);
   content: "";
   background-color: currentColor;
-  mask: var(--icon-toggle-glyph-search) center/100% 100% no-repeat;
+  mask: var(--icon-toggle-glyph-search) center/var(--icon-toggle-glyph-size) no-repeat;
 }
 
 .icon-toggle__icon--open.bi-x-lg::before {
@@ -175,6 +176,7 @@
   width: 100vw;
   max-width: 100vw;
   border-radius: 0;
+  box-shadow: none;
   border-inline: 0;
 }
 
@@ -188,6 +190,10 @@
     --icon-toggle-field-height: 2.875rem;
     --icon-toggle-panel-padding: 2.5rem;
     --icon-toggle-icon-size: 1.5rem;
+    --icon-toggle-glyph-size: 1rem;
+    --icon-toggle-field-gutter: 1rem;
+    --icon-toggle-submit-gutter: 1.5rem;
+    --icon-toggle-submit-font-size: 1rem;
     --icon-toggle-glyph-search: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M10.5228 2.63093C12.5373 4.6454 12.6875 7.83441 10.9663 10.0228L14.9998 14.0562L14.056 15L10.0225 10.9665C9.01496 11.757 7.79414 12.1542 6.57701 12.1542C5.86341 12.1542 5.14917 12.0172 4.4756 11.747C3.80515 11.4737 3.17473 11.0666 2.63117 10.5231C0.456596 8.34483 0.456596 4.80614 2.63117 2.63093C4.80574 0.456356 8.34507 0.456356 10.5233 2.63093H10.5228ZM3.57452 9.57878C5.22875 11.233 7.92431 11.233 9.57854 9.57878C11.2328 7.92455 11.2328 5.22899 9.57854 3.57476C8.7511 2.74733 7.66413 2.33393 6.57653 2.33393C5.48892 2.33393 4.40195 2.74733 3.57452 3.57476C1.92029 5.22899 1.92029 7.92455 3.57452 9.57878Z%27/%3E%3C/svg%3E");
     --icon-toggle-glyph-close: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cpath d=%27M15 2.41L13.59 1L8 6.59L2.41 1L1 2.41L6.59 8L1 13.59L2.41 15L8 9.41L13.59 15L15 13.59L9.41 8L15 2.41Z%27/%3E%3C/svg%3E");
   }
@@ -262,21 +268,21 @@
   background-color: var(--icon-toggle-field-bg);
   background-image: var(--icon-toggle-field-icon);
   background-repeat: no-repeat;
-  background-position: left var(--icon-toggle-field-gutter) center;
+  background-position: left calc(var(--icon-toggle-field-gutter) + 0.21875rem) center;
   background-size: var(--icon-toggle-field-icon-size) var(--icon-toggle-field-icon-size);
   font-family: var(--icon-toggle-ui-font);
   font-size: var(--icon-toggle-field-font-size);
   line-height: 1.5;
   margin-block: 0;
-  padding-inline: calc(var(--icon-toggle-field-gutter) + var(--icon-toggle-field-icon-size) + 0.5rem) var(--icon-toggle-field-gutter);
+  padding-inline: calc(var(--icon-toggle-field-gutter) + 2rem) var(--icon-toggle-field-gutter);
 }
 
 :where([dir="rtl"]) .icon-toggle--panel-full .icon-toggle__panel .views-exposed-form .form-control {
-  background-position: right var(--icon-toggle-field-gutter) center;
+  background-position: right calc(var(--icon-toggle-field-gutter) + 0.21875rem) center;
 }
 
-.icon-toggle--panel-full .icon-toggle__panel [dir="rtl"] .views-exposed-form .form-control {
-  background-position: right var(--icon-toggle-field-gutter) center;
+.icon-toggle--panel-full .icon-toggle__panel .views-exposed-form .form-control::placeholder {
+  color: var(--bs-black);
 }
 
 .icon-toggle--panel-full .icon-toggle__panel .views-exposed-form .form-actions .btn {

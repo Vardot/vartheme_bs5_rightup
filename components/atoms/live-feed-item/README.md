@@ -40,5 +40,5 @@ Use this component when you need a feed/ticker entry that can:
 ## Notes
 
 - With a non-empty `url` the item renders as `<a>`; otherwise it renders as `<span>`.
-- The time is `text-tertiary` (the theme's indigo) and the title is `text-black`; both at `fs-6` (`0.875rem`).
+- The time is `text-tertiary` (the theme's indigo) and the title is `text-black`; both take the size of the bar (`0.875rem`, `0.75rem` on phones).
 - Standalone this renders as an inline item; it's meant to be composed inside `vartheme_bs5_rightup:live-feed`'s `items` slot, which lays multiple instances out in a row and adds the scrolling behavior.

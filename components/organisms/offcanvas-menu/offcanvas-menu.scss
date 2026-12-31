@@ -12,9 +12,9 @@
   --offcanvas-menu-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 25'%3E%3Cpath d='M0 4.5h25v2H0zM0 11.5h25v2H0zM0 18.5h25v2H0z'/%3E%3C/svg%3E");
   --offcanvas-menu-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M18.75 3.0125L16.9875 1.25L10 8.2375L3.0125 1.25L1.25 3.0125L8.2375 10L1.25 16.9875L3.0125 18.75L10 11.7625L16.9875 18.75L18.75 16.9875L11.7625 10L18.75 3.0125Z'/%3E%3C/svg%3E");
   --offcanvas-menu-trigger-color: var(--bs-white);
-  --offcanvas-menu-trigger-color-hover: var(--bs-tertiary);
   --offcanvas-menu-body-bg: var(--bs-tertiary-bg-subtle);
   --offcanvas-menu-text-color: var(--bs-black);
+  --offcanvas-menu-text-color-hover: var(--bs-tertiary);
   --offcanvas-menu-divider-color: var(--bs-tertiary);
   // The design's desktop panel: 4rem margins either side of a 26rem column.
   --offcanvas-menu-panel-width: min(#{$spacer * 34}, 100%);
@@ -24,6 +24,7 @@
   --offcanvas-menu-search-gap: #{$spacer * 5};
   --offcanvas-menu-search-width: #{$spacer * 26};
   --offcanvas-menu-field-height: #{$spacer * 2.875};
+  --offcanvas-menu-field-gutter: #{$spacer};
   --offcanvas-menu-submit-gutter: #{$spacer * 1.5};
   --offcanvas-menu-submit-font-size: 1rem;
   --offcanvas-menu-field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0'/%3E%3C/svg%3E");
@@ -38,6 +39,7 @@
     --offcanvas-menu-search-gap: #{$spacer * 2.5};
     --offcanvas-menu-search-width: 100%;
     --offcanvas-menu-field-height: #{$spacer * 2.1875};
+    --offcanvas-menu-field-gutter: #{$spacer * 0.5};
     --offcanvas-menu-submit-gutter: #{$spacer};
     --offcanvas-menu-submit-font-size: #{$spacer * 0.875};
   }
@@ -55,11 +57,6 @@
     background: transparent;
     cursor: pointer;
     appearance: none;
-
-    &:hover,
-    &:focus {
-      color: var(--offcanvas-menu-trigger-color-hover);
-    }
   }
 
   // The design's hamburger and close glyphs, as currentColor masks.
@@ -146,7 +143,7 @@
       &:hover,
       &:focus,
       &:active {
-        color: var(--offcanvas-menu-text-color);
+        color: var(--offcanvas-menu-text-color-hover);
       }
 
       &:hover,
@@ -154,6 +151,10 @@
       &.is-active {
         @include vartheme-underline-sweep-in;
       }
+    }
+
+    .nav-item.active > .nav-link {
+      @include vartheme-underline-sweep-in;
     }
   }
 
@@ -210,13 +211,17 @@
       width: 100%;
       height: 100%;
       margin: 0;
-      padding-inline: ($spacer * 3) $spacer;
+      padding-inline: calc(var(--offcanvas-menu-field-gutter) + #{$spacer * 2}) var(--offcanvas-menu-field-gutter);
       border: $border-width solid var(--bs-black);
       border-radius: 0;
-      background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat left $spacer center / #{$spacer * 1.5};
+      background: var(--bs-white) var(--offcanvas-menu-field-icon) no-repeat left calc(var(--offcanvas-menu-field-gutter) + #{$spacer * 0.21875}) center / #{$spacer * 1.0625};
       font-family: $headings-font-family;
       font-size: $spacer * 0.875;
       line-height: 1.5;
+
+      &::placeholder {
+        color: var(--bs-black);
+      }
     }
 
     .btn {
