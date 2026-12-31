@@ -30,10 +30,10 @@ Use this component when you need to:
 ## Props overview
 
 - `label`: small heading shown above the cards (e.g. "On display"); leave empty to omit it; defaults to `''`
-- `title_color`: Bootstrap text color utility for the label — `text-dark`, `text-body`, `text-white`, or `text-muted`; use `text-white` on a black/dark background section; defaults to `text-dark`
-- `divider_color`: Bootstrap border color utility for the horizontal line — the same palette as `atoms/section`'s `border_color`; use `border-white` on a black/dark background section; defaults to `border-primary`
+- `title_color`: Bootstrap text color utility for the label — `text-dark`, `text-body`, `text-white`, or `text-muted`; use `text-white` on a black/dark background section; defaults to `text-body`
+- `divider_color`: Bootstrap border color utility for the horizontal line — the same palette as `atoms/section`'s `border_color`; use `border-white` on a black/dark background section; defaults to `border-tertiary`
 - `show_controls`: show the previous/next controls; defaults to `true`
-- `control_bg_color`: theme color for the previous/next icon box background — `accent`, `tertiary`, `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `white`, or `black`; defaults to `accent`
+- `control_bg_color`: theme color for the previous/next icon box background — `accent`, `tertiary`, `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light`, `dark`, `white`, or `black`; use `accent` with a `black` icon on a black/dark background section; defaults to `tertiary`
 - `control_icon_color`: theme color for the previous/next chevron icon — `white`, `black`, `dark`, `light`, `accent`, `tertiary`, `primary`, `secondary`, `success`, `danger`, `warning`, or `info`; defaults to `white`
 - `control_disabled_opacity`: opacity of the icon box when its direction has no more cards to scroll to — `opacity-0`, `opacity-25`, `opacity-50`, `opacity-75`, or `opacity-100`; defaults to `opacity-50`
 - `visible_items`: how many cards are visible at once on desktop (md, 768px, and up) — `1`, `2`, `3`, or `4`; narrower viewports show fewer — 2 (or fewer) from sm (576px) up to md, 1 below that; defaults to `3`
@@ -78,5 +78,5 @@ Use this component when you need to:
 - The previous/next buttons reuse `atoms/button` (icon-only, with a visually-hidden label for screen readers). Their icon box is a fixed 1.875rem (30px) square with zero padding, independent of `title_color`/`divider_color`.
 - `control_bg_color`, `control_icon_color`, and `control_disabled_opacity` are backed by this theme's root color custom properties (`--bs-accent`, `--bs-primary`, etc. from `base/root/root.css`), each with a literal hex fallback in case a derived theme ships without that file.
 - The disabled (no-more-cards-to-scroll-to) state dims via the chosen `control_disabled_opacity`; the enabled direction always renders at full opacity.
-- `visible_items` only takes effect at `sm` (576px) and up, capped at 2 until `md` (768px); below `sm` every card is full width so touch users get the clearest swipe target.
+- `visible_items` only takes effect at `sm` (576px) and up, capped at 2 until `md` (768px); below `sm` every card is full width so touch users get the clearest swipe target, only podcast cards stay small there.
 - Boolean props (`show_controls`) are validated and defaulted by SDC, so they arrive as real booleans.

@@ -17,12 +17,14 @@
 ((Drupal, once) => {
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) {
-      return '0:00';
+      return '00:00';
     }
     const whole = Math.floor(seconds);
     const minutes = Math.floor(whole / 60);
     const remainingSeconds = whole % 60;
-    return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
+    return [minutes, remainingSeconds]
+      .map((part) => String(part).padStart(2, '0'))
+      .join(':');
   };
 
   Drupal.behaviors.varthemeBs5AudioPlayerRemote = {

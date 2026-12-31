@@ -30,12 +30,12 @@ props:
         - text-body
         - text-white
         - text-muted
-      default: text-dark
+      default: text-body
       examples:
-        - text-dark
+        - text-body
       meta:enum:
-        text-dark: Dark (default)
-        text-body: Body
+        text-dark: Dark
+        text-body: Body (default)
         text-white: White
         text-muted: Muted
     divider_color:
@@ -47,6 +47,7 @@ props:
         - border-primary-subtle
         - border-secondary
         - border-secondary-subtle
+        - border-tertiary
         - border-success
         - border-success-subtle
         - border-danger
@@ -60,14 +61,15 @@ props:
         - border-dark-subtle
         - border-black
         - border-white
-      default: border-primary
+      default: border-tertiary
       examples:
-        - border-primary
+        - border-tertiary
       meta:enum:
-        border-primary: Primary (default)
+        border-primary: Primary
         border-primary-subtle: Primary subtle
         border-secondary: Secondary
         border-secondary-subtle: Secondary subtle
+        border-tertiary: Tertiary (default)
         border-success: Success
         border-success-subtle: Success subtle
         border-danger: Danger
@@ -89,7 +91,7 @@ props:
     control_bg_color:
       type: string
       title: Icon box background color
-      description: Theme color for the previous/next icon box background.
+      description: Theme color for the previous/next icon box background. Use Accent, with a black icon, on a black/dark background section.
       enum:
         - accent
         - tertiary
@@ -103,12 +105,12 @@ props:
         - dark
         - white
         - black
-      default: accent
+      default: tertiary
       examples:
-        - accent
+        - tertiary
       meta:enum:
-        accent: Accent (default)
-        tertiary: Tertiary
+        accent: Accent
+        tertiary: Tertiary (default)
         primary: Primary
         secondary: Secondary
         success: Success

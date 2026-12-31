@@ -14,7 +14,7 @@
  *          empty to omit it. Defaults to `''`.
  * - title_color: Text color utility for the label. Use text-white on a
  *                black/dark background section. (text-dark | text-body
- *                | text-white | text-muted) Defaults to `text-dark`.
+ *                | text-white | text-muted) Defaults to `text-body`.
  * - divider_color: Bootstrap border color utility for the horizontal line.
  *                  Use border-white on a black/dark background section.
  *                  (border-primary | border-primary-subtle | border-secondary
@@ -23,13 +23,14 @@
  *                   | border-danger-subtle | border-warning
  *                   | border-warning-subtle | border-info | border-info-subtle
  *                   | border-light | border-dark | border-dark-subtle
- *                   | border-black | border-white) Defaults to `border-primary`.
+ *                   | border-black | border-white | border-tertiary)
+ *                  Defaults to `border-tertiary`.
  * - show_controls: (true|false) Show previous/next controls. Defaults to
  *                  `true`.
  * - control_bg_color: Theme color for the previous/next icon box background.
  *                     (accent | tertiary | primary | secondary | success
  *                      | danger | warning | info | light | dark | white
- *                      | black) Defaults to `accent`.
+ *                      | black) Defaults to `tertiary`.
  * - control_icon_color: Theme color for the previous/next chevron icon.
  *                       (white | black | dark | light | accent | tertiary
  *                        | primary | secondary | success | danger | warning
@@ -67,9 +68,9 @@
   {% set slider_id = 'card-slider-' ~ random(1000000) %}
 {% endif %}
 {% set label = label|default('') %}
-{% set title_color = title_color|default('text-dark') %}
-{% set divider_color = divider_color|default('border-primary') %}
-{% set control_bg_color = control_bg_color|default('accent') %}
+{% set title_color = title_color|default('text-body') %}
+{% set divider_color = divider_color|default('border-tertiary') %}
+{% set control_bg_color = control_bg_color|default('tertiary') %}
 {% set control_icon_color = control_icon_color|default('white') %}
 {% set control_disabled_opacity = control_disabled_opacity|default('opacity-50') %}
 {% set visible_items = (visible_items|default('3'))|trim %}
@@ -95,17 +96,17 @@
 
 {# Logic: class arrays merged as arrays. #}
 {% set section_classes = ['card-slider'] %}
-{% set header_classes = ['card-slider__header', 'd-flex', 'align-items-center', 'mb-4'] %}
-{% set label_classes = ['card-slider__label', 'fw-bold', 'text-uppercase', 'mb-0', 'flex-shrink-0', title_color] %}
-{% set divider_classes = ['card-slider__divider', 'flex-grow-1', 'border-top', divider_color, 'ms-1', 'me-3'] %}
-{% set controls_classes = ['card-slider__controls', 'd-flex', 'align-items-center', 'gap-2', 'flex-shrink-0'] %}
+{% set header_classes = ['card-slider__header', 'd-flex', 'align-items-center', 'gap-1', 'mb-3'] %}
+{% set label_classes = ['card-slider__label', 'fw-medium', 'text-uppercase', 'mb-0', 'flex-shrink-0', title_color] %}
+{% set divider_classes = ['card-slider__divider', 'flex-grow-1', 'border-top', divider_color] %}
+{% set controls_classes = ['card-slider__controls', 'd-flex', 'align-items-center', 'gap-1', 'flex-shrink-0'] %}
 {% set control_classes = [
   'card-slider__control',
   'card-slider__control--bg-' ~ control_bg_color,
   'card-slider__control--icon-' ~ control_icon_color,
   'card-slider__control--' ~ control_disabled_opacity,
 ] %}
-{% set track_classes = ['card-slider__track', 'card-slider__track--visible-' ~ visible_items, 'gap-4'] %}
+{% set track_classes = ['card-slider__track', 'card-slider__track--visible-' ~ visible_items] %}
 
 {# Logic: attributes. #}
 {% set attributes = attributes.addClass(section_classes).setAttribute('id', slider_id) %}
@@ -157,7 +158,7 @@
             label_attributes: create_attribute().addClass(['visually-hidden']),
             variant: 'btn-primary',
             size: 'btn-md',
-            radius: 'rounded-2',
+            radius: 'rounded-0',
             icon: 'chevron-left',
             attributes: prev_attributes,
           }, with_context: false) }}
@@ -167,7 +168,7 @@
             label_attributes: create_attribute().addClass(['visually-hidden']),
             variant: 'btn-primary',
             size: 'btn-md',
-            radius: 'rounded-2',
+            radius: 'rounded-0',
             icon: 'chevron-right',
             attributes: next_attributes,
           }, with_context: false) }}

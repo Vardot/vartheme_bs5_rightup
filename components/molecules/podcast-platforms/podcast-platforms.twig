@@ -14,7 +14,7 @@
 
 {# Print the HTML. #}
 {% if links %}
-  <ul{{ attributes.addClass(['podcast-platforms', 'list-unstyled', 'd-flex', 'flex-wrap', 'column-gap-3', 'row-gap-2', 'mb-0']) }}>
+  <ul{{ attributes.addClass(['podcast-platforms', 'list-unstyled', 'd-flex', 'flex-column', 'flex-md-row', 'flex-wrap', 'mb-0']) }}>
     {% for link in links %}
       {% set url = link.url|lower %}
       {% set platform = 'youtube' in url ? 'youtube-music' : ('apple' in url ? 'apple-podcasts' : ('overcast' in url ? 'overcast' : ('spotify' in url ? 'spotify' : 'rss'))) %}
