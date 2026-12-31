@@ -20,9 +20,9 @@
 
     &::before {
       display: inline-block;
+      content: "\2026";
       margin-inline-end: $spacer * 0.5;
       color: var(--bs-body-color);
-      content: "\2026";
     }
   }
 
@@ -36,8 +36,8 @@
     background: transparent;
     border: 0;
     font-size: inherit;
-    line-height: inherit;
     text-decoration: underline;
+    line-height: inherit;
 
     &:hover {
       text-decoration: none;

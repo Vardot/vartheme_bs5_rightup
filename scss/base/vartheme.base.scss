@@ -1229,8 +1229,8 @@ blockquote:not([class]) {
   }
 }
 
-// A block in a row is never wider than the row.
-.flex-row > .block {
+// A block in a group is never wider than the group.
+:is(.flex-row, .flex-column) > .block {
   max-width: 100%;
 }
 

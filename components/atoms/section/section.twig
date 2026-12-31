@@ -224,7 +224,8 @@
 {% set inner_classes = ['sdc-section__inner'] %}
 {% set media_wrap_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'z-0'] %}
 {% set overlay_classes = ['position-absolute', 'top-0', 'start-0', 'w-100', 'h-100', 'bg-dark', 'z-1']|merge(overlay_opacity_classes) %}
-{% set content_wrap_classes = ['position-relative', 'z-2'] %}
+{# Above a background only, so that an open list stands above the next section. #}
+{% set content_wrap_classes = ['position-relative']|merge(has_background_image or has_overlay ? ['z-2'] : []) %}
 {% set header_classes = ['sdc-section__header', 'mb-3'] %}
 {% set footer_classes = ['sdc-section__footer'] %}
 

@@ -17,3 +17,7 @@
     sans-serif;
   line-height: 1.35;
 }
+
+[dir="rtl"] .text-number-card__number {
+  letter-spacing: normal;
+}

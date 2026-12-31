@@ -287,7 +287,7 @@ $gutters: (
   6: $spacer * 2,
 );
 
-// The steps of the design: 40px and 60px, both 32px on phones.
+// Both steps are 2rem on phones.
 $spacers: (
   0: 0,
   1: $spacer * .25,
