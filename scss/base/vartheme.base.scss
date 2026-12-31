@@ -957,6 +957,46 @@ $rightup-dark-section-backgrounds: ".bg-primary", ".bg-success", ".bg-danger", "
   }
 }
 
+// Lists: bullets in the tertiary color, numbers in the color of the text.
+ul > li::marker {
+  color: var(--bs-tertiary);
+}
+
+.rich-text,
+.field--type-text-long,
+.field--type-text-with-summary {
+  ul,
+  ol {
+    padding-inline-start: 2rem;
+
+    @include media-breakpoint-up(md) {
+      padding-inline-start: 2.5rem;
+    }
+  }
+
+  ul > li {
+    padding-inline-start: $spacer * 0.5;
+  }
+
+  li + li,
+  li > :is(ul, ol) {
+    margin-block-start: $spacer * 0.5;
+  }
+
+  li > ul {
+    padding-inline-start: 1.0625rem;
+  }
+
+  li > ol {
+    padding-inline-start: 1.5625rem;
+    list-style-type: lower-alpha;
+
+    ol {
+      list-style-type: lower-roman;
+    }
+  }
+}
+
 // A quote: a line at its start with a quotation mark in the middle of it. A
 // quote written in the editor looks like the Blockquote component.
 $quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.58 16'%3E%3Cpath d='M22.39 0c.37 0 .66.04.87.12.25.09.35.25.31.5-.04.2-.21.39-.5.55-.29.16-.66.35-1.11.55-1.2.45-2.26 1.05-3.17 1.79-.87.7-1.55 1.46-2.05 2.28-.49.78-.74 1.6-.74 2.46 0 .61.21 1.09.62 1.41.46.33.91.6 1.37.8.45.25.87.54 1.24.87.37.32.56.79.56 1.41 0 .9-.42 1.68-1.24 2.34-.79.61-1.68.92-2.67.92-1.24 0-2.3-.39-3.16-1.17-.87-.82-1.31-1.97-1.31-3.45 0-1.51.33-2.95 1-4.3a14 14 0 0 1 2.66-3.57A14.6 14.6 0 0 1 18.67.98 8.2 8.2 0 0 1 22.39 0ZM10.98 0c.37 0 .66.04.87.12.25.09.35.25.31.5-.05.2-.21.39-.5.55-.29.16-.66.35-1.12.55-1.2.45-2.25 1.05-3.16 1.79-.87.7-1.55 1.46-2.05 2.28-.45.78-.68 1.6-.68 2.46 0 .61.21 1.09.62 1.41.42.33.85.6 1.3.8.46.25.87.54 1.25.87.37.32.55.79.55 1.41 0 .9-.41 1.68-1.24 2.34-.78.61-1.67.92-2.66.92-1.25 0-2.3-.39-3.17-1.17C.43 14.01 0 12.86 0 11.38c0-1.51.33-2.95.99-4.3.71-1.36 1.6-2.55 2.67-3.57A14.6 14.6 0 0 1 7.26.98 8.2 8.2 0 0 1 10.98 0Z'/%3E%3C/svg%3E");
@@ -1302,7 +1342,13 @@ $rightup-display-selectors: ();
     display: flex;
     align-items: center;
     gap: #{$spacer * .8125};
+    max-width: 19rem;
     margin-block: 0;
+
+    // Above the column of the filters.
+    @include media-breakpoint-up(lg) {
+      margin-inline-start: auto;
+    }
 
     > label {
       margin: 0;
@@ -1367,12 +1413,8 @@ $rightup-display-selectors: ();
       font-size: $font-size-sm;
     }
 
-    .form-item-sort-by {
-      max-width: #{$spacer * 19};
-
-      > label {
-        font-size: $font-size-sm;
-      }
+    .form-item-sort-by > label {
+      font-size: $font-size-sm;
     }
 
     .bef-links__toggle {
@@ -1466,21 +1508,52 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 // Search results listing
 // -----------------------------------------------------------------------------
 // Each result is a Featured Card — the theme's existing horizontal image-and-text
-// card — placed by the search_result view mode. The design separates the rows
-// with 32px and a hairline rule, which is listing rhythm rather than anything
-// the card itself should own, so it lives here.
+// card — placed by the search_result view mode. The rhythm of the rows and their
+// lines belong to the listing, not to the card, so they live here.
 .view-search {
-  // The result count is a quiet line, 1.5rem above the first result.
+  // The result count is a quiet line above the first result.
   .view-header {
-    margin-block-end: #{$spacer * 1.5};
-    color: $black;
+    margin-block-end: #{$spacer * .875};
+    color: var(--bs-secondary-color);
+    font-family: $headings-font-family;
     font-size: $font-size-sm;
+    line-height: 1.5;
+  }
+
+}
+
+// Rows of stories and of episodes have a line below each of them.
+.view-search,
+.view-rightup-news:is(.view-display-id-latest, .view-display-id-podcast_episodes),
+.view-podcast-episodes.view-display-id-by_podcast {
+  .views-row {
+    padding-block-end: $spacer;
+    border-block-end: $border-width solid $black;
+
+    .bg-black & {
+      border-block-end-color: var(--bs-border-color);
+    }
   }
 
   .views-row + .views-row {
     margin-block-start: #{$spacer * 2};
-    padding-block-start: #{$spacer * 2};
-    border-block-start: 1px solid #{rgba($black, .1)};
+  }
+}
+
+// In a row of a story the picture keeps its width, the text takes the rest.
+.view-search,
+.view-rightup-news.view-display-id-latest {
+  @include media-breakpoint-up(md) {
+    .card > .row > :first-child:not(:last-child) {
+      flex: none;
+      width: 17.25rem;
+    }
+
+    .card > .row > :last-child:not(:first-child) {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+    }
   }
 }
 
@@ -1495,7 +1568,7 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 // instead of writing a second set of rules.
 .facets-widget-checkbox,
 .vb-filter-options {
-  --vb-filter-option-row-height: #{$spacer * 1.8125}; // 29px
+  --vb-filter-option-row-height: #{$spacer * 2.0625};
   --vb-filter-option-gap: #{$spacer * 0.5}; // 8px
   --vb-filter-option-box-size: #{$spacer}; // 16px
   --vb-filter-option-box-border: #{$black};
@@ -1550,6 +1623,7 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   // Facets prints the result count in its own span, which the design sets in
   // the brand's tertiary next to the black label.
   .facet-item__count {
+    margin-inline-start: #{$spacer * .25};
     color: var(--vb-filter-option-count-color);
   }
 }
@@ -1565,7 +1639,7 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 // `.inner-content` is the section, never `.views-element-container`, so a view
 // placed as a block inside Canvas is not touched.
 .page-content > .inner-content > .views-element-container {
-  padding-block: #{$spacer * 3};
+  padding-block: map-get($spacers, 6) map-get($spacers, 5);
 
   // The result summary belongs with the filters below it, not glued to them.
   .view-header {

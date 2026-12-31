@@ -51,6 +51,19 @@ props:
       default: border-black
       examples:
         - border-black
+    row_divider_space:
+      type: [string, number]
+      title: 'Row divider space'
+      description: 'Space above and below the row divider.'
+      enum:
+        - '3'
+        - '4'
+      default: '3'
+      examples:
+        - '3'
+      meta:enum:
+        '3': 1rem (default)
+        '4': 1.5rem
     attributes:
       type: Drupal\Core\Template\Attribute
       title: Attributes

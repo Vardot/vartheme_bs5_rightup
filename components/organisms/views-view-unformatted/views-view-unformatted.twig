@@ -48,6 +48,7 @@
 {% set title_level = title_level|default(3) %}
 {% set row_divider = row_divider ?? false %}
 {% set row_divider_color = row_divider_color|default('border-black') %}
+{% set row_divider_space = row_divider_space|default('3') %}
 
 {% if title %}
   {{ include('vartheme_bs5_rightup:heading', {
@@ -59,6 +60,8 @@
   {% if row_divider and not loop.first %}
     {{ include('vartheme_bs5_rightup:divider', {
         border_color: row_divider_color,
+        margin_top: 'mt-' ~ row_divider_space,
+        margin_bottom: 'mb-' ~ row_divider_space,
       }, with_context: false) }}
   {% endif %}
   {% if row.content is defined %}
