@@ -214,7 +214,7 @@
 {# Logic: structural wrappers. A section with no background and no border keeps
  # its content on the line of the page.
  #}
-{% set is_plain = background_color == 'none' and not has_background_image and border_classes is empty %}
+{% set is_plain = not bg_edge2edge and background_color == 'none' and not has_background_image and border_classes is empty %}
 {% set container_classes = container_type != 'none' ? [container_type] : [] %}
 {% if container_classes is not empty and is_plain %}
   {% set container_classes = container_classes|merge(['sdc-section__container--plain']) %}

@@ -21,9 +21,9 @@
 #}
 
 {# Logic: the same grid as the results row, so the columns align. #}
-{% set row_attributes = create_attribute().addClass(['row', 'gx-5', 'row-gap-3', 'align-items-center']) %}
-{% set search_attributes = create_attribute().addClass(['views-exposed-form__search', 'col-12', 'col-md-8']) %}
-{% set sort_attributes = create_attribute().addClass(['views-exposed-form__sort', 'col-12', 'col-md-4']) %}
+{% set row_attributes = create_attribute().addClass(['row', 'gx-6', 'row-gap-3', 'align-items-center']) %}
+{% set search_attributes = create_attribute().addClass(['views-exposed-form__search', 'col-12', 'col-lg-8']) %}
+{% set sort_attributes = create_attribute().addClass(['views-exposed-form__sort', 'col-12', 'col-lg-4']) %}
 
 {# Print the HTML. #}
 {% if q is not empty %}
