@@ -200,6 +200,13 @@ $breadcrumb-divider-flipped: quote("\F284");
 // Buttons render in the sans family (Rubik), which ships 400 and 500 only —
 // 700 would be a synthesized fake bold. 500 is Rubik's heaviest real face.
 $btn-font-weight: 500;
+$btn-font-size: 1rem;
+$btn-line-height: 1.35;
+// The border is part of the space around the label.
+$btn-padding-y: 0.6875rem;
+$btn-padding-x: 1.4375rem;
+$btn-padding-y-sm: 0.4375rem;
+$btn-padding-x-sm: 0.9375rem;
 $btn-border-radius: 0;
 $btn-border-radius-sm: 0;
 $btn-border-radius-lg: 0;

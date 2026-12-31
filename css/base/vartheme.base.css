@@ -57,6 +57,14 @@ a {
   text-underline-offset: 0.25em;
 }
 
+@media (max-width: 767.98px) {
+  .btn {
+    --bs-btn-padding-y: 0.4375rem;
+    --bs-btn-padding-x: 0.9375rem;
+    --bs-btn-font-size: 0.875rem;
+  }
+}
+
 h1 a,
 .h1 a,
 h2 a,
@@ -183,11 +191,9 @@ h6 a:focus,
 }
 
 .page > header[role="banner"] .btn-accent {
-  --bs-btn-padding-x: 1.5rem;
-  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-padding-y: 0.6875rem;
+  --bs-btn-padding-x: 1.4375rem;
   --bs-btn-font-size: 1rem;
-  --bs-btn-line-height: 1.35;
-  --bs-btn-border-width: 0;
 
   white-space: nowrap;
 }
@@ -1009,6 +1015,21 @@ footer.footer hr {
 .field--type-text-with-summary,
 .lead {
   font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+}
+
+.rich-text a:not([class]),
+.field--type-text-long a:not([class]),
+.field--type-text-with-summary a:not([class]) {
+  color: var(--bs-tertiary);
+}
+
+.rich-text.text-white a:not([class]),
+.text-white .rich-text a:not([class]),
+.field--type-text-long.text-white a:not([class]),
+.text-white .field--type-text-long a:not([class]),
+.field--type-text-with-summary.text-white a:not([class]),
+.text-white .field--type-text-with-summary a:not([class]) {
+  color: inherit;
 }
 
 blockquote:not([class]) {

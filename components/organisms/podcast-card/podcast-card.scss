@@ -1,64 +1,17 @@
 // @file
-// Podcast Card: atoms/button's default "inline" alignment adds me-3/mb-3
-// (for buttons flowing in a paragraph); this pairs the button with the
-// footer row's own gap-3 instead, so those utility margins need to be
-// neutralized.
+// Podcast Card: the whole card is one link, so its hover state is the one of
+// the title and of the link with the arrow.
 
 @import "../../defaults";
 
 .podcast-card {
-  // atoms/button's own size variants (btn-sm/md/lg) each set their own
-  // --bs-btn-font-size (including a mobile-breakpoint override), none of
-  // which land on the exact size wanted here — so it's set directly.
-  // atoms/button's own .btn.btn-secondary rule (two classes, higher
-  // specificity than plain .btn-secondary) sets a dark hover background
-  // with white hover text — overridden back to white/black here so the hover
-  // colour comes from the rule below instead; the label is never underlined.
-  &__button {
-    margin: 0 !important;
-    font-size: 1.125rem !important;
-    --bs-btn-hover-bg: var(--bs-white) !important;
-    --bs-btn-hover-color: var(--bs-black) !important;
-    --bs-btn-hover-border-color: var(--bs-white) !important;
-    --bs-btn-active-bg: var(--bs-white) !important;
-    --bs-btn-active-color: var(--bs-black) !important;
-    --bs-btn-active-border-color: var(--bs-white) !important;
-
-    > i {
-      transition: transform 0.15s ease-in-out;
-    }
-  }
-
-  // Figma Link/Hover recolours label and arrow to the brand tertiary. The whole
-  // card is a stretched link, so the card's hover drives it, not just the link's.
-  &__button {
-    transition: color 0.15s ease-in-out;
-  }
-
-  &:hover &__button,
-  &:focus-within &__button,
-  &__button:hover,
-  &__button:focus-visible {
-    color: var(--bs-tertiary) !important;
-  }
-
-  &:hover &__button > i,
-  &:focus-within &__button > i {
-    transform: translateX(0.125rem);
-  }
-
-  [dir="rtl"] &:hover &__button > i,
-  [dir="rtl"] &:focus-within &__button > i {
-    transform: translateX(-0.125rem);
+  &:hover &__button {
+    gap: $spacer * 0.25;
+    color: var(--bs-btn-hover-color);
   }
 
   &:hover &__body :is(h1, h2, h3, h4, h5, h6) a,
   &:focus-within &__body :is(h1, h2, h3, h4, h5, h6) a {
     text-decoration: underline;
-  }
-
-  // Figma Desktop/Body/Regular/Medium: the episode meta is 18px, not .small.
-  &__meta {
-    font-size: 1.125rem;
   }
 }

@@ -87,6 +87,15 @@ a {
   text-underline-offset: 0.25em;
 }
 
+// On phones a button has the small size.
+@include media-breakpoint-down(md) {
+  .btn {
+    --bs-btn-padding-y: #{$btn-padding-y-sm};
+    --bs-btn-padding-x: #{$btn-padding-x-sm};
+    --bs-btn-font-size: #{$btn-font-size-sm};
+  }
+}
+
 // A headline link carries no underline at rest — the underline IS the hover
 // state, the way the design draws it. Bootstrap underlines every `a`, and
 // `text-decoration` paints once per RENDERED LINE, so a headline wrapping to
@@ -207,13 +216,11 @@ h6,
     justify-content: center;
   }
 
-  // The design's Newsletter button, which no size variant matches.
+  // The Newsletter button has the default size, and stays on one line.
   .btn-accent {
-    --bs-btn-padding-x: #{$spacer * 1.5};
-    --bs-btn-padding-y: #{$spacer * 0.75};
-    --bs-btn-font-size: 1rem;
-    --bs-btn-line-height: 1.35;
-    --bs-btn-border-width: 0;
+    --bs-btn-padding-y: #{$btn-padding-y};
+    --bs-btn-padding-x: #{$btn-padding-x};
+    --bs-btn-font-size: #{$btn-font-size};
 
     white-space: nowrap;
   }
@@ -959,6 +966,20 @@ $rightup-dark-section-backgrounds: ".bg-primary", ".bg-success", ".bg-danger", "
 .field--type-text-with-summary,
 .lead {
   font-family: $font-family-serif;
+}
+
+// A link in a text has a line below, and none on hover.
+.rich-text,
+.field--type-text-long,
+.field--type-text-with-summary {
+  a:not([class]) {
+    color: var(--bs-tertiary);
+  }
+
+  &.text-white a:not([class]),
+  .text-white & a:not([class]) {
+    color: inherit;
+  }
 }
 
 // A quote written in the editor looks like the Blockquote component.

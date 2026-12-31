@@ -847,12 +847,12 @@ a > .ck-content code {
 }
 
 .ck-content .btn {
-  --bs-btn-padding-x: 0.75rem;
-  --bs-btn-padding-y: 0.375rem;
+  --bs-btn-padding-x: 1.4375rem;
+  --bs-btn-padding-y: 0.6875rem;
   --bs-btn-font-family:;
-  --bs-btn-font-size: 1.125rem;
+  --bs-btn-font-size: 1rem;
   --bs-btn-font-weight: 500;
-  --bs-btn-line-height: 1.5;
+  --bs-btn-line-height: 1.35;
   --bs-btn-color: var(--bs-body-color);
   --bs-btn-bg: transparent;
   --bs-btn-border-width: var(--bs-border-width);
@@ -1328,8 +1328,8 @@ fieldset:disabled .ck-content .btn {
 }
 
 .ck-content .btn-sm {
-  --bs-btn-padding-y: 0.25rem;
-  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-padding-y: 0.4375rem;
+  --bs-btn-padding-x: 0.9375rem;
   --bs-btn-font-size: 0.875rem;
   --bs-btn-border-radius: 0;
 }
@@ -1785,4 +1785,8 @@ fieldset:disabled .ck-content .btn {
   --ck-content-font-family: "EB Garamond", "Droid Arabic Kufi", "Garamond", "Times New Roman", "Liberation Serif", "Georgia", serif;
 
   font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
+}
+
+.ck-content a:not([class]) {
+  color: #4f46e1;
 }

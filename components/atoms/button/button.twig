@@ -97,6 +97,7 @@
 {% set padding_classes = is_link_variant ? ['p-0'] : [] %}
 {% set inline_classes = is_inline ? ['me-3', 'mb-3'] : [] %}
 {% set icon_order_classes = (has_icon and not is_icon_first) ? ['flex-row-reverse'] : [] %}
+{% set gap_classes = is_link_variant ? [] : ['gap-2'] %}
 
 {#
  # Inline buttons (no alignment wrapper) receive me-3 mb-3 so that when
@@ -111,9 +112,8 @@
   'd-inline-flex',
   'align-items-center',
   'justify-content-center',
-  'gap-2',
   'fw-medium',
-]|merge(size_text_classes)|merge(width_classes)|merge(padding_classes)|merge(inline_classes)|merge(icon_order_classes) %}
+]|merge(gap_classes)|merge(size_text_classes)|merge(width_classes)|merge(padding_classes)|merge(inline_classes)|merge(icon_order_classes) %}
 
 {# Logic: alignment wrapper class, only for non-inline alignments. #}
 {% set wrapper_class = alignment == 'left' ? 'd-flex justify-content-start'
@@ -154,6 +154,12 @@
 
 {% set label_attributes = label_attributes|default(create_attribute()) %}
 
+{# Logic: the arrow of a link has its own size. #}
+{% set icon_attributes = create_attribute()
+  .addClass(['bi', 'bi-' ~ icon_value, 'lh-1'])
+  .setAttribute('aria-hidden', 'true')
+%}
+
 {# Logic: screen-reader context after the label, plus the new-tab notice. #}
 {% set opens_new_tab = href_value and target == 'blank' %}
 {% set context_parts = [
@@ -177,7 +183,9 @@
 <button{{ attributes }} {% if is_disabled %}disabled{% endif %}>
 {% endif %}
 
-{% if has_icon %}
+{% if has_icon and is_link_variant %}
+  <i{{ icon_attributes }}></i>
+{% elseif has_icon %}
   {{ include('vartheme_bs5_rightup:bootstrap-icon', {
     icon: icon_value
   }, with_context = false) }}
