@@ -123,6 +123,14 @@
   background-color: transparent;
 }
 
+:is(.pager__item--first, .pager__item--previous, .pager__item--next, .pager__item--last).disabled {
+  opacity: 0.5;
+}
+
+:is(.pager__item--previous, .pager__item--next).disabled .page-link {
+  background-color: var(--bs-primary-bg-subtle);
+}
+
 .pagination-sm .page-link {
   font-size: 0.75rem;
 }
