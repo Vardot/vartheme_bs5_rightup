@@ -33,10 +33,10 @@
     title_color: {
       name: 'Title color',
       control: 'select',
-      defaultValue: 'text-dark',
+      defaultValue: 'text-body',
       options: {
-        "'Dark (default)'": 'text-dark',
-        Body: 'text-body',
+        "'Body (default)'": 'text-body',
+        Dark: 'text-dark',
         White: 'text-white',
         Muted: 'text-muted',
       },
@@ -44,9 +44,10 @@
     divider_color: {
       name: 'Divider color',
       control: 'select',
-      defaultValue: 'border-primary',
+      defaultValue: 'border-tertiary',
       options: {
-        "'Primary (default)'": 'border-primary',
+        "'Tertiary (default)'": 'border-tertiary',
+        Primary: 'border-primary',
         Secondary: 'border-secondary',
         Light: 'border-light',
         Dark: 'border-dark',
@@ -61,10 +62,10 @@
     control_bg_color: {
       name: 'Icon box background color',
       control: 'select',
-      defaultValue: 'accent',
+      defaultValue: 'tertiary',
       options: {
-        "'Accent (default)'": 'accent',
-        Tertiary: 'tertiary',
+        "'Tertiary (default)'": 'tertiary',
+        Accent: 'accent',
         Primary: 'primary',
         Secondary: 'secondary',
         Dark: 'dark',
@@ -117,10 +118,10 @@
   name: 'Default',
   args: {
     label: 'On display',
-    title_color: 'text-dark',
-    divider_color: 'border-primary',
+    title_color: 'text-body',
+    divider_color: 'border-tertiary',
     show_controls: true,
-    control_bg_color: 'accent',
+    control_bg_color: 'tertiary',
     control_icon_color: 'white',
     control_disabled_opacity: 'opacity-50',
     visible_items: '3',
@@ -129,9 +130,9 @@
 {% set cards %}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_1,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Culture',
-    category_color: 'text-primary',
     heading_text: "A Photographer's 10-Year Study of Ceremony and Color in West Africa",
     author: 'Sana Kovač',
     date: '2026-07-07',
@@ -139,9 +140,9 @@
   }, with_context: false) }}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_2,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Process',
-    category_color: 'text-primary',
     heading_text: 'What Fen & Marble Actually Use to Pitch New Clients',
     author: 'Tom James',
     date: '2026-07-07',
@@ -149,9 +150,9 @@
   }, with_context: false) }}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_1,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Architecture',
-    category_color: 'text-primary',
     heading_text: 'A Facade System Built Entirely From Salvaged Material',
     author: 'Rena Osei',
     date: '2026-07-07',
@@ -159,9 +160,9 @@
   }, with_context: false) }}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_2,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Design',
-    category_color: 'text-primary',
     heading_text: 'Inside the Studio Reviving Hand-Thrown Ceramics',
     author: 'Lior Ben-David',
     date: '2026-07-07',
@@ -175,10 +176,10 @@
   name: 'Two Visible',
   args: {
     label: 'Related reading',
-    title_color: 'text-dark',
-    divider_color: 'border-primary',
+    title_color: 'text-body',
+    divider_color: 'border-tertiary',
     show_controls: true,
-    control_bg_color: 'accent',
+    control_bg_color: 'tertiary',
     control_icon_color: 'white',
     control_disabled_opacity: 'opacity-50',
     visible_items: '2',
@@ -187,9 +188,9 @@
 {% set cards %}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_1,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Culture',
-    category_color: 'text-primary',
     heading_text: "A Photographer's 10-Year Study of Ceremony and Color in West Africa",
     author: 'Sana Kovač',
     date: '2026-07-07',
@@ -197,9 +198,9 @@
   }, with_context: false) }}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_2,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Process',
-    category_color: 'text-primary',
     heading_text: 'What Fen & Marble Actually Use to Pitch New Clients',
     author: 'Tom James',
     date: '2026-07-07',
@@ -207,9 +208,9 @@
   }, with_context: false) }}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_1,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Architecture',
-    category_color: 'text-primary',
     heading_text: 'A Facade System Built Entirely From Salvaged Material',
     author: 'Rena Osei',
     date: '2026-07-07',
@@ -223,10 +224,10 @@
   name: 'No Label',
   args: {
     label: '',
-    title_color: 'text-dark',
-    divider_color: 'border-primary',
+    title_color: 'text-body',
+    divider_color: 'border-tertiary',
     show_controls: true,
-    control_bg_color: 'accent',
+    control_bg_color: 'tertiary',
     control_icon_color: 'white',
     control_disabled_opacity: 'opacity-50',
     visible_items: '3',
@@ -235,9 +236,9 @@
 {% set cards %}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_1,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Culture',
-    category_color: 'text-primary',
     heading_text: "A Photographer's 10-Year Study of Ceremony and Color in West Africa",
     author: 'Sana Kovač',
     date: '2026-07-07',
@@ -245,9 +246,9 @@
   }, with_context: false) }}
   {{ include('vartheme_bs5_rightup:article-teaser', {
     media_image: demo_media_2,
-    image_ratio: 'ratio-4x3',
+    image_ratio: 'ratio-16x9',
+    heading_size: 'h3',
     category_label: 'Process',
-    category_color: 'text-primary',
     heading_text: 'What Fen & Marble Actually Use to Pitch New Clients',
     author: 'Tom James',
     date: '2026-07-07',
@@ -265,7 +266,7 @@
     divider_color: 'border-white',
     show_controls: true,
     control_bg_color: 'accent',
-    control_icon_color: 'white',
+    control_icon_color: 'black',
     control_disabled_opacity: 'opacity-50',
     visible_items: '3',
   },
@@ -279,29 +280,29 @@
   <div class="text-white">
     {{ include('vartheme_bs5_rightup:image', {
       media: demo_media_1,
-      ratio: 'ratio-4x3',
+      ratio: 'ratio-16x9',
     }, with_context: false) }}
-    <p class="text-accent fw-bold text-uppercase small mt-3 mb-2">Culture</p>
-    <h3 class="h5 text-white">A Photographer's 10-Year Study of Ceremony and Color in West Africa</h3>
-    <p class="mb-0 text-white-50">By Sana Kovač</p>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Culture', size: 'taxonomy-lg', color: 'text-accent', no_padding: true, justify_content: 'justify-content-start', attributes: create_attribute({ class: ['mt-3', 'mb-2'] }) }, with_context: false) }}
+    <h3 class="h3 text-white mb-3">A Photographer's 10-Year Study of Ceremony and Color in West Africa</h3>
+    <p class="mb-0 font-serif fs-5">By Sana Kovač</p>
   </div>
   <div class="text-white">
     {{ include('vartheme_bs5_rightup:image', {
       media: demo_media_2,
-      ratio: 'ratio-4x3',
+      ratio: 'ratio-16x9',
     }, with_context: false) }}
-    <p class="text-accent fw-bold text-uppercase small mt-3 mb-2">Process</p>
-    <h3 class="h5 text-white">What Fen &amp; Marble Actually Use to Pitch New Clients</h3>
-    <p class="mb-0 text-white-50">By Tom James</p>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Process', size: 'taxonomy-lg', color: 'text-accent', no_padding: true, justify_content: 'justify-content-start', attributes: create_attribute({ class: ['mt-3', 'mb-2'] }) }, with_context: false) }}
+    <h3 class="h3 text-white mb-3">What Fen &amp; Marble Actually Use to Pitch New Clients</h3>
+    <p class="mb-0 font-serif fs-5">By Tom James</p>
   </div>
   <div class="text-white">
     {{ include('vartheme_bs5_rightup:image', {
       media: demo_media_1,
-      ratio: 'ratio-4x3',
+      ratio: 'ratio-16x9',
     }, with_context: false) }}
-    <p class="text-accent fw-bold text-uppercase small mt-3 mb-2">Architecture</p>
-    <h3 class="h5 text-white">A Facade System Built Entirely From Salvaged Material</h3>
-    <p class="mb-0 text-white-50">By Rena Osei</p>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Architecture', size: 'taxonomy-lg', color: 'text-accent', no_padding: true, justify_content: 'justify-content-start', attributes: create_attribute({ class: ['mt-3', 'mb-2'] }) }, with_context: false) }}
+    <h3 class="h3 text-white mb-3">A Facade System Built Entirely From Salvaged Material</h3>
+    <p class="mb-0 font-serif fs-5">By Rena Osei</p>
   </div>
 {% endset %}
 {{ include('vartheme_bs5_rightup:card-slider', _context, with_context: false) }}

@@ -1,11 +1,29 @@
 @import "../../defaults"; // Global component defaults.
 
 .read-more {
+  --read-more-bg: var(--bs-body-bg);
+
+  position: relative;
+
   // The collapsed height is measured from the content by read-more.js.
   &.is-collapsible:not(.is-expanded) &__content {
     max-height: var(--read-more-height);
     overflow: hidden;
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  // The link stands at the end of the last line, after three dots.
+  &.is-collapsible:not(.is-expanded) &__toggle {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: var(--read-more-end, 0);
+    background: var(--read-more-bg);
+
+    &::before {
+      display: inline-block;
+      margin-inline-end: $spacer * 0.5;
+      color: var(--bs-body-color);
+      content: "\2026";
+    }
   }
 
   &.is-collapsible.is-expanded &__content {
@@ -17,7 +35,8 @@
     color: var(--bs-tertiary);
     background: transparent;
     border: 0;
-    font-size: 1.125rem;
+    font-size: inherit;
+    line-height: inherit;
     text-decoration: underline;
 
     &:hover {

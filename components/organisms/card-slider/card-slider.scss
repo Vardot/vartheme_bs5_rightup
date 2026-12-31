@@ -1,9 +1,8 @@
 // @file
 // Card Slider: label sizing, the previous/next control's icon box, and a
 // horizontally scrollable track showing multiple card components at once.
-// Track item widths (1-4 visible items) are derived from Bootstrap's own
-// $spacers map (gap-4's value) since Bootstrap has no utility for
-// scroll-snap item widths or hiding a scrollbar.
+// Bootstrap has no utility for the widths of the cards in the track, nor for
+// hiding a scrollbar.
 
 @import "../../defaults";
 
@@ -27,15 +26,15 @@ $card-slider-theme-colors: (
 );
 
 .card-slider {
+  --card-slider-gap: 2rem;
+
   &__label {
-    font-size: 0.875rem;
-    height: 1.875rem;
-    display: flex;
-    align-items: center;
+    font-size: $font-size-sm;
+    line-height: $headings-line-height;
   }
 
   // atoms/button's default "inline" alignment adds me-3/mb-3 (for buttons
-  // flowing in a paragraph); this pairs the controls with their own gap-2
+  // flowing in a paragraph); this pairs the controls with their own gap-1
   // instead, so those utility margins need to be neutralized. Background,
   // icon color and disabled opacity are set through the button component's
   // own --bs-btn-* variable API (Bootstrap 5.3 buttons are built on these).
@@ -48,6 +47,14 @@ $card-slider-theme-colors: (
     height: 1.875rem;
     padding: 0 !important;
     margin: 0 !important;
+
+    .bi {
+      @include chevron(1.0625rem !important);
+
+      &::before {
+        display: block;
+      }
+    }
   }
 
   @each $key, $value in $card-slider-theme-colors {
@@ -78,6 +85,7 @@ $card-slider-theme-colors: (
 
   &__track {
     display: flex;
+    gap: var(--card-slider-gap);
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -103,11 +111,18 @@ $card-slider-theme-colors: (
       scroll-snap-align: start;
       width: 100%;
     }
+
+    // On a phone the next cover shows at the end of the row.
+    @include media-breakpoint-down(sm) {
+      > .podcast-card {
+        width: 12rem;
+      }
+    }
   }
 
   @each $n in (2, 3, 4) {
     &__track--visible-#{$n} {
-      $gap: map-get($spacers, 4);
+      $gap: var(--card-slider-gap);
       $tablet-visible: min($n, 2);
 
       @include media-breakpoint-up(sm) {

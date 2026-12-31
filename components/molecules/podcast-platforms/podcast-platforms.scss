@@ -1,6 +1,8 @@
 @import "../../defaults"; // Global component defaults.
 
 .podcast-platforms {
+  gap: $spacer * 0.6875 $spacer;
+
   &__link {
     display: inline-flex;
     align-items: center;

@@ -64,24 +64,31 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 
 .audio-player-remote__controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
+
+  @include media-breakpoint-up(md) {
+    gap: 1.5rem;
+  }
 }
 
 .audio-player-remote__buttons {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 1rem;
+  gap: 0.625rem;
+
+  @include media-breakpoint-up(md) {
+    gap: 1rem;
+  }
 }
 
 // Elapsed time, seek bar and duration read as one unit, so they share
 // a row that takes the width left over by the transport buttons.
 .audio-player-remote__scrubber {
   display: flex;
-  flex-grow: 1;
-  flex-basis: 15rem;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
   gap: 0.75rem;
 }
@@ -106,9 +113,23 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 .audio-player-remote__button--skip-back,
 .audio-player-remote__button--skip-forward,
 .audio-player-remote__button--download {
-  width: 1.875rem;
-  height: 1.875rem;
-  font-size: 1.375rem;
+  width: 1.1875rem;
+  height: 1.5rem;
+  // The color of the text with a touch of the accent color.
+  color: color-mix(in srgb, currentcolor 88%, var(--audio-player-remote-accent));
+  font-size: 1.35rem;
+
+  @include media-breakpoint-up(md) {
+    width: 1.75rem;
+    height: 2rem;
+    font-size: 2.15rem;
+  }
+}
+
+.audio-player-remote__button--download {
+  @include media-breakpoint-up(md) {
+    font-size: 1.375rem;
+  }
 }
 
 // The timeline runs from right to left there, so the arrows turn with it.
@@ -121,22 +142,58 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 
 .audio-player-remote__button--toggle {
   flex-shrink: 0;
-  width: 3rem;
-  height: 3rem;
+  width: 1.875rem;
+  height: 1.875rem;
   color: var(--audio-player-remote-accent-fg);
   background: var(--audio-player-remote-accent);
-  font-size: 1.25rem;
 
   &:hover,
   &:focus-visible {
     color: var(--audio-player-remote-accent-fg);
-    opacity: 0.9;
+    background-color: color-mix(in srgb, var(--audio-player-remote-accent) 11%, #fff);
+  }
+
+  @include media-breakpoint-up(md) {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+// Play and pause glyphs drawn to the design's size, so they sit dead centre.
+.audio-player-remote__icon {
+  display: block;
+  background-color: currentcolor;
+
+  @media (forced-colors: active) {
+    background-color: ButtonText;
   }
 }
 
 .audio-player-remote__icon--play {
-  [dir="rtl"] &::before {
-    transform: scaleX(-1);
+  width: 0.65625rem;
+  height: 0.84375rem;
+  margin-inline-start: 0.15625rem;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+
+  [dir="rtl"] & {
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+
+  @include media-breakpoint-up(md) {
+    width: 1.05rem;
+    height: 1.35rem;
+    margin-inline-start: 0.25rem;
+  }
+}
+
+.audio-player-remote__icon--pause {
+  width: 0.6rem;
+  height: 0.74375rem;
+  clip-path: polygon(0 0, 39% 0, 39% 100%, 0 100%, 0 0, 61% 0, 100% 0, 100% 100%, 61% 100%, 61% 0);
+
+  @include media-breakpoint-up(md) {
+    width: 0.9625rem;
+    height: 1.19375rem;
   }
 }
 
@@ -144,9 +201,19 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 .audio-player-remote__time-duration {
   flex-shrink: 0;
   font-family: $headings-font-family;
-  font-size: 1rem;
+  font-size: $font-size-sm;
   font-variant-numeric: tabular-nums;
+  line-height: $headings-line-height;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+
+  [dir="rtl"] & {
+    letter-spacing: normal;
+  }
+
+  @include media-breakpoint-up(md) {
+    font-size: $font-size-md;
+  }
 }
 
 .audio-player-remote__time-current {
@@ -165,6 +232,7 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 .audio-player-remote__seek {
   flex-grow: 1;
   width: 100%;
+  min-width: 0;
   height: 0.3125rem;
   padding: 0;
   appearance: none;
@@ -174,7 +242,6 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
   @mixin audio-player-remote-track {
     height: 0.3125rem;
     border: 0;
-    border-radius: 50rem;
     background: linear-gradient(
       to right,
       var(--audio-player-remote-accent) 0%,
@@ -189,7 +256,7 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
     height: 0.75rem;
     border: 0;
     border-radius: 50%;
-    background: var(--audio-player-remote-accent);
+    background: transparent;
     cursor: pointer;
   }
 
@@ -209,5 +276,14 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 
   &::-moz-range-thumb {
     @include audio-player-remote-thumb;
+  }
+
+  // The handle shows only with the keyboard.
+  &:focus-visible::-webkit-slider-thumb {
+    background: var(--audio-player-remote-accent);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    background: var(--audio-player-remote-accent);
   }
 }

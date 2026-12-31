@@ -61,8 +61,8 @@
 {% endif %}
 
 {% set demo_parent         = accordion_always_open ? false : '#' ~ accordion_id %}
-{% set demo_1_btn_classes  = ['accordion-button', 'fw-bold', accordion_color] %}
-{% set demo_2_btn_classes  = ['accordion-button', 'fw-bold', accordion_color, 'collapsed'] %}
+{% set demo_1_btn_classes  = ['accordion-button', accordion_color] %}
+{% set demo_2_btn_classes  = ['accordion-button', accordion_color, 'collapsed'] %}
 
 {# Logic: build attributes. #}
 {% set attributes = attributes.setAttribute('id', accordion_id).addClass(container_classes) %}
