@@ -55,14 +55,6 @@
 {% set text_align_class = center_mode ? 'text-center' : 'text-start' %}
 {% set content_align_class = center_mode ? 'align-items-center' : 'align-items-start' %}
 
-{# Logic: the overlay is a color with an opacity, or the gradient. Centered
- # text needs the same shade everywhere, so it gets no clear side.
- #}
-{% set is_gradient = overlay_bg_class == 'gradient' %}
-{% set overlay_classes = is_gradient ? ['media-banner__overlay'] : [overlay_bg_class, overlay_opacity_class] %}
-
-{% set banner_spacing_classes = banner_height == 'large' ? ['py-5', 'py-lg-6'] : ['py-4', 'py-lg-5'] %}
-
 {# Logic: normalize the media source from a string or iterable value. #}
 {% set media_src = '' %}
 {% set media_alt = '' %}
@@ -90,13 +82,13 @@
   'overflow-hidden',
   'px-0',
   'text-bg-dark',
-  is_gradient and not center_mode ? 'media-banner--gradient' : '',
+  banner_height == 'large' ? 'media-banner--large' : '',
   vertical_align_class,
   is_bg_edge2edge ? 'bg-edge2edge' : '',
   padding_start != 'none' ? padding_start : '',
   padding_end != 'none' ? padding_end : '',
   radius_class,
-]|merge(banner_spacing_classes)) %}
+]) %}
 
 {% set media_layer_attributes = create_attribute().addClass([
   'position-absolute',
@@ -112,7 +104,9 @@
   'start-0',
   'w-100',
   'h-100',
-]|merge(overlay_classes)) %}
+  overlay_bg_class,
+  overlay_opacity_class,
+]) %}
 
 {% set container_attributes = create_attribute().addClass([
   container_class != 'none' ? container_class : '',
@@ -128,7 +122,6 @@
 ]) %}
 
 {% set content_width_attributes = create_attribute().addClass([
-  'media-banner__content',
   content_width_class,
 ]) %}
 

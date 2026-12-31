@@ -1,27 +1,47 @@
 // @file
 // Vartheme BS5 Rightup — Media banner component styles.
 //
-// Responsive layout for the media banner: a wider-than-content band on desktop,
-// a tall portrait band on phones, a cover image that fills the banner at any
-// aspect ratio, and light breadcrumb colors on the dark overlay. Scoped to the
+// A tall band on phones, a wider band than the content on desktops, and a
+// picture that fills the banner whatever its own proportions are. Scoped to the
 // `.media-banner` block so nothing leaks to the rest of the theme.
 
 @import "../../defaults"; // Global component defaults.
 
 .media-banner {
-  // Responsive height so the cover image always has a good area to fill at every
-  // screen size. Mobile gets a tall portrait band (capped to the viewport so it
-  // never overflows the screen); md+ uses a 25rem landing-banner height.
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  // Phones: a tall band, never higher than the window.
   min-height: min(37.5rem, 78vh);
+  padding-block: $spacer * 2;
 
   @include media-breakpoint-up(md) {
+    justify-content: center;
     min-height: 25rem;
+    padding-block: $spacer * 3.75;
+
+    &--large {
+      padding-block: $spacer * 5;
+    }
   }
 
-  // The banner image is a drimage figure (figure → picture → img) sized to the
-  // image's own aspect ratio, which leaves the lower part of the tall banner
-  // empty. Force every wrapper to fill the banner height and cover it, so the
-  // image looks good at any screen size / aspect ratio (focal area centered).
+  // On a page the band is wider than the content, on phones as wide as the
+  // window. Its text stays on the line of the page.
+  .page-container & {
+    @include media-breakpoint-down(sm) {
+      margin-inline: $container-padding-x * -0.5;
+    }
+
+    @include media-breakpoint-up(xl) {
+      margin-inline: -#{$spacer * 2.5};
+    }
+  }
+
+  > .container {
+    width: 100%;
+  }
+
   figure,
   figure > div,
   figure picture {
@@ -33,82 +53,9 @@
   }
 
   figure img {
-    height: 100%;
     width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center;
-  }
-
-  // Break out symmetrically beyond the content container so the banner reads as
-  // a wider band. Negative inline margins (not 100vw) keep it centered under the
-  // admin toolbar and avoid horizontal overflow; the inner container is
-  // unchanged, so the heading/breadcrumb still line up with the page content.
-  @include media-breakpoint-up(xl) {
-    margin-inline: -#{$spacer * 2.5};
-  }
-
-  // Lay the banner out as a column so the content can be positioned within the
-  // fixed-height band (the image/overlay layers are absolute, so only the
-  // content container participates in flow).
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  > .container {
-    width: 100%;
-  }
-
-  // Phones: content drops to the bottom over the gradient overlay.
-  @include media-breakpoint-down(md) {
-    justify-content: flex-end;
-  }
-
-  // Gradient overlay: dark under the text, clear at the other side. White text
-  // keeps a contrast of 4.5:1 in the dark part on any picture. Below lg the
-  // text is as wide as the banner, so the dark part is as well.
-  &__overlay {
-    background: rgba($black, 0.6);
-  }
-
-  &--gradient {
-    @include media-breakpoint-up(lg) {
-      .media-banner__overlay {
-        background: linear-gradient(90deg, rgba($black, 0.6) 55%, rgba($black, 0) 90%);
-      }
-
-      .media-banner__content {
-        max-width: 50%;
-      }
-    }
-  }
-
-  // Breadcrumb sits on the dark banner overlay, so use light, legible colors.
-  // The extra `.breadcrumb` qualifier outranks the breadcrumb component's
-  // default `--bs-dark` item/divider color. Breadcrumbs rendered outside the
-  // media banner keep their default styling.
-  //
-  // Size/weight follow the approved design (Desktop/Components/Breadcrumb):
-  // 12px, bold, line-height 1.35.
-  .breadcrumb .breadcrumb-item,
-  .breadcrumb .breadcrumb-item.active {
-    color: rgba($white, 0.8);
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .breadcrumb .breadcrumb-item a {
-    color: var(--bs-white);
-    text-decoration: none;
-
-    &:hover,
-    &:focus {
-      color: var(--bs-white);
-      text-decoration: none;
-    }
-  }
-
-  .breadcrumb .breadcrumb-item + .breadcrumb-item::before {
-    color: rgba($white, 0.6);
   }
 }

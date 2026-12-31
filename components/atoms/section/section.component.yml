@@ -178,6 +178,7 @@ props:
         - gx-3 gy-3
         - gx-4 gy-4
         - gx-5 gy-5
+        - gx-6 gy-6
       default: gx-3 gy-3
       examples:
         - gx-3 gy-3
@@ -188,6 +189,7 @@ props:
         gx-3 gy-3: Large (recommended)
         gx-4 gy-4: Extra large
         gx-5 gy-5: XX-Large
+        gx-6 gy-6: Grid of the page
     padding_block_start:
       type: string
       title: Padding top
@@ -199,6 +201,7 @@ props:
         - pt-3
         - pt-4
         - pt-5
+        - pt-6
       default: pt-0
       examples:
         - pt-0
@@ -209,6 +212,7 @@ props:
         pt-3: Large
         pt-4: Extra large
         pt-5: XX-Large
+        pt-6: Banner
     padding_block_end:
       type: string
       title: Padding bottom
@@ -220,6 +224,7 @@ props:
         - pb-3
         - pb-4
         - pb-5
+        - pb-6
       default: pb-0
       examples:
         - pb-0
@@ -230,6 +235,7 @@ props:
         pb-3: Large
         pb-4: Extra large
         pb-5: XX-Large
+        pb-6: Banner
     padding_inline_start:
       type: string
       title: Padding start

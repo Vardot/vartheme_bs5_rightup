@@ -33,7 +33,7 @@ Use this component when you need a reusable section wrapper that can:
 
 - `container_type`: `container`, `container-fluid`, or `none`
 - `columns`: column preset controlling how many columns are rendered
-- `gutter`: Bootstrap gutter classes for row spacing
+- `gutter`: Bootstrap gutter classes for row spacing. `gx-6 gy-6` is the gutter of the page grid (2rem)
 
 ### Background and appearance
 
@@ -55,7 +55,7 @@ Use this component when you need a reusable section wrapper that can:
 
 ### Spacing
 
-- `padding_block_start`, `padding_block_end`
+- `padding_block_start`, `padding_block_end`. With `pt-5` and `pb-5` two blocks of a page stand 5rem apart, `pt-6` and `pb-6` (3.75rem) are the spaces of a banner. On phones both are 2rem
 - `padding_inline_start`, `padding_inline_end`
 - `margin_block_start`, `margin_block_end`
 - `margin_inline_start`, `margin_inline_end`

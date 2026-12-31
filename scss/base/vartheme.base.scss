@@ -1106,6 +1106,11 @@ blockquote:not([class]) {
 // the right value, but nothing can bind to `Desktop/Heading/H2`, and reaching
 // for it would ship 14px uppercase headings.
 @include media-breakpoint-down(md) {
+  :root {
+    --vb-spacer-5: #{$spacer * 2};
+    --vb-spacer-6: #{$spacer * 2};
+  }
+
   body {
     font-size: 1rem;
   }
