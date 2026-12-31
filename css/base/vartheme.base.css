@@ -1321,7 +1321,7 @@ blockquote:not([class]) > :last-child {
   }
 }
 
-.flex-row > .block {
+:is(.flex-row, .flex-column) > .block {
   max-width: 100%;
 }
 
