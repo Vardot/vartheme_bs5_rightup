@@ -434,6 +434,11 @@ footer.footer {
         align-items: center;
         min-height: #{$spacer * 5};
       }
+
+      > .footer-logo-image {
+        width: $spacer * 7.675;
+        object-fit: contain;
+      }
     }
   }
 
@@ -584,6 +589,11 @@ footer.footer {
     .nav-link {
       font-family: #{inspect($font-family-sans-serif)};
       font-size: #{$spacer * 1.25};
+
+      &:hover,
+      &:focus {
+        color: $menu-link-hover-color;
+      }
     }
   }
 
@@ -710,6 +720,10 @@ footer.footer {
     ul.nav {
       flex-direction: row;
       gap: #{$spacer * 0.5};
+
+      @include media-breakpoint-down(md) {
+        gap: 0;
+      }
     }
 
     // As a flex box the item is exactly its 40px link. As a block, the
