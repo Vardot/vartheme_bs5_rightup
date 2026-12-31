@@ -30,7 +30,7 @@ Use this component under a headline or teaser title when you need a compact byli
 - `author`: Author name shown after "By"; leave empty to omit. Defaults to `''`
 - `author_url`: If set, the author name renders as a link. Defaults to `''`
 - `date`: ISO 8601 date string (`YYYY-MM-DD`); leave empty to omit. Defaults to `''`
-- `size`: Bootstrap font-size utility — `fs-1` through `fs-6`; defaults to `fs-6`
+- `size`: Bootstrap font-size utility — `fs-1` through `fs-6`; defaults to `fs-5`
 - `text_color`: Bootstrap text color utility — `text-muted`, `text-body`, `text-primary`, `text-secondary`, `text-dark`; defaults to `text-muted`
 - `show_prefix`: Print "By" before the author name. Defaults to `true`
 - `font_weight`: Bootstrap font weight utility (`fw-light` to `fw-bold`); empty for the default weight
@@ -45,7 +45,7 @@ Use this component under a headline or teaser title when you need a compact byli
 {% include 'vartheme_bs5_rightup:byline' with {
   author: 'Tomas Adeyemi',
   date: '2026-01-31',
-  size: 'fs-6',
+  size: 'fs-5',
   text_color: 'text-muted'
 } only %}
 ```

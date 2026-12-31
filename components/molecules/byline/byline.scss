@@ -1,0 +1,12 @@
+@import "../../defaults";
+
+// A small square between the author and the date.
+.byline {
+  column-gap: $spacer * .75;
+}
+
+.byline__divider {
+  width: $spacer * .1875;
+  height: $spacer * .1875;
+  background-color: var(--bs-emphasis-color);
+}

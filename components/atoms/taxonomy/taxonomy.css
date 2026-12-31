@@ -1,5 +1,6 @@
 .taxonomy {
   letter-spacing: 0.08em;
+  line-height: 1.35;
 }
 
 [dir="rtl"] .taxonomy {
@@ -12,4 +13,10 @@
 
 .taxonomy-sm {
   font-size: 0.625rem;
+}
+
+@media (max-width: 767.98px) {
+  .taxonomy-lg {
+    font-size: 0.625rem;
+  }
 }

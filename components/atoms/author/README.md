@@ -28,7 +28,7 @@ Use this component when you need a simple author credit line that can:
 
 - `prefix`: static text shown before the author name (e.g. `By:`); defaults to `By:`
 - `author`: dynamic author name shown after the prefix; leave empty to omit the whole component. Defaults to `''`
-- `size`: Bootstrap font-size utility — `fs-1` through `fs-6`; defaults to `fs-6`
+- `size`: Bootstrap font-size utility — `fs-1` through `fs-6`; defaults to `fs-5`
 - `text_color`: Bootstrap text color utility — `text-muted`, `text-body`, `text-primary`, `text-secondary`, `text-dark`; defaults to `text-muted`
 
 ## Available attributes
@@ -41,7 +41,7 @@ Use this component when you need a simple author credit line that can:
 {% include 'vartheme_bs5_rightup:author' with {
   prefix: 'By:',
   author: 'Jane Doe',
-  size: 'fs-6',
+  size: 'fs-5',
   text_color: 'text-muted'
 } only %}
 ```

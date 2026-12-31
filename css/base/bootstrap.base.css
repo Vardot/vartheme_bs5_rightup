@@ -66,7 +66,7 @@ h1,
 
 h1,
 .h1 {
-  font-size: calc(1.45rem + 2.4vw);
+  font-size: calc(1.9166666667rem + 1.7777777778vw);
 }
 
 @media (min-width: 1200px) {
@@ -78,7 +78,7 @@ h1,
 
 h2,
 .h2 {
-  font-size: calc(1.3875rem + 1.65vw);
+  font-size: calc(1.7083333333rem + 1.2222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -90,7 +90,7 @@ h2,
 
 h3,
 .h3 {
-  font-size: calc(1.275rem + 0.3vw);
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -377,7 +377,7 @@ legend {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0;
-  font-size: calc(1.275rem + 0.3vw);
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
   line-height: inherit;
 }
 
@@ -462,7 +462,7 @@ progress {
 }
 
 .display-1 {
-  font-size: calc(1.4625rem + 2.55vw);
+  font-size: calc(1.9583333333rem + 1.8888888889vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -474,7 +474,7 @@ progress {
 }
 
 .display-2 {
-  font-size: calc(1.425rem + 2.1vw);
+  font-size: calc(1.8333333333rem + 1.5555555556vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -486,7 +486,7 @@ progress {
 }
 
 .display-3 {
-  font-size: calc(1.3625rem + 1.35vw);
+  font-size: calc(1.625rem + 1vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -498,7 +498,7 @@ progress {
 }
 
 .display-4 {
-  font-size: calc(1.3125rem + 0.75vw);
+  font-size: calc(1.4583333333rem + 0.5555555556vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -510,7 +510,7 @@ progress {
 }
 
 .display-5 {
-  font-size: calc(1.275rem + 0.3vw);
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -4504,7 +4504,7 @@ fieldset:disabled .btn {
   --bs-navbar-toggler-padding-y: 0.25rem;
   --bs-navbar-toggler-padding-x: 0.75rem;
   --bs-navbar-toggler-font-size: 1.125rem;
-  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3e%3cpath stroke=%27rgba%2836, 36, 36, 0.75%29%27 stroke-linecap=%27round%27 stroke-miterlimit=%2710%27 stroke-width=%272%27 d=%27M4 7h22M4 15h22M4 23h22%27/%3e%3c/svg%3e");
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3e%3cpath stroke=%27rgba%280, 0, 0, 0.75%29%27 stroke-linecap=%27round%27 stroke-miterlimit=%2710%27 stroke-width=%272%27 d=%27M4 7h22M4 15h22M4 23h22%27/%3e%3c/svg%3e");
   --bs-navbar-toggler-border-color: rgba(var(--bs-emphasis-color-rgb), 0.15);
   --bs-navbar-toggler-border-radius: 0;
   --bs-navbar-toggler-focus-width: 0.25rem;
@@ -9035,15 +9035,15 @@ fieldset:disabled .btn {
 }
 
 .fs-1 {
-  font-size: calc(1.45rem + 2.4vw) !important;
+  font-size: calc(1.9166666667rem + 1.7777777778vw) !important;
 }
 
 .fs-2 {
-  font-size: calc(1.3875rem + 1.65vw) !important;
+  font-size: calc(1.7083333333rem + 1.2222222222vw) !important;
 }
 
 .fs-3 {
-  font-size: calc(1.275rem + 0.3vw) !important;
+  font-size: calc(1.3333333333rem + 0.2222222222vw) !important;
 }
 
 .fs-4 {

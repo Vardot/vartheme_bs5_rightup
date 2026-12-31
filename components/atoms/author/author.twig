@@ -10,7 +10,7 @@
  * - prefix: Static text shown before the author name. Defaults to `By:`.
  * - author: Dynamic author name shown after the prefix. Leave empty to omit
  *           the whole component. Defaults to `''`.
- * - size: Bootstrap font-size utility class. (fs-1..fs-6) Defaults to `fs-6`.
+ * - size: Bootstrap font-size utility class. (fs-1..fs-6) Defaults to `fs-5`.
  * - text_color: Bootstrap text color utility class.
  *               (text-muted | text-body | text-primary | text-secondary | text-dark)
  *               Defaults to `text-muted`.
@@ -35,14 +35,14 @@
 {# Variables: scalar props with schema defaults. #}
 {% set prefix = prefix|default('By:'|t ~ '') %}
 {% set author = author|default('') %}
-{% set size = size|default('fs-6') %}
+{% set size = size|default('fs-5') %}
 {% set text_color = text_color|default('text-muted') %}
 
 {# Logic: presence checks; render nothing when there is no author name. #}
 {% set has_author = author|trim is not empty %}
 {% set has_prefix = prefix|trim is not empty %}
 
-{% set classes = ['vb-author', 'mb-0', size, text_color] %}
+{% set classes = ['vb-author', 'font-serif', 'mb-0', size, text_color] %}
 {% set attributes = attributes.addClass(classes) %}
 
 {# Print the HTML. #}

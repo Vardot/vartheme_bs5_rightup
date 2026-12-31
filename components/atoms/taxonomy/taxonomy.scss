@@ -1,16 +1,13 @@
 // @file
-// Taxonomy badge size variants. Bootstrap's fs-* utility scale doesn't land
-// on the exact sizes needed here, so they're defined directly.
+// Sizes of the Taxonomy label.
 
 @import "../../defaults";
 
-// The design tracks the uppercase eyebrow out by 8% of its own size, at
-// every size, so it is stated once on the block in em rather than per
-// modifier in px.
 .taxonomy {
   letter-spacing: 0.08em;
+  line-height: $headings-line-height;
 
-  // Tracking breaks the letter joins of cursive RTL scripts.
+  // Arabic letters are joined: no space between them.
   [dir="rtl"] & {
     letter-spacing: normal;
   }
@@ -22,4 +19,10 @@
 
 .taxonomy-sm {
   font-size: 0.625rem;
+}
+
+@include media-breakpoint-down(md) {
+  .taxonomy-lg {
+    font-size: 0.625rem;
+  }
 }
