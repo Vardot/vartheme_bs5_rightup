@@ -1931,6 +1931,10 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   font-size: 0.875rem;
 }
 
+.iti__country-list .iti__dial-code {
+  color: var(--bs-secondary-color);
+}
+
 .iti__arrow {
   width: auto;
   height: auto;
