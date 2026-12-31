@@ -1058,7 +1058,8 @@ blockquote:not([class]) {
 
 // Tables: serif text in light lines, a background for the header, and a line
 // around the cell below the pointer.
-.table {
+.table,
+table:not([class]) {
   font-family: $font-family-serif;
   font-size: 1rem;
 
