@@ -1,50 +1,9 @@
-.podcast-card__button {
-  --bs-btn-hover-bg: var(--bs-white) !important;
-  --bs-btn-hover-color: var(--bs-black) !important;
-  --bs-btn-hover-border-color: var(--bs-white) !important;
-  --bs-btn-active-bg: var(--bs-white) !important;
-  --bs-btn-active-color: var(--bs-black) !important;
-  --bs-btn-active-border-color: var(--bs-white) !important;
-
-  margin: 0 !important;
-  font-size: 1.125rem !important;
-}
-
-.podcast-card__button > i {
-  transition: transform 0.15s ease-in-out;
-}
-
-.podcast-card__button {
-  transition: color 0.15s ease-in-out;
-}
-
-.podcast-card:hover .podcast-card__button,
-.podcast-card:focus-within .podcast-card__button,
-.podcast-card__button:hover,
-.podcast-card__button:focus-visible {
-  color: var(--bs-tertiary) !important;
-}
-
-.podcast-card:hover .podcast-card__button > i,
-.podcast-card:focus-within .podcast-card__button > i {
-  transform: translateX(0.125rem);
-}
-
-:where([dir="rtl"]) .podcast-card:hover .podcast-card__button > i,
-:where([dir="rtl"]) .podcast-card:focus-within .podcast-card__button > i {
-  transform: translateX(-0.125rem);
-}
-
-[dir="rtl"] .podcast-card:hover .podcast-card__button > i,
-[dir="rtl"] .podcast-card:focus-within .podcast-card__button > i {
-  transform: translateX(-0.125rem);
+.podcast-card:hover .podcast-card__button {
+  color: var(--bs-btn-hover-color);
+  gap: 0.25rem;
 }
 
 .podcast-card:hover .podcast-card__body :is(h1, h2, h3, h4, h5, h6) a,
 .podcast-card:focus-within .podcast-card__body :is(h1, h2, h3, h4, h5, h6) a {
   text-decoration: underline;
-}
-
-.podcast-card__meta {
-  font-size: 1.125rem;
 }

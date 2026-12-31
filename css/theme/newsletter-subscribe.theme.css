@@ -25,10 +25,10 @@
 .bg-tertiary .webform-submission-newsletter-subscribe-form .webform-button--submit {
   --bs-btn-bg: #00f5d4;
   --bs-btn-border-color: #00f5d4;
-  --bs-btn-hover-bg: rgb(0%, 81.0784313725%, 70.1576630652%);
-  --bs-btn-hover-border-color: rgb(0%, 76.0784313725%, 65.831132453%);
-  --bs-btn-active-bg: rgb(0%, 76.0784313725%, 65.831132453%);
-  --bs-btn-active-border-color: rgb(0%, 71.0784313725%, 61.5046018407%);
+  --bs-btn-hover-bg: #e2fcf5;
+  --bs-btn-hover-border-color: #e2fcf5;
+  --bs-btn-active-bg: #e2fcf5;
+  --bs-btn-active-border-color: #e2fcf5;
   --bs-btn-color: #000;
   --bs-btn-hover-color: #000;
   --bs-btn-active-color: #000;

@@ -24,4 +24,8 @@
   --ck-content-font-family: #{inspect($font-family-serif)};
 
   font-family: $font-family-serif;
+
+  a:not([class]) {
+    color: $tertiary;
+  }
 }

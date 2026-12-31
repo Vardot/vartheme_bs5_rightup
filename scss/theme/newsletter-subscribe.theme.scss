@@ -52,10 +52,10 @@
   .webform-button--submit {
     --bs-btn-bg: #{$accent};
     --bs-btn-border-color: #{$accent};
-    --bs-btn-hover-bg: #{darken($accent, 7.5%)};
-    --bs-btn-hover-border-color: #{darken($accent, 10%)};
-    --bs-btn-active-bg: #{darken($accent, 10%)};
-    --bs-btn-active-border-color: #{darken($accent, 12.5%)};
+    --bs-btn-hover-bg: #{$accent-bg-subtle};
+    --bs-btn-hover-border-color: #{$accent-bg-subtle};
+    --bs-btn-active-bg: #{$accent-bg-subtle};
+    --bs-btn-active-border-color: #{$accent-bg-subtle};
     --bs-btn-color: #{$black};
     --bs-btn-hover-color: #{$black};
     --bs-btn-active-color: #{$black};
