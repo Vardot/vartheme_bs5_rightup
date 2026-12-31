@@ -23,11 +23,11 @@
     .form-submit,
     .webform-button--submit {
       --bs-btn-bg: #{$tertiary};
-      --bs-btn-border-color: #{$tertiary};
+      --bs-btn-border-color: #{$black};
       --bs-btn-hover-bg: #{darken($tertiary, 7.5%)};
-      --bs-btn-hover-border-color: #{darken($tertiary, 10%)};
+      --bs-btn-hover-border-color: #{$black};
       --bs-btn-active-bg: #{darken($tertiary, 10%)};
-      --bs-btn-active-border-color: #{darken($tertiary, 12.5%)};
+      --bs-btn-active-border-color: #{$black};
       --bs-btn-color: #{$white};
       --bs-btn-hover-color: #{$white};
       --bs-btn-active-color: #{$white};
@@ -51,11 +51,11 @@
   .form-submit,
   .webform-button--submit {
     --bs-btn-bg: #{$accent};
-    --bs-btn-border-color: #{$accent};
+    --bs-btn-border-color: #{$black};
     --bs-btn-hover-bg: #{$accent-bg-subtle};
-    --bs-btn-hover-border-color: #{$accent-bg-subtle};
+    --bs-btn-hover-border-color: #{$black};
     --bs-btn-active-bg: #{$accent-bg-subtle};
-    --bs-btn-active-border-color: #{$accent-bg-subtle};
+    --bs-btn-active-border-color: #{$black};
     --bs-btn-color: #{$black};
     --bs-btn-hover-color: #{$black};
     --bs-btn-active-color: #{$black};
