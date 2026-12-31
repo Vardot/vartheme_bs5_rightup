@@ -1201,6 +1201,13 @@ blockquote:not([class]) {
   }
 }
 
+// A half page picture is a square on phones.
+.ratio-1x2 {
+  @include media-breakpoint-down(md) {
+    --bs-aspect-ratio: 100%;
+  }
+}
+
 // Cards: a label, a title, a text and a byline, a small space between them.
 :is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
   --vb-display-letter-spacing: normal;

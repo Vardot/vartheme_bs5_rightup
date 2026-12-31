@@ -30,9 +30,10 @@
  *                       Defaults to `none`.
  * - columns: Grid layout preset for tablet/desktop. Shows ONLY the selected
  *            number of columns.
- *            (100 | 50-50 | 33-33-33 | 75-25 | 25-75 | 67-33 | 33-67
- *             | 80-20 | 20-80 | 50-25-25 | 25-25-50 | 25-25-25-25
- *             | 20-20-20-20-20 | 16-16-16-16-16-16) Defaults to `50-50`.
+ *            (100 | 83 | 50-50 | 33-33-33 | 75-25 | 25-75 | 67-33 | 33-67
+ *             | 42-50 | 58-33 | 67-25 | 80-20 | 20-80 | 50-25-25 | 25-25-50
+ *             | 25-25-25-25 | 20-20-20-20-20 | 16-16-16-16-16-16)
+ *            Defaults to `50-50`.
  * - gutter: Space between columns (Bootstrap gutters).
  *           (gx-0 gy-0 | gx-1 gy-1 | gx-2 gy-2 | gx-3 gy-3 | gx-4 gy-4
  *            | gx-5 gy-5 | gx-6 gy-6) Defaults to `gx-3 gy-3`.
@@ -229,12 +230,16 @@
 {# Logic: layout presets mapped to Bootstrap md column widths. #}
 {% set preset_map = {
   '100': [12],
+  '83': [10],
   '50-50': [6, 6],
   '33-33-33': [4, 4, 4],
   '75-25': [9, 3],
   '25-75': [3, 9],
   '67-33': [8, 4],
   '33-67': [4, 8],
+  '42-50': [5, 6],
+  '58-33': [7, 4],
+  '67-25': [8, 3],
   '80-20': [10, 2],
   '20-80': [2, 10],
   '50-25-25': [6, 3, 3],
@@ -262,8 +267,17 @@
 {% set divider_row_classes = column_divider ? ['sdc-section__row--divided'] : [] %}
 {% set divider_color_classes = column_divider and column_divider_color != 'none' ? [column_divider_color] : [] %}
 
+{# Logic: presets that leave a part of the grid empty. #}
+{% set justify_map = {
+  '83': 'justify-content-center',
+  '42-50': 'justify-content-between',
+  '58-33': 'justify-content-between',
+  '67-25': 'justify-content-between',
+} %}
+{% set justify_classes = justify_map[cols_key] is defined ? [justify_map[cols_key]] : [] %}
+
 {# Logic: row classes, equal-width presets use row-cols utilities. #}
-{% set row_classes = ['row', gutter, vertical_alignment]|merge(divider_row_classes) %}
+{% set row_classes = ['row', gutter, vertical_alignment]|merge(justify_classes)|merge(divider_row_classes) %}
 {% if is_five %}
   {% set row_classes = row_classes|merge(['row-cols-1', 'row-cols-md-5']) %}
 {% elseif is_six %}

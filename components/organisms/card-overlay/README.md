@@ -31,7 +31,7 @@ Use this component when you need a media-backed overlay card that can:
 ### Media
 
 - `media_image`: Canvas image object used as the background (`src`, `alt`, `width`, `height`)
-- `ratio`: image crop ratio — `ratio-auto`, `ratio-16x9`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`; defaults to `ratio-16x9`
+- `ratio`: image crop ratio — `ratio-auto`, `ratio-16x9`, `ratio-4x3`, `ratio-1x1`, `ratio-21x9`, `ratio-4x1`, `ratio-1x2`; defaults to `ratio-16x9`
 - `fit`: image fit — `object-fit-cover` or `object-fit-contain`; defaults to `object-fit-cover`
 
 ### Overlay layer

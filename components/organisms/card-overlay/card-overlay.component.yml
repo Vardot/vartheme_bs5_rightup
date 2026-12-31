@@ -26,6 +26,8 @@ props:
         - ratio-4x3
         - ratio-1x1
         - ratio-21x9
+        - ratio-4x1
+        - ratio-1x2
       default: ratio-16x9
       examples:
         - ratio-16x9
@@ -35,6 +37,8 @@ props:
         ratio-4x3: Standard (4:3)
         ratio-1x1: Square (1:1)
         ratio-21x9: Ultra-wide (21:9)
+        ratio-4x1: Banner (4:1)
+        ratio-1x2: Half page (1:2, a square on phones)
     fit:
       type: string
       title: Image fit

@@ -12,6 +12,7 @@ $prefix: bs-;
 // Override aspect ratios array to add more ratios.
 $aspect-ratios: (
   "1x1": 100%,
+  "1x2": 200%,
   "2x1": calc(1 / 2 * 100%),
   "3x1": calc(1 / 3 * 100%),
   "4x1": calc(1 / 4 * 100%),

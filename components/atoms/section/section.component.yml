@@ -136,12 +136,16 @@ props:
       description: Shows ONLY the selected number of columns.
       enum:
         - '100'
+        - '83'
         - 50-50
         - 33-33-33
         - 75-25
         - 25-75
         - 67-33
         - 33-67
+        - 42-50
+        - 58-33
+        - 67-25
         - 80-20
         - 20-80
         - 50-25-25
@@ -154,12 +158,16 @@ props:
         - 50-50
       meta:enum:
         '100': 1 column (100%)
+        '83': 1 column (83%, centered)
         50-50: 2 columns (50% / 50%)
         33-33-33: 3 columns (33% / 33% / 33%)
         75-25: 2 columns (75% / 25%)
         25-75: 2 columns (25% / 75%)
         67-33: 2 columns (67% / 33%)
         33-67: 2 columns (33% / 67%)
+        42-50: 2 columns (42% / 50%, space between)
+        58-33: 2 columns (58% / 33%, space between)
+        67-25: 2 columns (67% / 25%, space between)
         80-20: 2 columns (80% / 20%)
         20-80: 2 columns (20% / 80%)
         50-25-25: 3 columns (50% / 25% / 25%)
