@@ -1208,6 +1208,20 @@ blockquote:not([class]) {
   }
 }
 
+// Texts in a group: the space is the one of the group, and parts in the middle have centered lines.
+.d-flex > .rich-text > :last-child {
+  margin-bottom: 0;
+}
+
+.flex-column.align-items-center > .rich-text {
+  text-align: center;
+}
+
+// A title beside another part stands in the middle of the row.
+.flex-row.align-items-center > :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+}
+
 // Cards: a label, a title, a text and a byline, a small space between them.
 :is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
   --vb-display-letter-spacing: normal;
@@ -1520,25 +1534,41 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 .view-search {
   // The result count is a quiet line above the first result.
   .view-header {
-    margin-block-end: #{$spacer * .875};
+    margin-block: #{$spacer * .5} #{$spacer * 1.5};
     color: var(--bs-secondary-color);
     font-family: $headings-font-family;
     font-size: $font-size-sm;
     line-height: 1.5;
   }
 
+  .rich-text {
+    color: var(--bs-secondary-color);
+  }
+}
+
+// The filters beside the results start level with the first result.
+@include media-breakpoint-up(lg) {
+  :has(> .block .view-search.view-display-id-results_block) + * {
+    padding-block-start: $spacer * 3.3125;
+  }
+}
+
+// "View All" below the other episodes of a podcast.
+.view-podcast-episodes.view-display-id-more_by_podcast .view-footer {
+  margin-block-start: #{$spacer * 2};
 }
 
 // Rows of stories and of episodes have a line below each of them.
 .view-search,
 .view-rightup-news:is(.view-display-id-latest, .view-display-id-podcast_episodes),
+.view-rightup-author-articles,
 .view-podcast-episodes.view-display-id-by_podcast {
   .views-row {
     padding-block-end: $spacer;
     border-block-end: $border-width solid $black;
 
     .bg-black & {
-      border-block-end-color: var(--bs-border-color);
+      border-block-end-color: color-mix(in srgb, var(--bs-border-color) 50%, transparent);
     }
   }
 
@@ -1547,10 +1577,19 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   }
 }
 
-// In a row of a story the picture keeps its width, the text takes the rest.
+// In a row of a story the picture keeps its width, the text takes the rest,
+// and a description has two lines at most.
 .view-search,
+.view-rightup-author-articles,
 .view-rightup-news.view-display-id-latest {
   @include media-breakpoint-up(md) {
+    .card .rich-text {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
     .card > .row > :first-child:not(:last-child) {
       flex: none;
       width: 17.25rem;
@@ -1583,6 +1622,12 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   --vb-filter-option-font-size: #{$spacer * 0.875}; // 14px
   --vb-filter-option-color: #{$black};
   --vb-filter-option-count-color: #{$tertiary};
+
+  // The line after a group sets the space.
+  ul,
+  .form-composite {
+    margin-block-end: 0 !important;
+  }
 
   .form-check,
   .js-form-type-radio,

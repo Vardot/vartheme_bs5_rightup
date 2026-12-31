@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\vartheme_bs5_rightup\Hook;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Breadcrumb\ChainBreadcrumbBuilderInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Controller\TitleResolverInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
@@ -44,6 +45,7 @@ class ThemeHooks {
     protected readonly ModuleHandlerInterface $moduleHandler,
     protected readonly LanguageManagerInterface $languageManager,
     protected readonly TitleResolverInterface $titleResolver,
+    protected readonly ChainBreadcrumbBuilderInterface $breadcrumb,
   ) {}
 
   /**
@@ -477,6 +479,10 @@ class ThemeHooks {
     $user = $variables['user'] ?? NULL;
     if (!$user || !$user->id()) {
       return;
+    }
+    // The banner of an author starts with the breadcrumb.
+    if (($variables['elements']['#view_mode'] ?? '') === 'author_banner') {
+      $variables['breadcrumb'] = $this->breadcrumb->build($this->routeMatch)->toRenderable();
     }
     if (!$user->access('update')) {
       return;

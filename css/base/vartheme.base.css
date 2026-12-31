@@ -1303,6 +1303,18 @@ blockquote:not([class]) > :last-child {
   }
 }
 
+.d-flex > .rich-text > :last-child {
+  margin-bottom: 0;
+}
+
+.flex-column.align-items-center > .rich-text {
+  text-align: center;
+}
+
+.flex-row.align-items-center > :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+}
+
 :is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
   --vb-display-letter-spacing: normal;
 }
@@ -1580,7 +1592,6 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 }
 
 .view-search .view-header {
-  margin-block-end: 0.875rem;
   color: var(--bs-secondary-color);
   font-family:
     Rubik,
@@ -1596,10 +1607,26 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
     sans-serif;
   font-size: 0.875rem;
   line-height: 1.5;
+  margin-block: 0.5rem 1.5rem;
+}
+
+.view-search .rich-text {
+  color: var(--bs-secondary-color);
+}
+
+@media (min-width: 992px) {
+  :has(> .block .view-search.view-display-id-results_block) + * {
+    padding-block-start: 3.3125rem;
+  }
+}
+
+.view-podcast-episodes.view-display-id-more_by_podcast .view-footer {
+  margin-block-start: 2rem;
 }
 
 .view-search .views-row,
 .view-rightup-news:is(.view-display-id-latest, .view-display-id-podcast_episodes) .views-row,
+.view-rightup-author-articles .views-row,
 .view-podcast-episodes.view-display-id-by_podcast .views-row {
   padding-block-end: 1rem;
   border-block-end: 1px solid #000;
@@ -1607,24 +1634,37 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
 
 .bg-black .view-search .views-row,
 .bg-black .view-rightup-news:is(.view-display-id-latest, .view-display-id-podcast_episodes) .views-row,
+.bg-black .view-rightup-author-articles .views-row,
 .bg-black .view-podcast-episodes.view-display-id-by_podcast .views-row {
-  border-block-end-color: var(--bs-border-color);
+  border-block-end-color: color-mix(in sRGB, var(--bs-border-color) 50%, transparent);
 }
 
 .view-search .views-row + .views-row,
 .view-rightup-news:is(.view-display-id-latest, .view-display-id-podcast_episodes) .views-row + .views-row,
+.view-rightup-author-articles .views-row + .views-row,
 .view-podcast-episodes.view-display-id-by_podcast .views-row + .views-row {
   margin-block-start: 2rem;
 }
 
 @media (min-width: 768px) {
+  .view-search .card .rich-text,
+  .view-rightup-author-articles .card .rich-text,
+  .view-rightup-news.view-display-id-latest .card .rich-text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
   .view-search .card > .row > :first-child:not(:last-child),
+  .view-rightup-author-articles .card > .row > :first-child:not(:last-child),
   .view-rightup-news.view-display-id-latest .card > .row > :first-child:not(:last-child) {
     flex: none;
     width: 17.25rem;
   }
 
   .view-search .card > .row > :last-child:not(:first-child),
+  .view-rightup-author-articles .card > .row > :last-child:not(:first-child),
   .view-rightup-news.view-display-id-latest .card > .row > :last-child:not(:first-child) {
     flex: 1 1 0;
     width: auto;
@@ -1643,6 +1683,15 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   --vb-filter-option-font-size: 0.875rem;
   --vb-filter-option-color: #000;
   --vb-filter-option-count-color: #4f46e1;
+}
+
+.facets-widget-checkbox ul,
+.facets-widget-checkbox .form-composite,
+.vb-filter-options ul,
+.views-exposed-form--search--date-block ul,
+.vb-filter-options .form-composite,
+.views-exposed-form--search--date-block .form-composite {
+  margin-block-end: 0 !important;
 }
 
 .facets-widget-checkbox .form-check,
