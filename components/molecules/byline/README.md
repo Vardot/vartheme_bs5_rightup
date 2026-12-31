@@ -32,7 +32,9 @@ Use this component under a headline or teaser title when you need a compact byli
 - `date`: ISO 8601 date string (`YYYY-MM-DD`); leave empty to omit. Defaults to `''`
 - `size`: Bootstrap font-size utility — `fs-1` through `fs-6`; defaults to `fs-5`
 - `text_color`: Bootstrap text color utility — `text-muted`, `text-body`, `text-primary`, `text-secondary`, `text-dark`; defaults to `text-muted`
-- `show_prefix`: Print "By" before the author name. Defaults to `true`
+- `show_prefix`: Print the words before the name. Defaults to `true`
+- `prefix`: Words before the name, `by` or `hosted-by`; defaults to `by`. The name has no link with `hosted-by`
+- `duration`: Length of an episode, for example `56 Mins`; leave empty to omit. Defaults to `''`
 - `font_weight`: Bootstrap font weight utility (`fw-light` to `fw-bold`); empty for the default weight
 
 ## Available attributes
@@ -59,8 +61,18 @@ Author only, no date:
 } only %}
 ```
 
+Host and duration of an episode:
+
+```twig
+{% include 'vartheme_bs5_rightup:byline' with {
+  author: 'Idris Calloway',
+  prefix: 'hosted-by',
+  duration: '56 Mins'
+} only %}
+```
+
 ## Notes
 
-- Renders nothing (no empty `<p>`) when both `author` and `date` are empty.
+- Renders nothing (no empty `<p>`) when `author`, `date` and `duration` are empty.
 - The author link uses `text-reset` so it inherits the byline's own color instead of Bootstrap's default link blue, matching a subtle editorial byline look.
 - No inline styles or custom SCSS are used; styling is driven entirely by Bootstrap utility classes.

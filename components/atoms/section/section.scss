@@ -10,6 +10,11 @@
   padding-inline: 0;
 }
 
+// A colored band at the end of a page stands directly on the footer.
+main:has(.sdc-section--band:last-child) {
+  margin-bottom: 0 !important;
+}
+
 .sdc-section__header > h1 {
   margin-block-end: $spacer * 1.5;
 

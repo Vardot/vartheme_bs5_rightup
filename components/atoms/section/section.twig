@@ -196,6 +196,7 @@
 {% set border_color_classes = border_classes is not empty and border_color != 'none' ? [border_color] : [] %}
 {% set border_width_classes = border_classes is not empty and border_width != 'none' ? [border_width] : [] %}
 {% set edge2edge_classes = bg_edge2edge ? ['bg-edge2edge'] : [] %}
+{% set band_classes = bg_edge2edge and background_color != 'none' ? ['sdc-section--band'] : [] %}
 {% set media_position_classes = (has_background_image or has_overlay) ? ['position-relative', 'overflow-hidden'] : [] %}
 
 {# Logic: merge all section-level classes as arrays. #}
@@ -209,7 +210,7 @@
     padding_block_end,
     padding_inline_start,
     padding_inline_end,
-  ]|merge(background_classes)|merge(text_classes)|merge(shadow_classes)|merge(radius_classes)|merge(border_classes)|merge(border_color_classes)|merge(border_width_classes)|merge(edge2edge_classes)|merge(media_position_classes)
+  ]|merge(background_classes)|merge(text_classes)|merge(shadow_classes)|merge(radius_classes)|merge(border_classes)|merge(border_color_classes)|merge(border_width_classes)|merge(edge2edge_classes)|merge(band_classes)|merge(media_position_classes)
 %}
 
 {# Logic: structural wrappers. A section with no background and no border keeps

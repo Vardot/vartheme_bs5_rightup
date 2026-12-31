@@ -57,6 +57,22 @@
         Dark: 'text-dark',
       },
     },
+    prefix: {
+      name: 'Words before the name',
+      description: '"By" for an author, "Hosted by" for the host of an episode.',
+      defaultValue: 'by',
+      control: 'select',
+      options: {
+        By: 'by',
+        "'Hosted by'": 'hosted-by',
+      },
+    },
+    duration: {
+      name: 'Duration',
+      description: 'Length of an episode, for example "56 Mins". Leave empty to omit it.',
+      defaultValue: '',
+      control: 'text',
+    },
   },
 } %}
 
@@ -112,6 +128,25 @@
   author: author,
   author_url: author_url,
   date: date,
+  size: size,
+  text_color: text_color
+} %}
+{% endstory %}
+
+{% story HostAndDuration with {
+  name: 'Host and Duration',
+  args: {
+    author: 'Idris Calloway',
+    prefix: 'hosted-by',
+    duration: '56 Mins',
+    size: 'fs-5',
+    text_color: 'text-muted',
+  },
+} %}
+{% include 'vartheme_bs5_rightup:byline' with {
+  author: author,
+  prefix: prefix,
+  duration: duration,
   size: size,
   text_color: text_color
 } %}

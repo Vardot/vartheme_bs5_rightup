@@ -3,9 +3,8 @@
  * @file
  * Vartheme BS5 Rightup Starter Kit implementation for the Byline component.
  *
- * Author and/or date byline (e.g. "By Jane Doe · Jan 1, 2026"), rendered as a
- * single muted text line. Renders nothing when both author and date are
- * empty.
+ * Author, date or duration byline (e.g. "By Jane Doe · Jan 1, 2026"), rendered
+ * as a single muted text line. Renders nothing when all of them are empty.
  *
  * Available properties:
  * - author: Author name shown after "By". Leave empty to omit the author.
@@ -14,7 +13,10 @@
  * - date: ISO 8601 date string (YYYY-MM-DD). Leave empty to omit the date.
  *         Defaults to `''`.
  * - size: Bootstrap font-size utility class. (fs-1..fs-6) Defaults to `fs-5`.
- * - show_prefix: Print "By" before the author name. Defaults to `true`.
+ * - show_prefix: Print the words before the name. Defaults to `true`.
+ * - prefix: Words before the name. (by | hosted-by) Defaults to `by`.
+ * - duration: Length of an episode, for example "56 Mins". Leave empty to
+ *             omit it. Defaults to `''`.
  * - font_weight: Bootstrap font weight utility. (fw-light | fw-normal | fw-medium |
  *                fw-semibold | fw-bold) Leave empty for the default weight.
  * - text_color: Bootstrap text color utility class.
@@ -45,12 +47,14 @@
 {% set size = size|default('fs-5') %}
 {% set text_color = text_color|default('text-muted') %}
 {% set show_prefix = show_prefix is defined ? show_prefix : true %}
+{% set prefix = prefix|default('by') %}
+{% set duration = duration|default('')|trim %}
 {% set font_weight = font_weight|default('') %}
 
-{# Logic: presence checks; render nothing when there is neither an author
- # nor a date. #}
+{# Logic: presence checks; render nothing when there is nothing to show. #}
 {% set has_author = author|trim is not empty %}
 {% set has_date = date|trim is not empty %}
+{% set has_duration = duration is not empty %}
 
 {% set classes = [
   'byline',
@@ -70,9 +74,11 @@
 %}
 
 {# Print the HTML. #}
-{% if has_author or has_date %}
+{% if has_author or has_date or has_duration %}
   <p{{ attributes }}>
-    {% if has_author %}
+    {% if has_author and show_prefix and prefix == 'hosted-by' %}
+      <span>{{ 'Hosted by @host'|t({'@host': author}) }}</span>
+    {% elseif has_author %}
       <span>
         {% if show_prefix %}{{ 'By'|t }}{% endif %}
         {% if author_url is not empty %}
@@ -87,6 +93,12 @@
     {% endif %}
     {% if has_date %}
       {{ include('vartheme_bs5_rightup:date', {date: date, text_color: text_color}, with_context: false) }}
+    {% endif %}
+    {% if has_duration and (has_author or has_date) %}
+      <span class="byline__divider" aria-hidden="true"></span>
+    {% endif %}
+    {% if has_duration %}
+      <span>{{ duration }}</span>
     {% endif %}
   </p>
 {% endif %}

@@ -41,12 +41,7 @@
   {% set attributes = attributes.setAttribute('style', "--bs-breadcrumb-divider: '" ~ divider ~ "';") %}
 {% endif %}
 
-{%
-  set items_classes = [
-    'breadcrumb',
-    'mb-5',
-  ]
-%}
+{% set items_classes = ['breadcrumb'] %}
 {% if not items_attributes %}
   {% set items_attributes = create_attribute() %}
 {% endif %}
