@@ -43,9 +43,9 @@ props:
         fs-4: Medium
         fs-5: Small
         fs-6: Extra small
-      default: fs-6
+      default: fs-5
       examples:
-        - fs-6
+        - fs-5
 
     text_color:
       type: string

@@ -59,6 +59,9 @@ $font-size-lg: 1.125rem;
 // Override the default quote font size.
 $blockquote-font-size: 1rem;
 
+// On phones a heading keeps three quarters of its size.
+$rfs-factor: 3;
+
 // Override the default headings font sizes.
 $h1-font-size: 3.25rem;
 $h2-font-size: 2.625rem;
@@ -172,8 +175,9 @@ $border-color: $primary-bg-subtle;
 // Custom color variables with no Bootstrap equivalents.
 $subtle-text: rgba($navy, .7); // subtle-text at 70% opacity
 
-// Body copy colour.
-$body-color: #242424;
+// Texts are black, secondary texts are black at 60%.
+$body-color: #000000;
+$body-secondary-color: rgba(#000000, .6);
 
 // Override body-tertiary to use gray-900 (#212529) for both background and text.
 $gray: #212529;
@@ -201,7 +205,7 @@ $btn-border-radius-sm: 0;
 $btn-border-radius-lg: 0;
 
 // Override the color and decoration of links.
-$link-hover-color: #084298;
+$link-hover-color: $primary;
 $link-hover-decoration: none;
 
 // Override the default card variables.

@@ -31,6 +31,7 @@ module.exports = {
     'molecules/audio-player-remote/audio-player-remote': ['./components/molecules/audio-player-remote/audio-player-remote.scss'],
     'molecules/accordion-block/accordion-block': ['./components/molecules/accordion-block/accordion-block.scss'],
     'organisms/hero-slider-container/hero-slider-container': ['./components/organisms/hero-slider-container/hero-slider-container.scss'],
+    'molecules/byline/byline': ['./components/molecules/byline/byline.scss'],
     'molecules/alert/alert': ['./components/molecules/alert/alert.scss'],
     'molecules/callout/callout': ['./components/molecules/callout/callout.scss'],
     'molecules/pagination/pagination': ['./components/molecules/pagination/pagination.scss'],

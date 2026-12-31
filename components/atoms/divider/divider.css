@@ -1,3 +1,7 @@
 .divider--theme-border {
   border-top-color: var(--bs-border-color);
 }
+
+.divider__text {
+  line-height: 1.35;
+}

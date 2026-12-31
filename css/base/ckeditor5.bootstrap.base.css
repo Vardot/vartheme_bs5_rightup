@@ -66,7 +66,7 @@
 
 .ck-content h1,
 .ck-content .h1 {
-  font-size: calc(1.45rem + 2.4vw);
+  font-size: calc(1.9166666667rem + 1.7777777778vw);
 }
 
 @media (min-width: 1200px) {
@@ -78,7 +78,7 @@
 
 .ck-content h2,
 .ck-content .h2 {
-  font-size: calc(1.3875rem + 1.65vw);
+  font-size: calc(1.7083333333rem + 1.2222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -90,7 +90,7 @@
 
 .ck-content h3,
 .ck-content .h3 {
-  font-size: calc(1.275rem + 0.3vw);
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
 }
 
 @media (min-width: 1200px) {
@@ -377,7 +377,7 @@ a > .ck-content code {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0;
-  font-size: calc(1.275rem + 0.3vw);
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
   line-height: inherit;
 }
 
@@ -464,7 +464,7 @@ a > .ck-content code {
 }
 
 .ck-content .display-1 {
-  font-size: calc(1.4625rem + 2.55vw);
+  font-size: calc(1.9583333333rem + 1.8888888889vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -476,7 +476,7 @@ a > .ck-content code {
 }
 
 .ck-content .display-2 {
-  font-size: calc(1.425rem + 2.1vw);
+  font-size: calc(1.8333333333rem + 1.5555555556vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -488,7 +488,7 @@ a > .ck-content code {
 }
 
 .ck-content .display-3 {
-  font-size: calc(1.3625rem + 1.35vw);
+  font-size: calc(1.625rem + 1vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -500,7 +500,7 @@ a > .ck-content code {
 }
 
 .ck-content .display-4 {
-  font-size: calc(1.3125rem + 0.75vw);
+  font-size: calc(1.4583333333rem + 0.5555555556vw);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -512,7 +512,7 @@ a > .ck-content code {
 }
 
 .ck-content .display-5 {
-  font-size: calc(1.275rem + 0.3vw);
+  font-size: calc(1.3333333333rem + 0.2222222222vw);
   font-weight: 500;
   line-height: 1.35;
 }

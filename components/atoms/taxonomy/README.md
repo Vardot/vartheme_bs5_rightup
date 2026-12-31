@@ -24,7 +24,7 @@ Use this component when you need to:
 
 ### Content
 
-- `label`: text shown inside the taxonomy badge (required). An integer is accepted too, so a numeric field — an episode number, a year — can be bound straight to it
+- `label`: text shown inside the taxonomy badge; nothing is printed without one. An integer is accepted too, so a numeric field — an episode number, a year — can be bound straight to it
 - `prefix`: fixed word printed before the label, for an eyebrow whose label comes from a number or a term (a prefix of `Episode` with a label of `17` reads `EPISODE 17`); defaults to `''`
 
 ### Link

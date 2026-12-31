@@ -1052,6 +1052,14 @@ blockquote:not([class]) > :last-child {
     font-size: 0.875rem;
   }
 
+  .fs-4 {
+    font-size: 1.125rem !important;
+  }
+
+  .fs-5 {
+    font-size: 0.875rem !important;
+  }
+
   .display-1 {
     font-size: var(--vb-display-1-font-size-mobile);
   }
