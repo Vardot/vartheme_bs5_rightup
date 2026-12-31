@@ -1121,12 +1121,14 @@ blockquote:not([class]) > :last-child {
   margin-bottom: 0;
 }
 
-.table {
+.table,
+table:not([class]) {
   font-family: "EB Garamond", "Droid Arabic Kufi", Garamond, "Times New Roman", "Liberation Serif", Georgia, serif;
   font-size: 1rem;
 }
 
-.table > thead {
+.table > thead,
+table:not([class]) > thead {
   --bs-table-bg: var(--bs-secondary-bg-subtle);
 
   font-family:
