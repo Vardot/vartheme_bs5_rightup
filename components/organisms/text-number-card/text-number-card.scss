@@ -1,0 +1,10 @@
+@import "../../defaults";
+
+.text-number-card__number {
+  width: $spacer * 2.5;
+  height: $spacer * 2.5;
+  margin-bottom: $spacer * 2;
+  font-family: $font-family-sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}

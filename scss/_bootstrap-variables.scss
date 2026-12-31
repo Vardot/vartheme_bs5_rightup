@@ -82,6 +82,13 @@ $modal-header-padding: 2rem 2rem 0;
 $modal-footer-border-width: 0;
 $modal-md: 28.625rem;
 
+// Override the default badge variables.
+$badge-font-size: 0.75rem;
+$badge-font-weight: 500;
+$badge-padding-y: 0.25rem;
+$badge-padding-x: 0.5rem;
+$badge-border-radius: 0;
+
 // Override the default headings font sizes.
 $h1-font-size: 3.25rem;
 $h2-font-size: 2.625rem;

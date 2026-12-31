@@ -5188,12 +5188,12 @@ fieldset:disabled .btn {
 }
 
 .badge {
-  --bs-badge-padding-x: 0.65em;
-  --bs-badge-padding-y: 0.35em;
-  --bs-badge-font-size: 0.75em;
-  --bs-badge-font-weight: 700;
+  --bs-badge-padding-x: 0.5rem;
+  --bs-badge-padding-y: 0.25rem;
+  --bs-badge-font-size: 0.75rem;
+  --bs-badge-font-weight: 500;
   --bs-badge-color: #fff;
-  --bs-badge-border-radius: var(--bs-border-radius);
+  --bs-badge-border-radius: 0;
 
   display: inline-block;
   padding: var(--bs-badge-padding-y) var(--bs-badge-padding-x);

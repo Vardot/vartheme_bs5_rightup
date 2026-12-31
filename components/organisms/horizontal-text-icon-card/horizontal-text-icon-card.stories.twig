@@ -100,9 +100,9 @@
   name: 'Blue icon',
   args: {
     icon_color: 'bg-tertiary',
-    background_color: 'bg-primary',
+    background_color: 'none',
     corner_style: 'rounded-0',
-    padded: true,
+    padded: false,
     content_vertical_alignment: 'align-items-center',
     stretched_link: false,
     link_url: '',
@@ -120,10 +120,10 @@
   link_target: link_target,
 } only %}
   {% block content %}
-    <span class="text-uppercase fw-bold text-accent small">Episode 13</span>
-    <h3>No Straight Walls</h3>
-    <p>An architect on designing a museum wing with no straight walls, and why the client said yes.</p>
-    <p class="mb-0">Hosted by Noor Fasi &middot; 37 Mins</p>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Episode 13', color: 'text-tertiary', no_padding: true, justify_content: 'justify-content-start' }, false) }}
+    {{ include('vartheme_bs5_rightup:heading', { heading_text: 'No Straight Walls', level: 3, url: '#' }, false) }}
+    <p class="font-serif mb-0 text-body-secondary">An architect on designing a museum wing with no straight walls, and why the client said yes.</p>
+    <p class="horizontal-text-icon-card__details font-serif fs-5 text-body-secondary">Hosted by Noor Fasi<span class="horizontal-text-icon-card__separator" aria-hidden="true"></span>37 Mins</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -152,10 +152,10 @@
   link_target: link_target,
 } only %}
   {% block content %}
-    <span class="text-uppercase fw-bold text-accent small">Episode 14</span>
-    <h3>The Client Said Yes</h3>
-    <p>A follow-up conversation on the same project, six months after handover.</p>
-    <p class="mb-0">Hosted by Noor Fasi &middot; 29 Mins</p>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Episode 14', color: 'text-accent', no_padding: true, justify_content: 'justify-content-start' }, false) }}
+    {{ include('vartheme_bs5_rightup:heading', { heading_text: 'The Client Said Yes', level: 3, text_color: 'text-white' }, false) }}
+    <p class="font-serif mb-0">A follow-up conversation on the same project, six months after handover.</p>
+    <p class="horizontal-text-icon-card__details font-serif fs-5">Hosted by Noor Fasi<span class="horizontal-text-icon-card__separator" aria-hidden="true"></span>29 Mins</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}
@@ -165,7 +165,7 @@
   args: {
     icon_color: 'bg-tertiary',
     background_color: 'bg-primary',
-    corner_style: 'rounded-3',
+    corner_style: 'rounded-0',
     padded: true,
     content_vertical_alignment: 'align-items-center',
     stretched_link: true,
@@ -184,9 +184,10 @@
   link_target: link_target,
 } only %}
   {% block content %}
-    <span class="text-uppercase fw-bold text-accent small">Episode 13</span>
-    <h3>No Straight Walls</h3>
-    <p>An architect on designing a museum wing with no straight walls, and why the client said yes.</p>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Episode 13', color: 'text-accent', no_padding: true, justify_content: 'justify-content-start' }, false) }}
+    {{ include('vartheme_bs5_rightup:heading', { heading_text: 'No Straight Walls', level: 3, text_color: 'text-white' }, false) }}
+    <p class="font-serif mb-0">An architect on designing a museum wing with no straight walls, and why the client said yes.</p>
+    <p class="horizontal-text-icon-card__details font-serif fs-5">Hosted by Noor Fasi<span class="horizontal-text-icon-card__separator" aria-hidden="true"></span>37 Mins</p>
   {% endblock %}
 {% endembed %}
 {% endstory %}

@@ -170,6 +170,7 @@ h6,
 // Auto-adapt foreground colors based on parent background context.
 .bg-dark,
 .bg-black,
+.bg-primary,
 [data-bs-theme="dark"] {
   --bs-emphasis-color: var(--bs-white);
   --bs-emphasis-color-rgb: #{to-rgb($white)};
@@ -1153,6 +1154,54 @@ blockquote:not([class]) {
       font-size: var(--vb-display-#{$display}-font-size-mobile);
     }
   }
+}
+
+// Cards: a label, a title, a text and a byline, a small space between them.
+:is(.card, .article-teaser, .horizontal-text-icon-card, .text-number-card) {
+  --vb-display-letter-spacing: normal;
+
+  .gap-2 {
+    > :is(h1, h2, h3, h4, h5, h6),
+    > .rich-text > :last-child {
+      margin-bottom: 0;
+    }
+
+    > .byline:not(:first-child) {
+      margin-top: $spacer * .5;
+    }
+  }
+
+  .card-body > .taxonomy {
+    display: flex !important;
+    width: fit-content;
+    margin-bottom: $spacer * .5;
+  }
+
+  .card-body > .byline:not(:first-child) {
+    margin-top: $spacer;
+  }
+
+  .card-body.gap-2 > .taxonomy {
+    margin-bottom: 0;
+  }
+
+  .card-body.gap-2 > .byline:not(:first-child) {
+    margin-top: $spacer * .5;
+  }
+
+  &:hover .byline__divider {
+    background-color: var(--bs-tertiary);
+
+    :is(.bg-primary, .bg-black, .bg-dark, [data-bs-theme="dark"]) & {
+      background-color: var(--bs-accent);
+    }
+  }
+}
+
+// Hover on a card underlines its title: the link in it, or the title of a card that is one link.
+:is(.card, .article-teaser, .horizontal-text-icon-card):hover :is(h1, h2, h3, h4, h5, h6) a,
+:is(.card, .horizontal-text-icon-card):has(> .stretched-link):hover :is(h1, h2, h3, h4, h5, h6):not(:has(a)) {
+  text-decoration: underline;
 }
 
 // Display tracking.

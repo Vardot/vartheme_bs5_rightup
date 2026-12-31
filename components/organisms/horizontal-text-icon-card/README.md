@@ -65,7 +65,7 @@ Use this component for a full-width, editorial-style row (e.g. a podcast episode
 } only %}
   {% block content %}
     {% include 'vartheme_bs5_rightup:text' with {
-      text: '<span class="text-uppercase fw-bold text-accent small">Episode 13</span>'
+      text: '<span class="taxonomy taxonomy-lg text-uppercase fw-medium text-accent">Episode 13</span>'
     } only %}
     {% include 'vartheme_bs5_rightup:heading' with {
       heading_text: 'No Straight Walls',

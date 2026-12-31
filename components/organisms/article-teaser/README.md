@@ -40,7 +40,7 @@ It composes `atoms/image`, `atoms/heading`, `molecules/byline`, and `atoms/divid
 
 - `category_label`: Small uppercase label above the headline; leave empty to omit. Defaults to `''`
 - `category_url`: If set, the category label renders as a link. Defaults to `''`
-- `category_color`: Bootstrap text color utility — `text-primary`, `text-secondary`, `text-success`, `text-danger`, `text-warning`, `text-info`, `text-dark`; defaults to `text-primary`
+- `category_color`: Bootstrap text color utility — `text-primary`, `text-secondary`, `text-success`, `text-danger`, `text-warning`, `text-info`, `text-dark`, `text-tertiary`, `text-accent`; defaults to `text-tertiary`
 
 ### Headline
 
@@ -72,7 +72,7 @@ Featured teaser with an image:
   media_image: { src: '/path/to/image.jpg', alt: 'Rotterdam flagship', width: 1200, height: 900 },
   image_ratio: 'ratio-4x3',
   category_label: 'Architecture',
-  category_color: 'text-primary',
+  category_color: 'text-tertiary',
   heading_text: 'Fen & Marble Reveal First Look at Rotterdam Flagship',
   heading_level: 2,
   author: 'Tomas Adeyemi'

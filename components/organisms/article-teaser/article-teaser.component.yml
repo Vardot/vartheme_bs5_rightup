@@ -61,9 +61,11 @@ props:
         - text-warning
         - text-info
         - text-dark
-      default: text-primary
+        - text-tertiary
+        - text-accent
+      default: text-tertiary
       examples:
-        - text-primary
+        - text-tertiary
       meta:enum:
         text-primary: Primary
         text-secondary: Secondary
@@ -72,6 +74,8 @@ props:
         text-warning: Warning
         text-info: Info
         text-dark: Dark
+        text-tertiary: Tertiary
+        text-accent: Accent
 
     heading_text:
       type: string

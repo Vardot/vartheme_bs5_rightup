@@ -150,11 +150,11 @@
     },
     ratio: 'ratio-16x9',
     fit: 'object-fit-cover',
-    card_border: true,
-    background_color: 'bg-white',
-    padded: true,
-    box_shadow: 'shadow-sm',
-    corner_style: 'rounded-3',
+    card_border: false,
+    background_color: 'bg-transparent',
+    padded: false,
+    box_shadow: 'shadow-none',
+    corner_style: 'rounded-0',
     equal_height: false,
     stretched_link: false,
     link_url: '',
@@ -163,14 +163,10 @@
 } %}
 {% embed 'vartheme_bs5_rightup:card-impressed' with _context %}
   {% block content %}
-    <div class="d-flex flex-column gap-2">
-      <h3 class="h5 m-0">Impressed Card</h3>
-      <p class="m-0 text-muted">A stacked card with an optional media area, media overlay slot, and content slot.</p>
-      <div class="d-flex gap-2">
-        <span class="badge text-bg-primary">Badge</span>
-        <span class="badge text-bg-secondary">Tag</span>
-      </div>
-    </div>
+    {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Architecture', no_padding: true, justify_content: 'justify-content-start' }, false) }}
+    {{ include('vartheme_bs5_rightup:heading', { heading_text: 'The Architecture of Unease', level: 2, text_size: 'display-3', url: '#' }, false) }}
+    {{ include('vartheme_bs5_rightup:text', { text: 'Once derided as concrete monstrosities, a generation of designers now sees them as honest and full of care.', text_color: 'text-muted' }, false) }}
+    {{ include('vartheme_bs5_rightup:byline', { author: 'Chiara Romano', date: '2026-07-07' }, false) }}
   {% endblock %}
 {% endembed %}
 {% endstory %}

@@ -98,7 +98,8 @@
         "'None (g-0)'": 'g-0',
         "'Small (g-2 g-lg-3)'": 'g-2 g-lg-3',
         "'Medium (g-4)'": 'g-4',
-        "'Large (g-4 g-lg-5)'": 'g-4 g-lg-5',
+        "'Large (g-4 g-lg-6)'": 'g-4 g-lg-6',
+        "'Extra large (g-4 g-lg-5)'": 'g-4 g-lg-5',
       },
     },
     columns_xs_size: {
@@ -171,8 +172,8 @@
 {% story Default with {
   name: 'Default',
   args: {
-    card_border: true,
-    corner_style: 'rounded-3',
+    card_border: false,
+    corner_style: 'rounded-0',
     padded: true,
     equal_height: false,
     stretched_link: false,
@@ -180,9 +181,11 @@
     link_target: 'default',
     media_position: 'start',
     content_vertical_alignment: 'align-items-center',
-    gutters_between: 'g-2 g-lg-3',
-    columns_xs_size: '06_06',
-    columns_md_size: '08_04',
+    gutters_between: 'g-4 g-lg-6',
+    columns_xs_size: '12_12',
+    columns_lg_size: '07_05',
+    columns_xl_size: '07_05',
+    columns_xxl_size: '07_05',
     media_image: {
       src: '/components/foundation/images/assets/teaser-3.jpg',
       alt: 'Featured image',
@@ -195,9 +198,12 @@
 } %}
 {% embed 'vartheme_bs5_rightup:card-featured' with _context %}
   {% block content %}
-    <h3 class="h5 mb-2">Featured card title</h3>
-    <p class="mb-3">A short description that demonstrates the content slot area.</p>
-    <a class="btn btn-primary" href="#">Call to action</a>
+    <div class="d-flex flex-column align-items-center gap-2 text-center">
+      {{ include('vartheme_bs5_rightup:taxonomy', { label: 'Culture', no_padding: true }, false) }}
+      {{ include('vartheme_bs5_rightup:heading', { heading_text: 'Inside the Gallery Show Built Entirely From Borrowed Light', level: 2, text_size: 'display-3', url: '#' }, false) }}
+      {{ include('vartheme_bs5_rightup:text', { text: 'A new exhibition strips away every wall label and lets the light of the street do the work.' }, false) }}
+      {{ include('vartheme_bs5_rightup:byline', { author: 'Priya Nakamura', size: 'fs-6', text_color: 'text-body' }, false) }}
+    </div>
   {% endblock %}
 {% endembed %}
 {% endstory %}
