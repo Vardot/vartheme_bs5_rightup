@@ -21,6 +21,7 @@
   display: inline-block;
   margin-inline-end: 0.5rem;
   content: "…";
+  content: "…"/"";
   color: var(--bs-body-color);
 }
 

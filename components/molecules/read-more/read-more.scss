@@ -18,9 +18,11 @@
     inset-inline-end: var(--read-more-end, 0);
     background: var(--read-more-bg);
 
+    // The dots are not a part of the name of the button.
     &::before {
       display: inline-block;
       content: "\2026";
+      content: "\2026" / "";
       margin-inline-end: $spacer * 0.5;
       color: var(--bs-body-color);
     }
