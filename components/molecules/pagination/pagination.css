@@ -79,7 +79,7 @@
 }
 
 .page-item:not(:first-child) .page-link {
-  margin-inline-start: 0.25rem;
+  margin-inline-start: 0;
 }
 
 .page-item .page-link {
