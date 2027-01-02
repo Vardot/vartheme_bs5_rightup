@@ -4,8 +4,9 @@
  * Vartheme BS5 Rightup Starter Kit implementation for the Remote Audio Player component.
  *
  * Available properties:
- * - url: URL of the remote audio file to play. Leave empty to render
- *        nothing. Defaults to `''`.
+ * - url: URL of the remote audio file to play, or the page of an episode
+ *        on SoundCloud, Spotify or Apple Podcasts, which shows the player
+ *        of that service. Leave empty to render nothing. Defaults to `''`.
  * - title: Optional label shown above the controls. Leave empty to omit.
  *          Defaults to `''`.
  * - autoplay: (true|false) Start playing automatically once loaded.
@@ -52,6 +53,17 @@
 {# Logic: resolve state flags. #}
 {% set has_src = url|trim is not empty %}
 
+{# Logic: these services have pages, not audio files: show their own player. #}
+{% set player_url = '' %}
+{% if url matches '{^https?://([a-z]+[.])?soundcloud[.]com/}' %}
+  {% set player_url = 'https://w.soundcloud.com/player/?url=' ~ url|url_encode %}
+{% elseif url starts with 'https://open.spotify.com/' %}
+  {% set path = url|split('?')|first|trim('/', 'right')|split('/')|slice(-2)|join('/') %}
+  {% set player_url = 'https://open.spotify.com/embed/' ~ path %}
+{% elseif url starts with 'https://podcasts.apple.com/' %}
+  {% set player_url = url|replace({'https://podcasts.': 'https://embed.podcasts.'}) %}
+{% endif %}
+
 {# Variables: boolean props.
  # SDC validates `type: boolean` props and applies their schema defaults,
  # so the values arrive as real booleans — only a presence fallback is
@@ -87,8 +99,23 @@
   {% set audio_attributes = audio_attributes.setAttribute('loop', 'loop') %}
 {% endif %}
 
+{% set player_attributes = create_attribute({
+  'class': ['audio-player-remote__player', 'd-block', 'w-100', 'border-0'],
+  'src': player_url,
+  'title': title|default('Audio player'|t),
+  'allow': 'autoplay; clipboard-write; encrypted-media; fullscreen',
+  'loading': 'lazy',
+}) %}
+
 {# Print the HTML. #}
-{% if has_src %}
+{% if player_url %}
+  <div{{ attributes }}>
+    {% if title|trim is not empty %}
+      <p class="audio-player-remote__title">{{ title }}</p>
+    {% endif %}
+    <iframe{{ player_attributes }}></iframe>
+  </div>
+{% elseif has_src %}
   <div{{ attributes }}>
     <audio{{ audio_attributes }}></audio>
 
@@ -143,10 +170,8 @@
       {% endif %}
     </div>
   </div>
-{% else %}
-  {# Hidden on the live page; shown only in Drupal Canvas via the
-   # `.is-canvas-preview` body class (see audio-player-remote.scss and
-   # vartheme_bs5_rightup_preprocess_html()) so an unconfigured instance
+{% elseif canvas_is_preview|default(false) %}
+  {# Printed only in the Drupal Canvas editor, so an unconfigured instance
    # stays visible/selectable while editing instead of disappearing.
    #}
   <div{{ attributes.addClass(['audio-player-remote--empty']) }}>

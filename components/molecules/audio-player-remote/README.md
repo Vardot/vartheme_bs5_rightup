@@ -25,7 +25,7 @@ Enter the URL directly (not a Drupal media item): everything else — title, aut
 
 | Property | Type | Description | Default |
 |---|---|---|---|
-| `url` | string | URL of the remote audio file to play. Leave empty to render nothing | `''` |
+| `url` | string | URL of the remote audio file to play, or of an episode on SoundCloud, Spotify or Apple Podcasts. Leave empty to render nothing | `''` |
 | `title` | string | Optional label shown above the controls | `''` |
 | `autoplay` | boolean | Start playing automatically once loaded | `false` |
 | `loop` | boolean | Restart playback automatically at the end | `false` |
@@ -49,11 +49,12 @@ Enter the URL directly (not a Drupal media item): everything else — title, aut
 
 ## Notes
 
-- There is no oEmbed-style remote audio media type in Drupal core or Varbase (unlike `remote_video`) — a direct link to a playable audio file is expected, not a link to a page/embed. `url` stays a plain link field (`format: uri-reference`) for this reason — see [Local Audio Player](../audio-player-local/README.md) for the equivalent uploaded-file field.
+- **SoundCloud, Spotify and Apple Podcasts show their own player.** These services have pages, not audio files, so a link to one of them prints the player of that service in an `<iframe>`; the options of the custom controls do not apply there. Every other value must be a direct link to a playable audio file. See [Local Audio Player](../audio-player-local/README.md) for the equivalent uploaded-file field.
 - `accent_color`'s background/icon-color pairing is computed at build time with Bootstrap's own `color-contrast()` function against the theme-colors map (the same approach Bootstrap uses for its own button variants), so every accent choice keeps a legible icon regardless of how light or dark that color is.
 - **The player takes its colour from the section it sits on.** The transport buttons, the title and the duration are `color: inherit`, and the unplayed part of the seek bar is mixed from `currentColor`, so the same instance reads correctly on a white band and on the dark podcast banner. Only the play/pause button and the elapsed time carry `accent_color`.
 - The elapsed time sits before the seek bar and the duration after it, so the readouts bracket the bar rather than crowding the transport buttons.
-- The seek bar is a real `<input type="range">` (keyboard-accessible, draggable) re-skinned with `::-webkit-slider-runnable-track` / `::-moz-range-track` / `-thumb` rules; its "played" portion is painted via a `--audio-player-remote-progress` custom property kept in sync by `audio-player-remote.js`, not a second overlay element.
+- The seek bar is a real `<input type="range">` (keyboard-accessible, draggable) re-skinned with `::-webkit-slider-runnable-track` / `::-moz-range-track` / `-thumb` rules; its "played" portion is painted via a `--audio-player-remote-progress` custom property kept in sync by `audio-player-remote.js`, not a second overlay element. The arrow keys move it by 5 seconds, and screen readers hear the time in words ("1 minute 2 seconds of 2 minutes 5 seconds").
+- With `preload: none` the length loads when the pointer or the focus enters the player, so the seek bar works before "Play".
 - Autoplay with sound is blocked by most browsers until the visitor has interacted with the page — the `autoplay` prop still sets the native `autoplay` attribute (some browsers allow it when the tab/page is muted or already engaged), but don't rely on it as the only way to start playback.
-- `url` is optional, not required: Drupal Canvas throws an uncaught server error (rather than a normal validation message) when a `required` prop's value is cleared to empty in its edit form. Making it optional with a default of `''`, and rendering nothing when it's empty, avoids that crash entirely. In Canvas's editing canvas specifically, an empty player still shows a dashed placeholder (`.is-canvas-preview .audio-player-remote--empty .audio-player-remote__placeholder`) so the instance stays visible/selectable instead of disappearing; the placeholder never appears on the live page.
+- `url` is optional, not required: Drupal Canvas throws an uncaught server error (rather than a normal validation message) when a `required` prop's value is cleared to empty in its edit form. Making it optional with a default of `''`, and rendering nothing when it's empty, avoids that crash entirely. Only in the Canvas editor an empty player shows a dashed placeholder, so the instance stays visible and selectable.
 - This component and [Local Audio Player](../audio-player-local/README.md) each carry their own copy of the same styling/behavior (there used to be a shared `atoms/audio-player` base component; it was removed so each is fully self-contained) — keep changes to shared behavior in sync across both `.scss`/`.js` files.

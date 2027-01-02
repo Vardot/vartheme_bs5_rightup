@@ -8,9 +8,12 @@
 {% set duration = fields.field_duration.content|striptags|trim %}
 {% set number = fields.field_episode_number.content|striptags|trim %}
 {% set hosted = host ? 'Hosted by @host'|t({'@host': host}) ~ '' : '' %}
+{# Without audio there is nothing to play. #}
+{% set icon_attributes = create_attribute().addClass(row._entity.field_audio.isEmpty ? ['d-none'] : []) %}
 {% embed 'vartheme_bs5_rightup:horizontal-text-icon-card' with {
   end_variant: 'icon',
   icon_color: 'bg-tertiary',
+  icon_attributes: icon_attributes,
   background_color: 'none',
   padded: false,
   stretched_link: true,

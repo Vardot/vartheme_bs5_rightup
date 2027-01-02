@@ -1,5 +1,10 @@
 @import "../../defaults"; // Global component defaults.
 
+.read-more--empty,
+:is(h1, h2, h3, h4, h5, h6):has(+ .read-more--empty) {
+  display: none;
+}
+
 .read-more {
   --read-more-bg: var(--bs-body-bg);
 

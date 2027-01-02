@@ -1637,6 +1637,11 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   margin-block-start: 2rem;
 }
 
+.block-views-blockpodcast-episodes-more-by-podcast:has(.view-empty),
+:has(> .divider__text):has(+ .block-views-blockpodcast-episodes-more-by-podcast .view-empty) {
+  display: none !important;
+}
+
 .view-search .views-row,
 .view-rightup-news:is(.view-display-id-latest, .view-display-id-podcast_episodes) .views-row,
 .view-rightup-author-articles .views-row,

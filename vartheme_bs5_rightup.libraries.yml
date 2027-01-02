@@ -180,6 +180,14 @@ form-result:
     - core/drupal
     - core/once
 
+# Moves the focus to the first new row after "View More".
+infinite-scroll:
+  js:
+    js/infinite-scroll.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 # Messages that a script adds look like the Alert component.
 message:
   css:

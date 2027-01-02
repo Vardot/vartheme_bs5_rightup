@@ -8,6 +8,7 @@
  */
 #}
 {% if items.next %}
+  {{ attach_library('vartheme_bs5_rightup/infinite-scroll') }}
   <ul{{ attributes.addClass('list-unstyled', 'mt-3', 'pt-3', 'mb-0') }}>
     <li class="pager__item">
       <a class="btn btn-primary" href="{{ items.next.href }}" title="{{ 'Load more items'|t }}" rel="next">{{ options.button_text }}</a>

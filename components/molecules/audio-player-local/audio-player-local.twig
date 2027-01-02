@@ -157,10 +157,8 @@
       {% endif %}
     </div>
   </div>
-{% else %}
-  {# Hidden on the live page; shown only in Drupal Canvas via the
-   # `.is-canvas-preview` body class (see audio-player-local.scss and
-   # vartheme_bs5_rightup_preprocess_html()) so an unconfigured instance
+{% elseif canvas_is_preview|default(false) %}
+  {# Printed only in the Drupal Canvas editor, so an unconfigured instance
    # stays visible/selectable while editing instead of disappearing.
    #}
   <div{{ attributes.addClass(['audio-player-local--empty']) }}>

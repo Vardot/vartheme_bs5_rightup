@@ -102,6 +102,10 @@
   font-weight: var(--weight-primary-medium, 500);
 }
 
+.audio-player-remote__player {
+  block-size: 10.9375rem;
+}
+
 .audio-player-remote__controls {
   display: flex;
   align-items: center;

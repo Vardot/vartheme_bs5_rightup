@@ -21,7 +21,11 @@
 
 {% set block_content %}{% block content %}{% endblock %}{% endset %}
 
-{% set attributes = attributes.addClass(['read-more']).setAttribute('data-read-more-lines', lines) %}
+{# Logic: without content, the heading right before it goes as well. #}
+{% set is_empty = block_content|striptags('<img><iframe><audio><video>')|trim is empty and not canvas_is_preview|default(false) %}
+
+{% set classes = ['read-more', is_empty ? 'read-more--empty']|filter(v => v is not empty) %}
+{% set attributes = attributes.addClass(classes).setAttribute('data-read-more-lines', lines) %}
 
 {# Print the HTML. Without JavaScript the content simply shows in full. #}
 <div{{ attributes }}>

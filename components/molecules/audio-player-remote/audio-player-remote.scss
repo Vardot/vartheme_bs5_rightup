@@ -62,6 +62,11 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
   font-weight: var(--weight-primary-medium, 500);
 }
 
+// The small player of SoundCloud, Spotify and Apple Podcasts.
+.audio-player-remote__player {
+  block-size: 10.9375rem;
+}
+
 .audio-player-remote__controls {
   display: flex;
   align-items: center;

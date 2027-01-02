@@ -15,6 +15,9 @@
  * defaults; the custom buttons simply do nothing until this attaches.
  */
 ((Drupal, once) => {
+  // Seconds an arrow key moves.
+  const KEY_SECONDS = 5;
+
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) {
       return '00:00';
@@ -25,6 +28,21 @@
     return [minutes, remainingSeconds]
       .map((part) => String(part).padStart(2, '0'))
       .join(':');
+  };
+
+  // The same time in words, for screen readers.
+  const timeInWords = (time) => {
+    const whole = Math.floor(time);
+    const minutes = Math.floor(whole / 60);
+    const seconds = whole % 60;
+    const words = [];
+    if (minutes) {
+      words.push(Drupal.formatPlural(minutes, '1 minute', '@count minutes'));
+    }
+    if (seconds || !minutes) {
+      words.push(Drupal.formatPlural(seconds, '1 second', '@count seconds'));
+    }
+    return words.join(' ');
   };
 
   Drupal.behaviors.varthemeBs5AudioPlayerLocal = {
@@ -60,16 +78,11 @@
             return;
           }
 
-          let isSeeking = false;
+          // Percent chosen in the bar, kept until the audio can move there.
+          let chosen = null;
 
-          const setProgress = (percent) => {
-            if (seek) {
-              seek.style.setProperty(
-                '--audio-player-local-progress',
-                `${percent}%`,
-              );
-            }
-          };
+          const getLength = () =>
+            Number.isFinite(media.duration) ? media.duration : 0;
 
           const updateToggleUi = () => {
             const playing = !media.paused && !media.ended;
@@ -83,22 +96,66 @@
             }
           };
 
-          const updateTimeUi = () => {
+          const updateTimeUi = (event) => {
+            const length = getLength();
+            const time =
+              chosen === null ? media.currentTime : (chosen / 100) * length;
             if (currentTimeEl) {
-              currentTimeEl.textContent = formatTime(media.currentTime);
+              currentTimeEl.textContent = formatTime(time);
             }
             if (durationEl) {
-              durationEl.textContent = formatTime(media.duration);
+              durationEl.textContent = formatTime(length);
             }
+            if (!seek) {
+              return;
+            }
+            if (chosen === null && length) {
+              seek.value = String((time / length) * 100);
+            }
+            seek.style.setProperty(
+              '--audio-player-local-progress',
+              `${seek.value}%`,
+            );
+            // Screen readers read each change of the focused bar: not every second.
             if (
-              !isSeeking &&
-              seek &&
-              Number.isFinite(media.duration) &&
-              media.duration > 0
+              event?.type === 'timeupdate' &&
+              !media.paused &&
+              document.activeElement === seek
             ) {
-              const percent = (media.currentTime / media.duration) * 100;
-              seek.value = String(percent);
-              setProgress(percent);
+              return;
+            }
+            seek.setAttribute(
+              'aria-valuetext',
+              length
+                ? Drupal.t('@time of @length', {
+                    '@time': timeInWords(time),
+                    '@length': timeInWords(length),
+                  })
+                : timeInWords(time),
+            );
+          };
+
+          const moveTo = (seconds) => {
+            const length = getLength();
+            chosen = null;
+            media.currentTime = Math.max(
+              0,
+              length ? Math.min(seconds, length) : seconds,
+            );
+            updateTimeUi();
+          };
+
+          const applyChosen = () => {
+            const length = getLength();
+            if (chosen !== null && length) {
+              moveTo((chosen / 100) * length);
+            }
+          };
+
+          // With `preload: none` the length is unknown until it is needed.
+          const loadLength = () => {
+            if (media.preload === 'none') {
+              media.preload = 'metadata';
             }
           };
 
@@ -112,39 +169,55 @@
 
           if (skipBackButton) {
             skipBackButton.addEventListener('click', () => {
-              media.currentTime = Math.max(0, media.currentTime - skipSeconds);
+              moveTo(media.currentTime - skipSeconds);
             });
           }
 
           if (skipForwardButton) {
             skipForwardButton.addEventListener('click', () => {
-              const duration = Number.isFinite(media.duration)
-                ? media.duration
-                : media.currentTime + skipSeconds;
-              media.currentTime = Math.min(
-                duration,
-                media.currentTime + skipSeconds,
-              );
+              moveTo(media.currentTime + skipSeconds);
             });
           }
 
           if (seek) {
             seek.addEventListener('input', () => {
-              isSeeking = true;
-              setProgress(Number(seek.value));
+              chosen = Number(seek.value);
+              updateTimeUi();
+              // Dragged back to its start, the bar fires no `change`.
+              document.addEventListener('pointerup', applyChosen, {
+                once: true,
+              });
             });
-            seek.addEventListener('change', () => {
-              if (Number.isFinite(media.duration) && media.duration > 0) {
-                media.currentTime = (Number(seek.value) / 100) * media.duration;
+            seek.addEventListener('change', applyChosen);
+            seek.addEventListener('keydown', (event) => {
+              const isRtl = getComputedStyle(seek).direction === 'rtl';
+              const direction = {
+                ArrowUp: 1,
+                ArrowDown: -1,
+                ArrowRight: isRtl ? -1 : 1,
+                ArrowLeft: isRtl ? 1 : -1,
+              }[event.key];
+              if (
+                direction &&
+                !event.altKey &&
+                !event.ctrlKey &&
+                !event.metaKey
+              ) {
+                event.preventDefault();
+                moveTo(media.currentTime + direction * KEY_SECONDS);
               }
-              isSeeking = false;
             });
           }
 
+          root.addEventListener('pointerenter', loadLength, { once: true });
+          root.addEventListener('focusin', loadLength, { once: true });
           media.addEventListener('play', updateToggleUi);
           media.addEventListener('pause', updateToggleUi);
           media.addEventListener('ended', updateToggleUi);
-          media.addEventListener('loadedmetadata', updateTimeUi);
+          media.addEventListener('loadedmetadata', () => {
+            applyChosen();
+            updateTimeUi();
+          });
           media.addEventListener('timeupdate', updateTimeUi);
 
           updateToggleUi();
