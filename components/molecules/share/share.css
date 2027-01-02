@@ -250,18 +250,10 @@
 
 .webshare__native-button {
   cursor: pointer;
+  color: var(--webshare-icon-color);
   font: inherit;
   line-height: 0;
   appearance: none;
-}
-
-.webshare__native-button.webshare--copied {
-  color: var(--webshare-copied-color);
-  background: var(--webshare-copied-bg);
-}
-
-.webshare__native-button {
-  color: var(--webshare-icon-color);
 }
 
 .webshare__native-button .bi {
@@ -285,6 +277,16 @@
 
 .webshare__native-button svg path {
   fill: var(--webshare-icon-color);
+}
+
+.webshare__item > button.webshare--copied {
+  --webshare-icon-color: var(--webshare-copied-color);
+
+  background: var(--webshare-copied-bg);
+}
+
+.webshare__item > button.webshare--copied img {
+  filter: brightness(0) invert(1);
 }
 
 .webshare__native-icon {

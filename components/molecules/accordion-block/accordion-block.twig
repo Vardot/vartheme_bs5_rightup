@@ -94,6 +94,10 @@
 
 {# Logic: build attributes. #}
 {% set attributes = attributes.addClass(['accordion-item']) %}
+{% if always_open %}
+  {# As the child of a "collapse", this item stays open when another one opens. #}
+  {% set attributes = attributes.addClass(['collapse', 'd-block']) %}
+{% endif %}
 
 {% set heading_attributes = create_attribute({
   'class': ['accordion-header'],
@@ -116,6 +120,9 @@
 }) %}
 {% if bound_parent and not allow_multiple %}
   {% set collapse_attributes = collapse_attributes.setAttribute('data-bs-parent', '#' ~ bound_parent) %}
+{% elseif always_open %}
+  {# An empty value keeps the script of the container from binding this item. #}
+  {% set collapse_attributes = collapse_attributes.setAttribute('data-bs-parent', '') %}
 {% endif %}
 
 {% set body_attributes = create_attribute({

@@ -72,7 +72,7 @@
 {# Print the HTML. #}
 {% set attributes = attributes.addClass(classes) %}
 <div{{ attributes }}>
-  <button type="button" class="offcanvas-menu__trigger" data-bs-toggle="offcanvas" data-bs-target="#{{ panel_id }}" aria-controls="{{ panel_id }}" aria-label="{{ label }}">
+  <button type="button" class="offcanvas-menu__trigger" data-bs-toggle="offcanvas" data-bs-target="#{{ panel_id }}" aria-controls="{{ panel_id }}" aria-expanded="false" aria-label="{{ label }}">
     {{ include('vartheme_bs5_rightup:bootstrap-icon', {
       icon: 'list',
       icon_size: 'fs-3',
@@ -82,7 +82,7 @@
 
   <div class="{{ panel_classes|join(' ') }}" tabindex="-1" id="{{ panel_id }}" aria-labelledby="{{ label_id }}">
     <div class="offcanvas-header offcanvas-menu__header">
-      <span class="visually-hidden" id="{{ label_id }}">{{ label }}</span>
+      <span class="visually-hidden" id="{{ label_id }}">{{ 'Menu'|t }}</span>
       <button type="button" class="btn-close btn-close-white offcanvas-menu__close" data-bs-dismiss="offcanvas" aria-label="{{ close_label }}"></button>
     </div>
 

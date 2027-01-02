@@ -10,6 +10,8 @@
  *    URL to the clipboard as a graceful fallback so the control is still
  *    useful — and adds a `webshare--copied` flash so the user gets feedback.
  *
+ * The "Copy URL" platform copies the address in the same way.
+ *
  * Web Share API notes (per the W3C spec):
  *  - Requires transient activation: only call from inside the click handler.
  *  - title / text / url are all passed; text + url are the fields most
@@ -31,11 +33,12 @@
    * Clipboard fallback for desktop browsers without Web Share API.
    */
   const copyToClipboard = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
+    try {
       await navigator.clipboard.writeText(text);
       return true;
+    } catch (e) {
+      // Without HTTPS or the permission, go on with the fallback.
     }
-    // Pre-HTTPS fallback.
     const textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.setAttribute('readonly', '');
@@ -54,27 +57,24 @@
   };
 
   /**
-   * Brief "copied" flash on the button for sighted + AT users.
-   *
-   * Only toggles the `webshare--copied` class (CSS handles the success
-   * background swap) and updates the button's aria-label. The icon and
-   * any visually-hidden label inside the button are left untouched so
-   * the 40×40 visual stays stable.
+   * Brief "copied" flash on the button, and the same in words for AT users.
    */
   const flashCopied = (button) => {
-    const original = button.getAttribute('aria-label');
     button.classList.add('webshare--copied');
-    button.setAttribute('aria-label', Drupal.t('Link copied to clipboard'));
-    setTimeout(() => {
-      button.classList.remove('webshare--copied');
-      if (original) {
-        button.setAttribute('aria-label', original);
-      }
-    }, 1800);
+    Drupal.announce(Drupal.t('Link copied to clipboard'));
+    setTimeout(() => button.classList.remove('webshare--copied'), 1800);
   };
 
   Drupal.behaviors.webshareNative = {
     attach(context) {
+      once('webshare-copy', '.webshare-copy-url', context).forEach((button) => {
+        button.addEventListener('click', async () => {
+          if (await copyToClipboard(button.dataset.url)) {
+            flashCopied(button);
+          }
+        });
+      });
+
       once('webshare-native', '.webshare', context).forEach((wrapper) => {
         const button = wrapper.querySelector('.webshare__native-button');
         if (!button) {

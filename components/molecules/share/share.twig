@@ -85,6 +85,7 @@
       mobile_visibility: mobile_visibility,
       placement: placement,
       native_share: native_share,
+      share_title: share_title|default(''),
     })
   : null %}
 {% set url = (url is defined and url) ? url : (_share_data ? _share_data.url : '') %}

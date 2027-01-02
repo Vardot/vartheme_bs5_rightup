@@ -4,7 +4,8 @@
  *
  * Bootstrap's own Offcanvas plugin (`data-bs-toggle`/`data-bs-dismiss`,
  * already wired in the markup) drives all front-end open/close behavior —
- * this file only handles the Drupal Canvas editor preview.
+ * this file places the panel under the header, names the trigger for screen
+ * readers and handles the Drupal Canvas editor preview.
  *
  * Inside the Canvas editor preview iframe the panel starts open (and stays
  * open) instead of waiting for a click: the panel is the only way to see the
@@ -53,12 +54,36 @@
     attach(context) {
       once('vartheme-bs5-offcanvas-menu', '.offcanvas-menu', context).forEach(
         (root) => {
+          const panel = root.querySelector('.offcanvas-menu__panel');
+          if (!panel) {
+            return;
+          }
+
           if (!inCanvasPreview()) {
+            // While the panel is open, its trigger shows a cross and closes it.
+            const trigger = root.querySelector('.offcanvas-menu__trigger');
+            const openLabel = trigger.getAttribute('aria-label');
+            const closeLabel = root
+              .querySelector('.offcanvas-menu__close')
+              .getAttribute('aria-label');
+            const nameTrigger = (isOpen) => {
+              trigger.setAttribute('aria-expanded', isOpen);
+              trigger.setAttribute(
+                'aria-label',
+                isOpen ? closeLabel : openLabel,
+              );
+            };
+            panel.addEventListener('show.bs.offcanvas', () =>
+              nameTrigger(true),
+            );
+            panel.addEventListener('hide.bs.offcanvas', () =>
+              nameTrigger(false),
+            );
+
             // In a header the panel opens under the bar, so the CSS needs
             // to know where the bar ends.
             const header = root.closest('header');
-            const panel = root.querySelector('.offcanvas-menu__panel');
-            if (header && panel) {
+            if (header) {
               // Bootstrap's scroll lock would unstick the header the panel
               // hangs from; the backdrop and focus trap stay.
               if (window.Offcanvas) {
@@ -80,8 +105,7 @@
             return;
           }
 
-          const panel = root.querySelector('.offcanvas-menu__panel');
-          if (!panel || !window.Offcanvas) {
+          if (!window.Offcanvas) {
             return;
           }
 

@@ -45,7 +45,7 @@ Use this component when you need a sharing UI that can:
 ### Implementation props (auto-populated at render time)
 
 - `url`: explicit URL to share; leave empty to use the current page URL; defaults to `''`
-- `share_title`: title forwarded to the Web Share API payload; defaults to `''`
+- `share_title`: title of the page for the share links and the Web Share API payload; defaults to `''`
 - `share_text`: text forwarded to the Web Share API payload; defaults to `''`
 
 ## Mobile visibility
@@ -77,5 +77,5 @@ Use this component when you need a sharing UI that can:
 - When rendered through Drupal Canvas no `platforms`/`url` are passed; the Twig falls back to `webshare_share_data()` to resolve the current page URL and enabled platform links. A caller that supplies these explicitly keeps full control and skips the service call.
 - The `platforms` prop (an array of share-link objects) is intentionally NOT declared in the schema, because Drupal Canvas cannot match an array-of-objects shape to a field widget.
 - Platform keys map to Bootstrap Icon classes (`linkedin → bi-linkedin`, `facebook_share → bi-facebook`, `x → bi-twitter-x`, `whatsapp → bi-whatsapp`, `copy → bi-clipboard`), falling through to `bi-share`.
-- Copy-URL platforms render a `webshare-copy-url` button; the native share button is rendered first in the list when `native_share` is enabled.
+- Copy-URL platforms render a `webshare-copy-url` button, which copies the address and says "Link copied to clipboard"; the native share button is rendered first in the list when `native_share` is enabled.
 - Boolean props (`display_title`, `native_share`) arrive as real booleans from SDC; only a presence fallback is applied in the template.

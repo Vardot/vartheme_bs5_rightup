@@ -28,7 +28,7 @@ Use this component when you need a clean visual separator between sections, card
 
 ### Label
 
-- `text`: Optional label shown before the line (e.g. `FEATURED`); leave empty for a plain divider. Defaults to `''`
+- `text`: Optional label shown before the line (e.g. `FEATURED`), printed as an `<h2>`; leave empty for a plain divider. Defaults to `''`
 - `text_size`: Bootstrap font-size utility for the label — `fs-1` through `fs-6`; only used when `text` is set. Defaults to `fs-6` (0.875rem in this theme)
 
 ### Appearance
@@ -78,6 +78,6 @@ With a label, line filling the rest of the width:
 
 - The divider is full width by default, matching standard Bootstrap behavior.
 - Leaving `text` empty renders exactly the same bare `<hr>` as before — this is fully backward compatible.
-- When `text` is set, the label uses `fw-bold text-uppercase` plus the `text_size` font-size utility, and the line uses `flex-grow-1` to fill the remaining width; all Bootstrap utility classes, not custom CSS.
+- When `text` is set, the label is an `<h2>` with `fw-medium text-uppercase` plus the `text_size` font-size utility, and the line uses `flex-grow-1` to fill the remaining width; all Bootstrap utility classes, not custom CSS.
 - No inline styles or custom SCSS are used; styling is driven entirely by Bootstrap utility classes.
 - All props have schema defaults, so the component renders correctly with no values supplied.

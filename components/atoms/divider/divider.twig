@@ -67,7 +67,7 @@
 {% if has_text %}
   {% set wrapper_classes = ['d-flex', 'align-items-center', margin_top, margin_bottom] %}
   {% set attributes = attributes.addClass(wrapper_classes) %}
-  {% set text_attributes = create_attribute().addClass(['divider__text', 'fw-medium', 'text-uppercase', 'text-nowrap', 'me-1', text_size]) %}
+  {% set text_attributes = create_attribute().addClass(['divider__text', 'fw-medium', 'text-uppercase', 'text-nowrap', 'mb-0', 'me-1', text_size]) %}
   {% set line_attributes = create_attribute().addClass(hr_classes|merge(['flex-grow-1', 'my-0'])) %}
 {% else %}
   {% set attributes = attributes.addClass(hr_classes|merge([margin_top, margin_bottom])) %}
@@ -76,7 +76,7 @@
 {# Print the HTML. #}
 {% if has_text %}
   <div{{ attributes }}>
-    <span{{ text_attributes }}>{{ text }}</span>
+    <h2{{ text_attributes }}>{{ text }}</h2>
     <hr{{ line_attributes }}>
   </div>
 {% else %}

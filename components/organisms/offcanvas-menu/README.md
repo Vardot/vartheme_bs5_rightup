@@ -6,7 +6,7 @@ A hamburger trigger for the header (or anywhere else) that opens a full takeover
 
 > [Bootstrap 5.3 — Offcanvas](https://getbootstrap.com/docs/5.3/components/offcanvas/)
 
-This is a thin wrapper around Bootstrap's own Offcanvas plugin (`data-bs-toggle="offcanvas"` / `data-bs-dismiss="offcanvas"`) — no custom JavaScript is needed, since `bs-offcanvas-script` is already part of the theme's global `bootstrap-scripts` library.
+This is a thin wrapper around Bootstrap's own Offcanvas plugin (`data-bs-toggle="offcanvas"` / `data-bs-dismiss="offcanvas"`): `bs-offcanvas-script` is already part of the theme's global `bootstrap-scripts` library.
 
 ## What it does
 
@@ -23,13 +23,13 @@ Use this component when you need a header/navbar hamburger trigger that can:
 - `offcanvas-menu.twig` — component template
 - `offcanvas-menu.css` — compiled component styles
 - `offcanvas-menu.scss` — component styles source
-- `offcanvas-menu.js` — Canvas editor preview behavior
+- `offcanvas-menu.js`: the place under the header, the name and `aria-expanded` of the trigger, and the Canvas editor preview
 - `README.md` — usage notes and examples
 
 ## Props overview
 
-- `label`: accessible label for the closed-state trigger button (visually hidden); defaults to `Open menu`
-- `close_label`: accessible label for the panel's close button (visually hidden); defaults to `Close menu`
+- `label`: accessible label of the trigger button while the panel is closed (visually hidden); defaults to `Open menu`
+- `close_label`: accessible label of the close button, and of the trigger button while the panel is open (visually hidden); defaults to `Close menu`
 - `placement`: which side the panel slides in from — `start` or `end` (RTL-aware); defaults to `start`
 - `expand_in_editor`: force the panel open while previewed inside the Drupal Canvas editor, so its `menu`/`utility`/`search` slots stay reachable for dropping components in; turn off once content is placed if the always-open panel clutters the editor view; defaults to `true`
 

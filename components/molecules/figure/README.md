@@ -81,5 +81,5 @@ Use this component for a stat/metric card that can:
 ## Notes
 
 - **Mind contrast when changing `background_color`.** The default (`bg-accent-subtle` + `text-black`) is light-on-light-adjacent and reads fine. `bg-dark` and `bg-primary` (this theme's black) both need `text-white`/`text-white-50`. `bg-secondary` (this theme's white) and `bg-accent` (bright mint) need dark text instead — don't group them with `bg-dark`/`bg-primary`.
-- The number counts up from 0 on scroll-into-view via `figure.js` (progressive enhancement, respects `prefers-reduced-motion`, and is skipped inside the Drupal Canvas editor's own re-rendering canvas — see the file's docblock). The count-up only animates the numeric core of `number` — any non-numeric prefix/suffix (`48K+`, `$2.9M`, `99%`) is kept static around it, and decimal precision is preserved.
+- The number counts up from 0 on scroll-into-view via `figure.js` (progressive enhancement, respects `prefers-reduced-motion`, and is skipped inside the Drupal Canvas editor's own re-rendering canvas, see the file's docblock). The count-up only animates the digits of `number`: everything else (`48K+`, `$2.9M`, `1,200`) stays as it is written, in the format of the page and not of the visitor's browser.
 - Both required props (`number`, `description`) have no default — the component expects them to always be supplied.
