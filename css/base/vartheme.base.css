@@ -5,6 +5,14 @@ em.placeholder {
   background-color: unset !important;
 }
 
+body {
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2, h3, h4, h5, h6, .rich-text) {
+  max-width: 100%;
+}
+
 .form-group {
   margin-bottom: 1.5rem;
 }
@@ -254,6 +262,10 @@ h6 a:focus,
 
   .page > header[role="banner"] .row > * {
     width: auto;
+  }
+
+  .page > header[role="banner"] .brand-logo-image {
+    max-width: calc(100vw - 7.5625rem);
   }
 
   .page > header[role="banner"] .row > :last-child {

@@ -6,10 +6,59 @@
     content: none !important;
   }
 
-  *, *:before, *:after {
+  // Black on white. The doubled :root wins over ".bg-primary.bg-primary".
+  :root:root body *,
+  :root:root body *::before,
+  :root:root body *::after {
     color: #000 !important;
     background: transparent !important;
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  :root body .brand-logo-on-light {
+    display: flex !important;
+  }
+
+  :root body .brand-logo-on-dark {
+    display: none !important;
+  }
+
+  // Of no use on paper: menus, search, share links, players, the newsletter and
+  // the logo of the footer, the header has it too.
+  .offcanvas-menu,
+  .icon-toggle,
+  .live-feed,
+  .webshare,
+  .podcast-platforms,
+  .audio-player-local,
+  .audio-player-remote,
+  .card-slider__controls,
+  .read-more__toggle,
+  header[role="banner"] .btn,
+  header[role="banner"] nav,
+  footer.footer nav,
+  footer.footer .row:has(.footer-logo-image),
+  section:has(form[class*="newsletter"]):not(:has(h1)) {
+    display: none !important;
+  }
+
+  :root footer.footer {
+    padding-block: 0;
+  }
+
+  // The end of a page does not cut a title.
+  h1, h2, h3, h4, h5, h6 {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  // What opens with a click on the screen is open on paper.
+  .accordion-collapse {
+    display: block !important;
+  }
+
+  .read-more__content {
+    max-height: none !important;
   }
 }

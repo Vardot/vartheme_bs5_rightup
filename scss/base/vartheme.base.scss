@@ -17,6 +17,15 @@
   background-color: unset !important;
 }
 
+// A long word or address goes on in the next line, also in a centered column.
+body {
+  overflow-wrap: break-word;
+}
+
+:where(h1, h2, h3, h4, h5, h6, .rich-text) {
+  max-width: 100%;
+}
+
 // Have a margin between field groups in forms.
 .form-group {
   margin-bottom: $spacer * 1.5;
@@ -283,6 +292,11 @@ h6,
 
     .row > * {
       width: auto;
+    }
+
+    // With a large text the logo leaves room for the menu and the search.
+    .brand-logo-image {
+      max-width: calc(100vw - #{$spacer * 7.5625});
     }
 
     // The last column gives way, so a language switcher in it wraps instead of
