@@ -9,11 +9,11 @@ Feature: Vartheme BS5 Rightup - Podcasts
     Given I am an anonymous user
      When I go to "/podcasts/last-call/no-straight-walls"
       And I wait until the page is loaded
-      And I focus on the element ".audio-player-local__seek"
-     Then ".audio-player-local__seek" should have attribute "aria-valuetext" with value "0 seconds of 2 minutes 13 seconds"
+      And I focus on the element "[class$='__seek']"
+     Then "[class$='__seek']" should have attribute "aria-valuetext" with value "0 seconds of 2 minutes 13 seconds"
      When I press the key "ArrowRight"
-     Then ".audio-player-local__seek" should have attribute "aria-valuetext" with value "5 seconds of 2 minutes 13 seconds"
-      And ".audio-player-local__time-current" should have text "00:05"
+     Then "[class$='__seek']" should have attribute "aria-valuetext" with value "5 seconds of 2 minutes 13 seconds"
+      And "[class$='__time-current']" should have text "00:05"
 
   @check @local @development @staging @production
   Scenario: Check that View More Episodes moves the focus to the first new episode
