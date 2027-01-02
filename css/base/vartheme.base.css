@@ -1602,6 +1602,11 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   display: none;
 }
 
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)),
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)) + * {
+  display: none;
+}
+
 .views-exposed-form--search--date-block .form-item-keywords,
 .views-exposed-form--search--date-block .form-item-sort-by,
 .views-exposed-form--search--date-block .form-actions {

@@ -1529,6 +1529,14 @@ html:not(.js) .views-exposed-form--search--results-block .bef-links__menu {
   }
 }
 
+// Search rail: without filters below, a heading and the line after it stay hidden.
+div:has(> .block-views-exposed-filter-blocksearch-date-block) > h2:not(:has(+ .block)) {
+  &,
+  & + * {
+    display: none;
+  }
+}
+
 .views-exposed-form--search--date-block {
   // The bar above the results owns the keyword field and the sort, and Better
   // Exposed Filters submits this form on change, so it needs no button of its

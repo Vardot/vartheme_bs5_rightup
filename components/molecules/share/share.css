@@ -15,7 +15,7 @@
   --webshare-heading-font-weight: 400;
   --webshare-heading-line-height: 1.5;
   --webshare-transition: all 0.2s ease-in-out;
-  --webshare-rail-top: 6rem;
+  --webshare-rail-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 0px) + 1rem);
   --webshare-rail-gap: var(--bs-gutter-x, 1.5rem);
   --webshare-copied-bg: var(--bs-success);
   --webshare-copied-color: var(--bs-white);
@@ -51,6 +51,10 @@
 
 .webshare--horizontal.webshare--inline .webshare__heading {
   margin: 0;
+}
+
+.webshare__content {
+  display: contents;
 }
 
 .webshare__heading {
@@ -298,11 +302,25 @@
 
 @media (min-width: 992px) {
   .webshare--rail-end {
+    float: inline-end;
+    margin-block-end: calc(1rem - var(--webshare-rail-rest, 0rem));
+    margin-inline-start: var(--webshare-rail-gap);
+  }
+
+  .webshare--rail-end::after {
+    display: block;
+    content: "";
+    block-size: var(--webshare-rail-rest, 0);
+  }
+
+  .webshare--rail-end > .webshare__content {
     position: sticky;
     top: var(--webshare-rail-top);
-    float: inline-end;
-    margin-block-end: 1rem;
-    margin-inline-start: var(--webshare-rail-gap);
+    display: block;
+  }
+
+  .webshare--rail-end + * .sdc-section__inner > .row {
+    margin-inline: 0;
   }
 }
 

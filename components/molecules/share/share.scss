@@ -79,7 +79,8 @@
   --webshare-transition: #{$transition-base};
 
   // ── Rail-end placement ──────────────────────────────────────────
-  --webshare-rail-top: #{$spacer * 6};
+  // Below the sticky header.
+  --webshare-rail-top: calc(var(--drupal-displace-offset-top, 0px) + var(--vartheme-sticky-header-height, 0px) + #{$spacer});
   --webshare-rail-gap: var(--bs-gutter-x, #{$grid-gutter-width});
 
   // ── Clipboard feedback flash (Bootstrap state colours) ──────────
@@ -119,6 +120,11 @@
 
   &--horizontal#{&}--inline &__heading {
     margin: 0;
+  }
+
+  // Only a box of its own beside a text, see the rail below.
+  &__content {
+    display: contents;
   }
 
   &__heading {
@@ -322,11 +328,27 @@
 // ── Rail-end placement (sticky right rail on ≥ lg viewports) ─────
 @include media-breakpoint-up(lg) {
   .webshare--rail-end {
-    position: sticky;
-    top: var(--webshare-rail-top);
     float: inline-end;
     margin-inline-start: var(--webshare-rail-gap);
-    margin-block-end: $spacer;
+    margin-block-end: calc(#{$spacer} - var(--webshare-rail-rest, 0rem));
+
+    // share.js sets how far the links go along with the text.
+    &::after {
+      content: "";
+      display: block;
+      block-size: var(--webshare-rail-rest, 0rem);
+    }
+
+    > .webshare__content {
+      display: block;
+      position: sticky;
+      top: var(--webshare-rail-top);
+    }
+
+    // Without this, Safari sets the text below the links.
+    + * .sdc-section__inner > .row {
+      margin-inline: 0;
+    }
   }
 }
 

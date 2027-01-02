@@ -5,11 +5,15 @@
  */
 #}
 {% set episode = row._entity %}
-{% set source = episode.hasField('field_listen_links') and episode.field_listen_links is not empty ? episode : row._relationship_entities.field_podcast %}
+{% set podcast = row._relationship_entities.field_podcast %}
+{% set source = episode.hasField('field_listen_links') and episode.field_listen_links is not empty ? episode : podcast %}
 {% set links = [] %}
 {% if source %}
   {% for item in source.field_listen_links %}
-    {% set links = links|merge([{ title: item.title, url: item.getUrl().toString() }]) %}
+    {% set url = item.getUrl() %}
+    {# The link to the feed of all podcasts opens the feed of this podcast. #}
+    {% set is_feed = podcast and url.isRouted and url.getRouteName == 'view.podcast_episodes.rss' %}
+    {% set links = links|merge([{ title: item.title, url: is_feed ? path('view.podcast_episodes.rss', { arg_0: podcast.id }) : url.toString() }]) %}
   {% endfor %}
 {% endif %}
 {{ include('vartheme_bs5_rightup:podcast-platforms', { links: links }, false) }}

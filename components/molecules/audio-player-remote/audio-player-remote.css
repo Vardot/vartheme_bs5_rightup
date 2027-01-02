@@ -103,6 +103,7 @@
 }
 
 .audio-player-remote__player {
+  display: block;
   block-size: 10.9375rem;
 }
 

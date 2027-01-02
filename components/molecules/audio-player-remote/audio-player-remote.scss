@@ -64,6 +64,8 @@ $audio-player-remote-accent-colors: map-merge($theme-colors, (
 
 // The small player of SoundCloud, Spotify and Apple Podcasts.
 .audio-player-remote__player {
+  // Not as a utility class: the consent question hides the player.
+  display: block;
   block-size: 10.9375rem;
 }
 

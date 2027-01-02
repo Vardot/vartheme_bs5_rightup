@@ -50,6 +50,7 @@ Enter the URL directly (not a Drupal media item): everything else — title, aut
 ## Notes
 
 - **SoundCloud, Spotify and Apple Podcasts show their own player.** These services have pages, not audio files, so a link to one of them prints the player of that service in an `<iframe>`; the options of the custom controls do not apply there. Every other value must be a direct link to a playable audio file. See [Local Audio Player](../audio-player-local/README.md) for the equivalent uploaded-file field.
+- **Their player can wait for consent.** With a Klaro service for its address (`soundcloud.com`, `spotify.com`, `podcasts.apple.com`), the visitor sees the question first.
 - `accent_color`'s background/icon-color pairing is computed at build time with Bootstrap's own `color-contrast()` function against the theme-colors map (the same approach Bootstrap uses for its own button variants), so every accent choice keeps a legible icon regardless of how light or dark that color is.
 - **The player takes its colour from the section it sits on.** The transport buttons, the title and the duration are `color: inherit`, and the unplayed part of the seek bar is mixed from `currentColor`, so the same instance reads correctly on a white band and on the dark podcast banner. Only the play/pause button and the elapsed time carry `accent_color`.
 - The elapsed time sits before the seek bar and the duration after it, so the readouts bracket the bar rather than crowding the transport buttons.
