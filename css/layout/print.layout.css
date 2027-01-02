@@ -12,6 +12,11 @@
     text-shadow: none !important;
   }
 
+  :root:root body .card-img-overlay > .card-body {
+    background: #fff !important;
+    print-color-adjust: exact;
+  }
+
   :root body .brand-logo-on-light {
     display: flex !important;
   }

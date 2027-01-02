@@ -16,6 +16,12 @@
     text-shadow: none !important;
   }
 
+  // Texts over a picture, for example in an advertisement.
+  :root:root body .card-img-overlay > .card-body {
+    background: $white !important;
+    print-color-adjust: exact;
+  }
+
   :root body .brand-logo-on-light {
     display: flex !important;
   }
