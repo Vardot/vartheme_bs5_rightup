@@ -7,7 +7,7 @@ props:
     text:
       type: string
       title: Content (rich text)
-      description: HTML content (e.g. Text). Make sure this content is filtered/safe before rendering.
+      description: "HTML content (e.g. Text). Make sure this content is filtered/safe before rendering. The token [current-date:custom:Y] becomes the current year."
       contentMediaType: text/html
       x-formatting-context: block
       default: <p>Lorem ipsum dolor sit amet.</p>

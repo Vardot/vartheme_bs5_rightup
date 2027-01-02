@@ -24,7 +24,7 @@ Use this component when you need to:
 
 ### Content
 
-- `text`: HTML content (rich text); renders nothing when empty. Make sure this content is filtered/safe before rendering.
+- `text`: HTML content (rich text); renders nothing when empty. Make sure this content is filtered/safe before rendering. The token `[current-date:custom:Y]` becomes the current year, other tokens stay as they are.
 
 ### Appearance
 

@@ -6,6 +6,7 @@
  */
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Site\Settings;
@@ -152,6 +153,13 @@ function vartheme_bs5_rightup_preprocess_block(&$variables) {
     $variables['logo_alt'] = $site_name
       ? new TranslatableMarkup('@site_name logo', ['@site_name' => $site_name])
       : new TranslatableMarkup('Site logo');
+  }
+
+  // The form of a webform block names its block.
+  // @see vartheme_bs5_rightup_form_alter()
+  if (($variables['plugin_id'] ?? '') === 'webform_block') {
+    $webform_block = &drupal_static('vartheme_bs5_rightup_webform_block');
+    $webform_block = $variables['elements']['#id'] ?? NULL;
   }
 }
 
@@ -335,6 +343,17 @@ function vartheme_bs5_rightup_form_alter(&$form, $form_state, $form_id) {
     $form['#attributes']['novalidate'] = TRUE;
   }
 
+  // Two boxes with the same webform on a page have the same form ID, so sending
+  // one of them saved both. Each form names its block, and only the one that
+  // was sent takes the input.
+  if (str_starts_with($form_id, 'webform_submission_')) {
+    $form['webform_block'] = [
+      '#type' => 'hidden',
+      '#value' => drupal_static('vartheme_bs5_rightup_webform_block'),
+    ];
+    $form['#process'][] = 'vartheme_bs5_rightup_process_webform_block';
+  }
+
   // Every exposed filter form gets a class naming the view and display it
   // belongs to, so a listing can be styled without reaching for the form ID
   // Views happens to generate. A site runs many exposed filters at once and an
@@ -412,6 +431,17 @@ function vartheme_bs5_rightup_form_alter(&$form, $form_state, $form_id) {
       $form['industry']['#options']['All'] = t('Select industry');
     }
   }
+}
+
+/**
+ * Form process callback: leaves out the input of another webform block.
+ */
+function vartheme_bs5_rightup_process_webform_block(array $form, FormStateInterface $form_state) {
+  $sent_block = $form_state->getUserInput()['webform_block'] ?? NULL;
+  if ($sent_block && $sent_block !== $form['webform_block']['#value']) {
+    $form_state->setUserInput([])->setProcessInput(FALSE);
+  }
+  return $form;
 }
 
 /**

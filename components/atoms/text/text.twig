@@ -9,6 +9,7 @@
  * Available properties:
  * - text: HTML content. Make sure this content is filtered/safe before
  *         rendering. Nothing is rendered when it is empty.
+ *         The token [current-date:custom:Y] becomes the current year.
  * - text_size: Bootstrap font-size utility class to apply.
  *              (none | fs-6 | fs-5 | fs-4 | fs-3) Defaults to `none`.
  * - text_color: Bootstrap text color utility class to apply.
@@ -41,6 +42,9 @@
 {% set opacity = opacity|default('opacity-100') %}
 {% set font_style = font_style|default('normal') %}
 
+{# Logic: a copyright line names the current year. #}
+{% set text = text|render|replace({'[current-date:custom:Y]': 'now'|date('Y')}) %}
+
 {# Logic: optional utility classes, only when set. #}
 {% set size_classes = text_size != 'none' ? [text_size] : [] %}
 {% set color_classes = text_color != 'none' ? [text_color] : [] %}
@@ -51,7 +55,7 @@
 
 {# Print the HTML, only when there is text: an empty bound value prints nothing. #}
 {% set attributes = attributes.addClass(classes) %}
-{% if text|render|trim is not empty %}
+{% if text|trim is not empty %}
 <div {{ attributes }}>
   {{ text|raw }}
 </div>
